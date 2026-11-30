@@ -5,3 +5,4 @@ tools/dev/stage/out/
 *.log
 __pycache__/
 tools/gen/sheets/
+tools/gen/clips/*/.pending.json

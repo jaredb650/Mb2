@@ -27,6 +27,10 @@
 //   • MISSING ART never falls back to a stick figure: each key walks an alias
 //     chain to the closest real animation the character has.
 //
+//   • THE CEL ANIMATOR: a character listed in animset.js additionally gets eased
+//     cel timing, cel blending, state variants, bridge clips, sprite recoil,
+//     dust and breathing held poses (see animset.js for what each one is).
+//
 // Purely a VIEW of the fighter: nothing here feeds back into game logic.
 // ─────────────────────────────────────────────────────────────
 const Anim = (() => {
@@ -66,7 +70,7 @@ const Anim = (() => {
     // moves her kit never maps to a button; they borrow a staff animation in case one is ever reached.
     xamora: {
       jab: ['staffswing'], frontkick: ['staffthrust'], legkick: ['staffswing'], soccer: ['staffslam'],
-      uppercut: ['staffrise'], crumpled: ['crumple@last'],
+      uppercut: ['staffrise'], crumpled: ['crumple@last'], wingbeat: ['airpunch'], glidepoke: ['airpunch'],
     },
   };
 
@@ -109,8 +113,49 @@ const Anim = (() => {
   const q = t => t - (t % POSE_TICKS);
   const loopFps = (a, dflt) => Math.min(a.fps || dflt, LOOP_FPS_MAX);
 
+  // ── THE CEL ANIMATOR (characters listed in animset.js) ───────
+  const SETS = (typeof ANIMSET !== 'undefined') ? ANIMSET : {};
+  const setOf = f => SETS[f.charType] || null;
+  const easeIn = (p, g) => Math.pow(clamp(p, 0, 1), g);            // lingers, then snaps
+  const easeOut = (p, g) => 1 - Math.pow(1 - clamp(p, 0, 1), g);   // snaps, then settles
+  // states a body is KNOCKED into: the cel changes on a hard cut (an impact never dissolves)
+  const HARD_CUT = new Set(['hitstun', 'blockstun', 'parried', 'launched', 'fallheavy', 'wallsplat', 'crumple', 'crumpled', 'electrified',
+    'thrown', 'suplexed', 'clinched', 'gpmounted', 'executed', 'sawgrabbed', 'countered', 'downed']);
+  const REACT_EASE = new Set(['hitstun', 'blockstun', 'parried', 'wallsplat']);
+  // named tests for animset `variants`
+  const WHEN = {
+    low: (f, v) => !!v.lowGuard,
+    lowhit: (f, v) => !!v.lowHit,
+    gliding: f => !!f.gliding,
+    settled: f => f.f >= 8,
+    won: (f, v, game) => {
+      const m = game.match; if (!m || f.hp <= 0) return false;
+      const w = m.phase === 'roundEnd' ? m.roundWinner : (m.phase === 'matchEnd' && m.result ? m.result.winner : -1);
+      return w != null && w >= 0 && game.fighters[w] === f;
+    },
+  };
+  // a held pose: once the clip has run out, drift back and forth over its last `k` cels
+  function sustain(SET, v, key, n, idx) {
+    const k = SET && SET.sustain && SET.sustain[key];
+    if (!k || idx < n - 1 || n < k) { if (v.susKey === key) v.susKey = null; return idx; }
+    if (v.susKey !== key) { v.susKey = key; v.susAt = v.clock || 0; }
+    const span = k - 1, p = Math.floor(((v.clock || 0) - v.susAt) / CFG.ANIM.SUSTAIN_TICKS) % (2 * span);
+    return n - 1 - (p <= span ? p : 2 * span - p);
+  }
+  function variantOf(SET, A, st, f, v, game) {
+    const list = SET.variants && SET.variants[st];
+    if (!list) return null;
+    for (const d of list) {
+      if (!A.anims[d.clip] || !WHEN[d.when](f, v, game)) continue;
+      if (v.varKey !== d.clip) { v.varKey = d.clip; v.varAt = v.clock || 0; }
+      return d;
+    }
+    v.varKey = null;
+    return null;
+  }
+
   // ── ATTACKS: phase-locked to frame data ──────────────────────
-  function moveIndex(a, f, direct) {
+  function moveIndex(a, f, direct, SET) {
     const mv = f.move, n = a.f.length;
     if (n <= 1) return 0;
     const t = f.f;
@@ -126,12 +171,30 @@ const Anim = (() => {
       c0 = cm = c1 = clamp(Math.round((n - 1) * (S + 1) / Math.max(1, total)), 0, n - 1);
     }
     const airHeld = Act >= 900;                                 // active until landing
-    if (t <= S) return c0 === 0 ? 0 : Math.min(c0 - 1, Math.floor(q(t) * c0 / (S + 1)));
+    if (t <= S) {
+      if (c0 === 0) return 0;
+      // cel animator: the anticipation pose lingers and the last frames before the hit flash by
+      if (SET) return Math.min(c0 - 1, Math.floor(easeIn(t / (S + 1), SET.ease.in) * c0));
+      return Math.min(c0 - 1, Math.floor(q(t) * c0 / (S + 1)));
+    }
     const k = t - S - 1;                                        // frames into the active window
     if (airHeld) {
       if (mv.multihit && c1 > c0) return c0 + (Math.floor(k * 18 / 60) % (c1 - c0 + 1));   // a grinding multi-hit dive keeps churning
-      const span = cm - c0;                                     // ease into the peak pose, then HOLD it to the floor
-      return span <= 0 ? cm : Math.min(cm, c0 + Math.floor(k * (a.fps || 16) / 60));
+      const span = cm - c0, fps = a.fps || 16;                  // ease into the peak pose, then HOLD it to the floor
+      const up = span <= 0 ? cm : Math.min(cm, c0 + Math.floor(k * fps / 60));
+      if (up < cm) return up;
+      if (!mv.airSwing) {
+        // a held DIVE pose keeps a little life: drift back and forth across the frames that are all
+        // "the hit" (they fill the hitbox), instead of one frozen frame all the way down
+        const w = c1 - cm;
+        if (w <= 0 || !(mv.dive || mv.spike)) return cm;        // (a swing's later contact frames are its follow-through: never saw across them)
+        const p = Math.floor((k - Math.ceil(Math.max(0, span) * 60 / fps)) / CFG.ANIM.AIR_SWING_STEP) % (2 * w);
+        return cm + (p <= w ? p : 2 * w - p);
+      }
+      // a SWING (not a held dive pose) carries on through its follow-through after a beat on the
+      // contact pose — a long fall would otherwise sit on one frame all the way down
+      const kp = k - Math.ceil(Math.max(0, span) * 60 / fps) - CFG.ANIM.AIR_SWING_HOLD;
+      return kp < 0 ? cm : Math.min(n - 1, cm + 1 + Math.floor(kp / CFG.ANIM.AIR_SWING_STEP));
     }
     if (k < Act) {
       const span = c1 - c0 + 1;
@@ -142,10 +205,21 @@ const Anim = (() => {
     // follow-through, across the recovery this move REALLY has (a clean hit flow-cancels it short)
     const total = mv.startup + mv.active;
     const flow = f.madeHit && !mv.noFlowCancel;
-    const R = Math.max(1, flow ? CFG.FLOW_CANCEL_RECOVERY : mv.recovery);
+    // (an air move has no recovery of its own — it rides the fall — so its follow-through steps at a set pace)
+    const R = Math.max(1, flow ? CFG.FLOW_CANCEL_RECOVERY : (mv.recovery || (mv.air ? Math.max(1, n - 1 - c1) * CFG.ANIM.AIR_SWING_STEP : 1)));
     const r = t - total - 1;
     const rem = n - 1 - c1;
-    if (rem <= 0) return n - 1;
+    if (rem <= 0) {
+      // the sheet ENDS on the hit (no follow-through art): hold it for a beat, then wind back out
+      // the way it came in, instead of freezing on the last frame for the whole recovery
+      const hold = Math.min(CFG.ANIM.RECOVER_HOLD_MAX, Math.max(mv.recovery ? 0 : 6, Math.floor(R * CFG.ANIM.RECOVER_HOLD)));
+      if (c1 <= 0 || r < hold) return n - 1;
+      const back = Math.max(R - hold, c1 * CFG.ANIM.POSE_TICKS);   // (an air move has no recovery of its own: rewind at the shared cadence)
+      if (SET) return Math.max(0, c1 - 1 - Math.floor(easeOut((r - hold) / back, SET.ease.out) * c1));
+      return Math.max(0, c1 - 1 - Math.floor(q(r - hold) * c1 / back));
+    }
+    // cel animator: pull out of the hit quickly, settle slowly
+    if (SET) return c1 + 1 + Math.min(rem - 1, Math.floor(easeOut(r / R, SET.ease.out) * rem));
     return c1 + 1 + Math.min(rem - 1, Math.max(0, Math.floor(q(r) * rem / R)));
   }
 
@@ -208,6 +282,7 @@ const Anim = (() => {
 
   function resolveIndex(A, f, game, out) {
     const v = view(f);
+    const SET = setOf(f);
     let key, idx = 0, r;
 
     // 1) live attack
@@ -217,11 +292,29 @@ const Anim = (() => {
       if (!r) return null;
       out.r = r;
       if (r.hold && r.hold !== 'rev') return r.hold === 'last' ? r.a.f.length - 1 : 0;
-      return moveIndex(r.a, f, r.direct);
+      return moveIndex(r.a, f, r.direct, SET);
     }
 
     key = f.animKey ? f.animKey() : f.state;
     const st = f.state;
+
+    // BRIDGES (cel animator): a transition clip laid over the state — the parry, a turn, braking
+    // out of a run. Plays on the view clock (it holds through hit-stop) and is cut by any state
+    // it does not span.
+    if (SET && v.bridge) {
+      const b = v.bridge, p = (v.clock - b.t0) / b.ticks;
+      if (p >= 0 && p < 1 && b.over.has(st)) {
+        out.r = b.r;
+        const n = b.r.a.f.length;
+        if (b.turn) {                                            // old facing → front → new facing
+          const h = Math.min(n - 1, Math.floor((p < 0.5 ? p : 1 - p) * 2 * n));
+          out.flip = p < 0.5;
+          return h;
+        }
+        return Math.min(n - 1, b.start + Math.floor(easeOut(p, SET.ease.out) * (n - b.start)));
+      }
+      v.bridge = null;
+    }
 
     // PROXIMITY GUARD: holding away while a strike is coming shows the guard BEFORE it lands, so
     // blocking is something you can see yourself doing (the engine only had a pose for blockSTUN).
@@ -255,6 +348,25 @@ const Anim = (() => {
         return tl.rev ? n - 1 - i : i;
       }
       v.tail = null;
+    }
+
+    // VARIANTS (cel animator): one state, several clips — a low guard, a body blow, a glide, a win
+    if (SET) {
+      if (st === 'crouch' && f.backHeldFrames > 0 && f.opp && A.anims.crouchblock) {     // the low guard comes up before the hit, too
+        const o = f.opp;
+        if (o.move && MOVE_STATES.has(o.state) && Math.abs(o.x - f.x) < 300 && o.f <= o.move.startup + (o.move.active >= 900 ? 60 : o.move.active) + 2) {
+          out.r = { a: A.anims.crouchblock, key: 'crouchblock' }; return 0;
+        }
+      }
+      const d = variantOf(SET, A, st, f, v, game);
+      if (d) {
+        const a = A.anims[d.clip], n = a.f.length;
+        out.r = { a, key: d.clip };
+        if (d.mode === 'loop') return Math.floor((v.clock || 0) * (a.fps || 8) / 60) % n;
+        if (d.mode === 'once') return Math.min(n - 1, Math.floor(((v.clock || 0) - v.varAt) * (a.fps || 10) / 60));
+        const fit = FIT[st], dur = Math.max(1, fit ? fit(f) : 14);
+        return Math.min(n - 1, Math.floor(easeOut(f.f / dur, SET.ease.react) * n));
+      }
     }
 
     // 4) the jump: load → launch → air pose by vertical speed
@@ -303,7 +415,7 @@ const Anim = (() => {
       case 'crumple': {
         const dur = Math.max(1, f.stunFrames), down = Math.min(12, dur * 0.4);
         if (f.crumpleKind !== 'kneel' && f.f > dur - 8) return Math.max(0, Math.floor((dur - f.f) / 8 * (n - 1)));   // body shot: straighten back up
-        return Math.min(n - 1, Math.floor(f.f / down * (n - 1)));
+        return sustain(SET, v, 'crumple', n, Math.min(n - 1, Math.floor(f.f / down * (n - 1))));
       }
       case 'downed': return a.mode === 'loop' || a.mode === 'boomerang' ? playMode(a, f.f, a.mode) : Math.min(n - 1, playMode(a, f.f, 'once'));
       case 'superstart': {
@@ -319,7 +431,7 @@ const Anim = (() => {
         // clock (first 40% of the art) and plays the rest once across the start-up.
         const pre = Math.max(1, Math.floor(n * 0.4));
         if (game.superFreeze > 0 && game.superWho === f) return Math.min(pre - 1, Math.floor((1 - game.superFreeze / CFG.SUPER_FREEZE) * pre * 1.6));
-        return Math.min(n - 1, pre - 1 + Math.floor(f.f * (n - pre + 1) / (CFG.SUPER_STARTUP + 6)));
+        return sustain(SET, v, 'superstart', n, Math.min(n - 1, pre - 1 + Math.floor(f.f * (n - pre + 1) / (CFG.SUPER_STARTUP + 6))));
       }
       case 'crumpled': {
         // THE FLATLINER's victim: bolt upright on the fist through the freeze, then the knees start to go
@@ -334,8 +446,97 @@ const Anim = (() => {
       }
     }
     const fit = FIT[st];
+    if (fit && SET) {      // cel animator: a reaction snaps to its worst pose at once and recovers slowly; the rest run even
+      const p = f.f / Math.max(1, fit(f));
+      return Math.min(n - 1, Math.floor((REACT_EASE.has(st) ? easeOut(p, SET.ease.react) : p) * n));
+    }
     if (fit) return Math.min(n - 1, Math.floor(q(f.f) * n / Math.max(1, fit(f))));
     return playMode(a, f.f, a.mode === 'syncMove' ? 'once' : (a.mode || 'loop'));
+  }
+
+  // ── cel animator bookkeeping ─────────────────────────────────
+  // Runs once per logic frame per fighter, at the first draw AFTER the frame's update (so a hit
+  // that lands this frame recoils, cuts and flashes this frame). View state only.
+  function armBridge(SET, A, f, v, on, game) {
+    const def = (SET.bridges || []).find(b => b.on === on);
+    if (!def || !A.anims[def.clip]) return false;
+    v.bridge = { r: { a: A.anims[def.clip], key: def.clip }, t0: v.clock, ticks: def.ticks, over: new Set(def.over),
+      turn: on === 'turn', start: def.start || 0, on };
+    if (def.flash) { v.flashAt = game.frame; v.flashColor = def.flash; }
+    if (def.dust && typeof spawnDust === 'function') spawnDust(f.x + f.facing * 18, CFG.FLOOR_Y, def.dust);
+    return true;
+  }
+
+  function sync(SET, A, f, game) {
+    const v = view(f);
+    if (v.syncFrame === game.frame) return;
+    const frozen = game.superFreeze > 0 || game.hitstop > 0 || game.koFreeze > 0;
+    const dt = v.syncFrame == null ? 1 : clamp(game.frame - v.syncFrame, 0, 8);
+    v.syncFrame = game.frame;
+    if (v.clock == null) { v.clock = 0; v.ox = 0; v.oy = 0; }
+    if (!frozen) v.clock += dt;
+    const st = f.state, prev = v.sState;
+    const live = !game.match || game.match.phase === 'fight' || game.match.phase === 'ko' || game.match.phase === 'timeover';
+
+    // recoil springs home (and holds, stretched, through hit-stop)
+    if (!frozen) for (let i = 0; i < dt; i++) { v.ox *= SET.recoil.decay; v.oy *= 0.55; }
+    if (Math.abs(v.ox) < 0.5) v.ox = 0;
+    if (Math.abs(v.oy) < 0.5) v.oy = 0;
+
+    if (prev !== st) {
+      const was = v.clock - (v.sStateAt || 0);                   // how long the previous state lasted
+      v.sState = st; v.sStateAt = v.clock;
+      const R = SET.recoil, D = SET.dust || {}, dust = (typeof spawnDust === 'function') ? spawnDust : null;
+      if (st === 'hitstun' || st === 'crumple') {
+        v.ox = -f.facing * clamp((f.stunFrames || 12) * R.perStun, R.min, R.max);
+        v.lowHit = f.lastHitY != null && (f.y - f.lastHitY) < CFG.ANIM.LOW_HIT_H;
+      } else if (st === 'blockstun') {
+        v.ox = -f.facing * R.block;
+        v.lowGuard = prev === 'crouch' || !!(f.pad && f.pad.held.down);
+      } else if (st === 'land') {
+        v.oy = CFG.ANIM.LAND_DIP;
+        if (dust && D.land) dust(f.x, CFG.FLOOR_Y, D.land);
+      } else if (st === 'air' && prev === 'prejump') { if (dust && D.prejump) dust(f.x, CFG.FLOOR_Y, D.prejump); }
+      else if (st === 'backdash') { if (dust && D.backdash) dust(f.x + f.facing * 20, CFG.FLOOR_Y, D.backdash); }
+      else if (st === 'run') { if (dust && D.run) dust(f.x - f.facing * 20, CFG.FLOOR_Y, D.run); }
+      if (prev === 'run' && was >= CFG.ANIM.SKID_MIN_RUN && live) {
+        if (st === 'idle') armBridge(SET, A, f, v, 'run>idle', game);
+        else if (st === 'walk') armBridge(SET, A, f, v, 'run>walk', game);
+      }
+    }
+    // the parry: combat stamps the tick; the defender snaps into the deflect
+    if (f.parryAt != null && f.parryAt !== v.parrySeen) { v.parrySeen = f.parryAt; armBridge(SET, A, f, v, 'parry', game); }
+    // turning around on the spot plays a turn instead of mirroring in one frame
+    if (v.sFacing != null && f.facing !== v.sFacing && live && (st === 'idle' || st === 'walk') && prev === st && !v.bridge) armBridge(SET, A, f, v, 'turn', game);
+    v.sFacing = f.facing;
+
+    // which cel is up, and what it replaces
+    _out.r = null; _out.direct = null; _out.flip = false;
+    const idx = resolveIndex(A, f, game, _out);
+    if (idx == null || !_out.r) { v.cel = null; v.blend = null; return; }
+    const ids = _out.r.a.f, fr = A.frames[_out.direct != null ? _out.direct : ids[clamp(idx | 0, 0, ids.length - 1)]];
+    const face = (f.facing === -1 ? -1 : 1) * (_out.flip ? -1 : 1);
+    const old = v.cel;
+    if (!old || old.fr !== fr || old.face !== face) {
+      const B = SET.blend, inMove = !!(f.move && MOVE_STATES.has(st));
+      let ticks = 0, mode = 'over';
+      if (old && fr && !game.cine && live) {
+        const held = v.clock - old.clock;
+        if (old.key !== _out.r.key) {
+          if (HARD_CUT.has(st) || (v.bridge && v.bridge.on === 'parry')) ticks = 0;       // impacts land on a hard cut
+          else if (inMove) { ticks = B.step; mode = 'under'; }                             // a new attack is fully there at once
+          else ticks = B.settle;
+        } else if (held >= B.minHold) {                          // a sparse stretch of the same clip
+          if (inMove) {
+            const t = f.f, S = f.move.startup;
+            if (t > S && t <= S + f.move.active) { ticks = B.smear; mode = 'under'; }      // into the hit: the wind-up trails behind it
+            else { ticks = B.step; mode = t <= S ? 'under' : 'over'; }
+          } else if (!HARD_CUT.has(st)) ticks = B.step;
+        }
+      }
+      v.blend = ticks ? { fr: old.fr, page: old.page, face: old.face, rot: old.rot, ticks, mode, at: game.frame } : null;
+      v.cel = { fr, page: fr ? A.pages[fr[0]] : null, face, rot: _out.r.rot || 0, key: _out.r.key, clock: v.clock };
+    }
   }
 
   // → { fr:[page,sx,sy,w,h,ax,ay], page:Image, key } for the fighter right now, or null while loading
@@ -343,13 +544,26 @@ const Anim = (() => {
   function resolve(f, game) {
     const A = Atlas.get(f.charType);
     if (!A) return null;
-    _out.r = null; _out.direct = null;
+    const SET = setOf(f);
+    if (SET) sync(SET, A, f, game);
+    _out.r = null; _out.direct = null; _out.flip = false;
     const idx = resolveIndex(A, f, game, _out);
     if (idx == null || !_out.r) return null;
     const ids = _out.r.a.f;
     const fr = A.frames[_out.direct != null ? _out.direct : ids[clamp(idx | 0, 0, ids.length - 1)]];
     if (!fr) return null;
-    return { fr, page: A.pages[fr[0]], key: _out.r.key, idx, rot: _out.r.rot || 0 };
+    const res = { fr, page: A.pages[fr[0]], key: _out.r.key, idx, rot: _out.r.rot || 0 };
+    if (SET) {
+      const v = view(f);
+      res.flip = _out.flip; res.ox = v.ox || 0; res.oy = v.oy || 0;
+      const b = v.blend;
+      if (b && b.fr && b.page) {
+        const age = game.frame - b.at;
+        if (age >= 0 && age < b.ticks) res.blend = { fr: b.fr, page: b.page, face: b.face, rot: b.rot, mode: b.mode,
+          alpha: (1 - (age + 1) / (b.ticks + 1)) * (b.mode === 'under' ? CFG.ANIM.SMEAR_ALPHA : CFG.ANIM.DISSOLVE_ALPHA) };
+      }
+    }
+    return res;
   }
 
   // a specific frame of a named clip (cinematics / UI previews)

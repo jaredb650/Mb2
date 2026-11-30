@@ -271,36 +271,36 @@ const XAMORA_MOVES = {
   // neutral-P STAFF SWAT rekka, link 1: a horizontal staff SWING (swats them back).
   staffswat: { anim: 'staffswing', startup: 6, active: 5, recovery: 12, damage: 20, hitstun: 16, blockstun: 11, stamina: 3,
     guard: 'mid', kind: 'punch', kbx: 6, hitstop: CFG.HITSTOP_MED, weapon: 'staff', label: 'STAFF SWAT',
-    hitbox: { x: 28, y: -142, w: 214, h: 44 }, cancels: ['staffswat2', 'extendthrust', 'risingpole', 'staffsweep', 'vacuum', 'tremor'] },
+    hitbox: { x: 28, y: -146, w: 196, h: 52 }, cancels: ['staffswat2', 'extendthrust', 'risingpole', 'staffsweep', 'vacuum', 'tremor'] },
   // REKKA link 2: a rapid TRIPLE machine-gun spear thrust (chest level, extended reach).
   staffswat2: { anim: 'staffthrust', startup: 5, active: 3, recovery: 14, damage: 12, hitstun: 14, blockstun: 9, stamina: 4,
     guard: 'mid', kind: 'punch', kbx: 1, hitstop: CFG.HITSTOP_LIGHT, weapon: 'staff', chainOnly: true, label: 'SPEAR FLURRY',
-    hitbox: { x: 34, y: -118, w: 216, h: 34 }, multihit: { times: 3, interval: 3 }, cancels: ['staffswat3'] },
+    hitbox: { x: 34, y: -152, w: 170, h: 34 }, lungeVx: 6, multihit: { times: 3, interval: 3 }, cancels: ['staffswat3'] },   // she steps into the flurry (the art is a lunge)
   // REKKA link 3: a spinning RING SMASH — long, INTERRUPTIBLE load, then a SIDE-SPIKE across the stage.
   staffswat3: { anim: 'staffspin', startup: 22, active: 6, recovery: 26, damage: 48, hitstun: 0, blockstun: 18, stamina: 9,
     guard: 'mid', kind: 'punch', kbx: 0, hitstop: CFG.HITSTOP_ENDER, weapon: 'staff', chainOnly: true, heavy: true, blast: true, sideSpike: true, sideSpikeAir: true, noFlowCancel: true, armor: 2, label: 'RING SMASH',
     hitbox: { x: 20, y: -168, w: 250, h: 168 }, cancels: [] },   // RING SMASH — a big, far-reaching arc
-  extendthrust: { anim: 'staffthrust', startup: 11, active: 6, recovery: 20, damage: 32, hitstun: 18, blockstun: 13, stamina: 6,
-    guard: 'mid', kind: 'punch', kbx: 10, hitstop: CFG.HITSTOP_ENDER, weapon: 'staff', heavy: true, tipSpot: 200, label: 'EXTEND THRUST',
-    hitbox: { x: 34, y: -118, w: 292, h: 30 }, lungeVx: 4, cancels: [] },   // EXTENDS to near-fullscreen; a TIP sweet-spot explodes + winds them (no stamina on wakeup)
+  extendthrust: { anim: 'extendthrust', startup: 11, active: 6, recovery: 20, damage: 32, hitstun: 18, blockstun: 13, stamina: 6,
+    guard: 'mid', kind: 'punch', kbx: 10, hitstop: CFG.HITSTOP_ENDER, weapon: 'staff', heavy: true, tipSpot: 250, label: 'EXTEND THRUST',
+    hitbox: { x: 34, y: -132, w: 300, h: 30 }, lungeVx: 4, cancels: [] },   // EXTENDS to near-fullscreen; a TIP sweet-spot explodes + winds them (no stamina on wakeup)
   // forward-K SPEAR RUSH: a rapid 3-hit spear thrust that lunges in — the first two stabs pin them, the
   // THIRD launches into a juggle (her new forward-K, the freed tremor slot). Reuses the multihit launcher path.
   spearrush: { anim: 'staffthrust', startup: 9, active: 14, recovery: 18, damage: 13, hitstun: 12, blockstun: 11, stamina: 8,
     guard: 'mid', kind: 'kick', kbx: 2, hitstop: CFG.HITSTOP_MED, weapon: 'staff', multihit: { times: 3, interval: 4 }, launcher: true, launchVy: -14, lungeVx: 4, label: 'SPEAR RUSH',
-    hitbox: { x: 32, y: -128, w: 212, h: 86 }, cancels: [] },
+    hitbox: { x: 32, y: -154, w: 172, h: 44 }, cancels: [] },
   // up-P RISING POLE: a low→high upward sweep (melee launcher) that ALSO sends a SHOCKWAVE rolling forward
   // (a tremor-clone projectile) — the staff tip ablaze. A self-contained zoner+anti-air signature.
   risingpole: { anim: 'staffrise', startup: 8, active: 5, recovery: 22, damage: 32, hitstun: 0, blockstun: 13, stamina: 6,
     guard: 'mid', kind: 'punch', kbx: 3, hitstop: CFG.HITSTOP_ENDER, weapon: 'staff', launcher: true, launchVy: -14, heavy: true, popsGround: true, projectile: 'shockwave', label: 'RISING POLE',
-    hitbox: { x: 18, y: -200, w: 130, h: 130 }, cancels: [] },   // a low→high upward sweep (extended forward) that knocks them airborne
+    hitbox: { x: 14, y: -246, w: 140, h: 186 }, cancels: [] },   // a low→high upward sweep (extended forward) that knocks them airborne
   staffsweep: { anim: 'staffsweeplow', startup: 7, active: 5, recovery: 18, damage: 22, hitstun: 0, blockstun: 12, stamina: 5,
     guard: 'low', kind: 'kick', kbx: 4, hitstop: CFG.HITSTOP_ENDER, weapon: 'staff', launcher: true, launchVy: -9, heavy: true, label: 'STAFF SWEEP',
-    hitbox: { x: 24, y: -38, w: 150, h: 32 }, cancels: [] },   // low sweep that TUMBLES them up (combo starter)
+    hitbox: { x: 24, y: -40, w: 172, h: 34 }, cancels: [] },   // low sweep that TUMBLES them up (combo starter)
   // CRESCENT SLAM = her FALCON PUNCH: huge charged windup, the world STOPS on contact, ground erupts like a
   // wall-spike, DIRECT hit = devastating slam + sky-high bounce; a WHIFF erupts the ground (AoE knockback).
   crescentslam: { anim: 'staffslam', startup: 20, active: 6, recovery: 32, damage: 62, hitstun: 0, blockstun: 22, stamina: 12,
     guard: 'high', kind: 'punch', kbx: 6, hitstop: 30, weapon: 'staff', heavy: true, crescentSlam: true, guardBreak: true, popsGround: true, noFlowCancel: true, armor: 1, label: 'CRESCENT SLAM',
-    hitbox: { x: 22, y: -150, w: 178, h: 176 }, cancels: [] },   // overhead staff slam — long reach, the reaction owns the slam
+    hitbox: { x: 22, y: -150, w: 232, h: 176 }, cancels: [] },   // overhead staff slam — long reach, the reaction owns the slam
   // ── MAGIC (K) — zoning orbs/shockwaves + close AoE ──
   // neutral-K VACUUM: casts a slow orb that YANKS the foe toward her on contact — her GAP-CLOSER. A slow
   // heavy zoner's "get over here": pull them out of neutral into Talon Snatch / Crescent Slam range.
@@ -322,33 +322,35 @@ const XAMORA_MOVES = {
     guard: 'high', kind: 'punch', kbx: 5, hitstop: CFG.HITSTOP_ENDER, heavy: true, electrocute: true, armor: 1, noFlowCancel: true, label: 'SMITE',
     hitbox: { x: 60, y: -190, w: 130, h: 200 }, cancels: [] },   // mid-range AoE blast → ELECTROCUTES (stuns in place, hittable seize)
   // ── AIR ──
-  airstaff: { anim: 'airpunch', startup: 5, active: 999, recovery: 0, damage: 20, hitstun: 16, blockstun: 10, stamina: 4,
+  // Her air SWINGS (air staff, wing beat, glide poke) are live for the swing itself, not until she
+  // lands: the hitbox is on only while the staff is drawn out in front. The dives stay live to the floor.
+  airstaff: { anim: 'airpunch', startup: 5, active: 12, recovery: 0, damage: 20, hitstun: 16, blockstun: 10, stamina: 4,
     guard: 'high', kind: 'punch', kbx: 3, hitstop: CFG.HITSTOP_MED, air: true, weapon: 'staff', label: 'AIR STAFF',
-    hitbox: { x: 20, y: -90, w: 120, h: 50 } },
+    hitbox: { x: 20, y: -100, w: 186, h: 82 } },
   meteorstaff: { anim: 'divekick', startup: 6, active: 999, recovery: 0, damage: 34, hitstun: 0, blockstun: 14, stamina: 6,
     guard: 'high', kind: 'punch', kbx: 0, hitstop: CFG.HITSTOP_ENDER, air: true, weapon: 'staff', spike: CFG.ELBOWDROP_SPIKE_VY, label: 'METEOR STAFF',
-    hitbox: { x: 6, y: -40, w: 90, h: 120 } },
+    hitbox: { x: -22, y: -40, w: 62, h: 120 } },
   fallingstar: { anim: 'jumpkick', startup: 6, active: 4, recovery: 0, damage: 0, hitstun: 0, blockstun: 0, stamina: 4,
     guard: 'high', kind: 'kick', kbx: 0, hitstop: CFG.HITSTOP_LIGHT, air: true, gun: true, label: 'FALLING STAR',
     hitbox: { x: 0, y: 0, w: 0, h: 0 }, projectile: 'wispdown' },
   // air ↑P WING BEAT: a wide horizontal wing+staff sweep — her AIR-TO-AIR. Beats other air approaches, juggles UP.
-  wingbeat: { anim: 'staffswing', startup: 5, active: 999, recovery: 0, damage: 24, hitstun: 0, blockstun: 12, stamina: 6,
+  wingbeat: { anim: 'wingbeat', startup: 5, active: 10, recovery: 0, damage: 24, hitstun: 0, blockstun: 12, stamina: 6,
     guard: 'high', kind: 'punch', kbx: 2, hitstop: CFG.HITSTOP_MED, air: true, weapon: 'staff',
     launcher: true, launchVy: -14, popsGround: true, airHitCap: 5,   // one extra lift past the default 3 (bounded to 1 wingbeat/airtime by usedAirAttack)
-    hitbox: { x: -34, y: -150, w: 156, h: 84 }, label: 'WING BEAT' },
+    hitbox: { x: 0, y: -168, w: 132, h: 72 }, label: 'WING BEAT' },
   // air ▶P GLIDE POKE: a long forward staff jab thrown from a hover/glide — disjoint hover pressure (in/out game).
-  glidepoke: { anim: 'staffthrust', startup: 6, active: 999, recovery: 0, damage: 20, hitstun: 16, blockstun: 10, stamina: 4,
+  glidepoke: { anim: 'glidepoke', startup: 6, active: 12, recovery: 0, damage: 20, hitstun: 16, blockstun: 10, stamina: 4,
     guard: 'high', kind: 'punch', kbx: 3, hitstop: CFG.HITSTOP_MED, air: true, weapon: 'staff',
-    hitbox: { x: 30, y: -104, w: 158, h: 44 }, label: 'GLIDE POKE' },
+    hitbox: { x: 30, y: -128, w: 158, h: 40 }, label: 'GLIDE POKE' },
   // air ↓K DIVE BOMB: a committed ANGLED winged dive (dive vx forward + steep vy) that SPIKES grounded foes.
   divebomb: { anim: 'divekick', startup: 5, active: 999, recovery: 0, damage: 36, hitstun: 0, blockstun: 14, stamina: 7,
     guard: 'high', kind: 'kick', kbx: 0, hitstop: CFG.HITSTOP_ENDER, air: true, weapon: 'staff',
     dive: { vx: 6, vy: 17 }, spike: CFG.ELBOWDROP_SPIKE_VY,
-    hitbox: { x: 6, y: -40, w: 96, h: 130 }, label: 'DIVE BOMB' },
+    hitbox: { x: -18, y: -40, w: 72, h: 130 }, label: 'DIVE BOMB' },
   // air ↑K SKY TALON: the AIR command grab — snatches a jumping foe and HURLS them into the ground (the winged
   // predator's answer to people escaping her UP). Clean connect → the SKY TALON cinematic.
   skytalon: { anim: 'airpunch', startup: 5, active: 999, recovery: 0, damage: 16, hitstun: 0, blockstun: 10, stamina: 7,
-    guard: 'high', kind: 'kick', kbx: 0, hitstop: CFG.HITSTOP_MED, air: true,
+    guard: 'high', kind: 'kick', kbx: 0, hitstop: CFG.HITSTOP_MED, air: true, airSwing: true,
     hitbox: { x: 0, y: -172, w: 84, h: 150 }, skyTalon: { label: 'SKY TALON' }, label: 'SKY TALON' },
 };
 

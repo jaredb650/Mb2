@@ -104,6 +104,20 @@
    "start": 0,
    "v": "exact"
   },
+  "backdash": {
+   "ch": 640,
+   "cols": 4,
+   "cw": 640,
+   "fps": 14,
+   "frames": 4,
+   "mode": "once",
+   "offX": 0.0,
+   "offY": 64.07,
+   "rows": 1,
+   "scale": 0.62571,
+   "src": "gen:xamora/backdash.png",
+   "start": 0
+  },
   "backroll": {
    "ch": 640,
    "cols": 6,
@@ -160,6 +174,34 @@
    "src": "gen:xamora/cross.png",
    "start": 0
   },
+  "crouchblock": {
+   "ch": 640,
+   "cols": 3,
+   "cw": 640,
+   "fps": 12,
+   "frames": 3,
+   "mode": "once",
+   "offX": 0.0,
+   "offY": 47.62,
+   "rows": 1,
+   "scale": 0.46503,
+   "src": "gen:xamora/crouchblock.png",
+   "start": 0
+  },
+  "crouchidle": {
+   "ch": 640,
+   "cols": 4,
+   "cw": 640,
+   "fps": 4,
+   "frames": 4,
+   "mode": "loop",
+   "offX": 0.0,
+   "offY": 47.62,
+   "rows": 1,
+   "scale": 0.46503,
+   "src": "gen:xamora/crouchidle.png",
+   "start": 0
+  },
   "crumple": {
    "ch": 960,
    "cols": 6,
@@ -176,10 +218,10 @@
   },
   "dashkick": {
    "ch": 640,
-   "cols": 5,
+   "cols": 6,
    "cw": 640,
    "fps": 14,
-   "frames": 5,
+   "frames": 6,
    "mode": "once",
    "offX": 0.0,
    "offY": 60.61,
@@ -189,14 +231,14 @@
    "start": 0
   },
   "dashpunch": {
-   "ch": 640,
+   "ch": 704,
    "cols": 5,
-   "cw": 640,
+   "cw": 704,
    "fps": 14,
    "frames": 5,
    "mode": "once",
    "offX": 0.0,
-   "offY": 62.47,
+   "offY": 68.71,
    "rows": 1,
    "scale": 0.61003,
    "src": "gen:xamora/dashpunch.png",
@@ -246,6 +288,20 @@
    "src": "gen:xamora/electrified.png",
    "start": 0
   },
+  "extendthrust": {
+   "ch": 1216,
+   "cols": 8,
+   "cw": 1216,
+   "fps": 14,
+   "frames": 8,
+   "mode": "once",
+   "offX": 0.0,
+   "offY": 121.74,
+   "rows": 1,
+   "scale": 0.62571,
+   "src": "gen:xamora/extendthrust.png",
+   "start": 0
+  },
   "fallheavy": {
    "ch": 960,
    "cols": 8,
@@ -286,6 +342,50 @@
    "rows": 1,
    "scale": 0.5,
    "src": "gen:xamora/getup.png",
+   "start": 0
+  },
+  "glide": {
+   "ch": 640,
+   "cols": 5,
+   "cw": 640,
+   "fps": 8,
+   "frames": 5,
+   "mode": "loop",
+   "offX": 0.0,
+   "offY": 56.75,
+   "rows": 1,
+   "scale": 0.55422,
+   "src": "gen:xamora/glide.png",
+   "start": 0,
+   "v": "airfeet"
+  },
+  "glidepoke": {
+   "ch": 704,
+   "cols": 5,
+   "cw": 704,
+   "fps": 14,
+   "frames": 5,
+   "mode": "once",
+   "offX": 0.0,
+   "offY": 65.18,
+   "rows": 1,
+   "scale": 0.57862,
+   "src": "gen:xamora/glidepoke.png",
+   "start": 0,
+   "v": "airfeet"
+  },
+  "hitlow": {
+   "ch": 640,
+   "cols": 5,
+   "cw": 640,
+   "fps": 12,
+   "frames": 5,
+   "mode": "once",
+   "offX": 0.0,
+   "offY": 53.78,
+   "rows": 1,
+   "scale": 0.52518,
+   "src": "gen:xamora/hitlow.png",
    "start": 0
   },
   "hitstun": {
@@ -374,6 +474,34 @@
    "src": "gen:xamora/parried.png",
    "start": 0
   },
+  "parry": {
+   "ch": 640,
+   "cols": 5,
+   "cw": 640,
+   "fps": 14,
+   "frames": 5,
+   "mode": "once",
+   "offX": 0.0,
+   "offY": 66.74,
+   "rows": 1,
+   "scale": 0.65179,
+   "src": "gen:xamora/parry.png",
+   "start": 0
+  },
+  "skid": {
+   "ch": 768,
+   "cols": 5,
+   "cw": 768,
+   "fps": 12,
+   "frames": 5,
+   "mode": "once",
+   "offX": 0.0,
+   "offY": 76.67,
+   "rows": 1,
+   "scale": 0.62393,
+   "src": "gen:xamora/skid.png",
+   "start": 0
+  },
   "slidetackle": {
    "ch": 640,
    "cols": 5,
@@ -388,6 +516,20 @@
    "src": "gen:xamora/slidetackle.png",
    "start": 0
   },
+  "staffrise": {
+   "ch": 640,
+   "cols": 5,
+   "cw": 640,
+   "fps": 14,
+   "frames": 5,
+   "mode": "once",
+   "offX": 0.0,
+   "offY": 65.19,
+   "rows": 1,
+   "scale": 0.63663,
+   "src": "gen:xamora/staffrise.png",
+   "start": 0
+  },
   "staffsweeplow": {
    "ch": 960,
    "cols": 8,
@@ -400,6 +542,20 @@
    "rows": 2,
    "scale": 0.5,
    "src": "gen:xamora/staffsweeplow.png",
+   "start": 0
+  },
+  "staffthrust": {
+   "ch": 704,
+   "cols": 6,
+   "cw": 704,
+   "fps": 14,
+   "frames": 6,
+   "mode": "once",
+   "offX": 0.0,
+   "offY": 68.71,
+   "rows": 1,
+   "scale": 0.61003,
+   "src": "gen:xamora/staffthrust.png",
    "start": 0
   },
   "staffvert": {
@@ -472,6 +628,34 @@
    "src": "gen:xamora/throwgrab.png",
    "start": 0
   },
+  "turn": {
+   "ch": 640,
+   "cols": 2,
+   "cw": 640,
+   "fps": 14,
+   "frames": 2,
+   "mode": "once",
+   "offX": 0.0,
+   "offY": 54.83,
+   "rows": 1,
+   "scale": 0.53545,
+   "src": "gen:xamora/turn.png",
+   "start": 0
+  },
+  "victory": {
+   "ch": 640,
+   "cols": 5,
+   "cw": 640,
+   "fps": 8,
+   "frames": 5,
+   "mode": "once",
+   "offX": 0.0,
+   "offY": 58.4,
+   "rows": 1,
+   "scale": 0.57031,
+   "src": "gen:xamora/victory.png",
+   "start": 0
+  },
   "wakeuproll": {
    "ch": 640,
    "cols": 6,
@@ -499,6 +683,21 @@
    "scale": 0.5,
    "src": "gen:xamora/wallsplat.png",
    "start": 0
+  },
+  "wingbeat": {
+   "ch": 640,
+   "cols": 5,
+   "cw": 640,
+   "fps": 14,
+   "frames": 5,
+   "mode": "once",
+   "offX": 0.0,
+   "offY": 58.7,
+   "rows": 1,
+   "scale": 0.57321,
+   "src": "gen:xamora/wingbeat.png",
+   "start": 0,
+   "v": "airfeet"
   }
  }
 }

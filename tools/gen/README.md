@@ -67,6 +67,19 @@ halos and other detached bits stay with their body), and re-seats every pose wit
 centred on the floor line. `"anchor": "back" | "front" | "center"` on the clip changes which
 part of the footprint is treated as the fighter's position.
 
+More sheet options:
+
+- `"refs": ["staffrise:3"]` sends extra baked frames as further reference images — existing key
+  poses the new sheet must hit. That is how to add in-betweens AROUND original art: describe the
+  last cell as "exactly the pose of the second reference image" and the wind-up cells lead into it.
+- A `pick` entry may be `"othersheet:3"`: a cell borrowed from another sheet of the same
+  character, rescaled to match. Xamora's extending thrust takes its wind-up and recovery from the
+  normal lunge sheet and its long-staff cells from a wide 2×2 sheet.
+- Use `"cols": 2, "rows": 2` when a pose needs room (a weapon three times its length). Cells are
+  seated in a square big enough for the widest pose, so nothing is clipped.
+- A run that dies does not pay twice: submitted jobs are remembered in
+  `clips/<char>/.pending.json` and picked back up on the next `gen.py run`.
+
 - `medium` is the right default. `low` keeps the poses but smears the pixel work (faces, trim);
   use it to test a prompt, not to ship. `high` costs as much as a video.
 - Say what each frame is. A general description alone gives five near-identical poses.

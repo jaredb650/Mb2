@@ -25,7 +25,15 @@ const CFG = {
 
   // Animation cadence (js/anim.js): every animation shows a new pose at most every POSE_TICKS
   // logic frames, so dense video-rate sheets and sparse hand-picked ones step at the same rhythm.
-  ANIM: { POSE_TICKS: 3, LOOP_FPS_MAX: 12 },
+  // AIR_SWING_*: an air swing (move flag `airSwing`) rests this many ticks on its contact pose, then
+  // steps on through its follow-through one pose per STEP ticks instead of freezing until it lands.
+  // RECOVER_HOLD*: a sheet that ends on the hit holds it for this share of recovery (capped), then rewinds.
+  // Cel animator (animset.js characters): LOW_HIT_H = a hit landing this close to the floor (px above
+  // the feet) plays the body-blow reaction; LAND_DIP = px the sprite sinks on touchdown; SKID_MIN_RUN =
+  // ticks of running before stopping shows the brake; *_ALPHA = strength of the carried cel when two
+  // cels blend (dissolved over the new one / trailing under it); SUSTAIN_TICKS = ticks per cel while a held pose breathes.
+  ANIM: { POSE_TICKS: 3, LOOP_FPS_MAX: 12, AIR_SWING_HOLD: 8, AIR_SWING_STEP: 5, RECOVER_HOLD: 0.4, RECOVER_HOLD_MAX: 10,
+    LOW_HIT_H: 112, LAND_DIP: 4, SKID_MIN_RUN: 10, DISSOLVE_ALPHA: 0.8, SMEAR_ALPHA: 0.5, SUSTAIN_TICKS: 7 },
 
   // Physics
   GRAVITY: 0.85,

@@ -225,6 +225,7 @@ function landAttack(att, vic, move, game, sourceX, contactPoint) {
   // parry stagger) only applies when `move` is the attacker's LIVE move — a cannon
   // round landing later must not corrupt whatever its owner is doing by then.
   const live = att.move === move;
+  vic.lastHitY = contactPoint ? contactPoint.y : null;   // view only: where on the body it landed (anim picks the reaction)
 
   // ELECTROCUTED victims are HITTABLE but UNBREAKABLE: a hit registers damage + a white flash, but it
   // CANNOT pop them out of the seize (the electrified state-update re-locks them every frame). No block.
@@ -343,6 +344,7 @@ function landAttack(att, vic, move, game, sourceX, contactPoint) {
         else att.receiveParriedStagger();
       }
       game.hitstop = Math.max(game.hitstop, CFG.PARRY_HITSTOP);
+      vic.parryAt = game.frame;                            // view only: the defender's deflect pose keys off this
       spawnSpark(contactPoint.x, contactPoint.y, 'parry');
       spawnFloatText(vic.x, vic.y - CFG.BODY_H - 30, 'PARRY!', '#ffe082');
       playSfx('parry');

@@ -200,6 +200,190 @@
     "coming out of the roll onto her feet in a low crouch",
     "low crouch, one knee down, head up, ready"
    ]
+  },
+  "airsweep": {
+   "kind": "sheet",
+   "cols": 3,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "a wide horizontal staff sweep performed in mid-air, swung with both hands from behind her around to the front at head height. She is AIRBORNE in every frame: hovering in mid-air with her knees tucked exactly like the reference, feet never touching any ground, no ground drawn.",
+   "frames": [
+    "wind-up: torso twisted back, staff pulled far back behind her shoulder pointing left, still airborne with knees tucked",
+    "the swing starting: staff whipping around at shoulder height, half way, pointing up-right",
+    "full sweep: both arms extended, staff horizontal in front of her pointing right at head height",
+    "follow-through: staff swung past and down, pointing down-right, torso rotated forward",
+    "recovering: staff drawn back in toward her body, returning to the hover pose"
+   ],
+   "start": "airpunch:0",
+   "lift": 120
+  },
+  "airpoke": {
+   "kind": "sheet",
+   "cols": 3,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "a long two-handed forward staff jab performed in mid-air, straight out to the right at chest height. She is AIRBORNE in every frame: hovering in mid-air with her knees tucked exactly like the reference, feet never touching any ground, no ground drawn.",
+   "frames": [
+    "staff drawn back, butt end behind her, tip near her front hand, elbows bent, still airborne with knees tucked",
+    "thrusting: arms pushing forward, staff half extended to the right, horizontal",
+    "full extension: both arms straight, staff perfectly horizontal pointing right at chest height, reaching far",
+    "same full extension held, body leaning into it",
+    "pulling the staff back toward her body, returning to the hover pose"
+   ],
+   "start": "airpunch:0",
+   "lift": 120
+  },
+  "deflect": {
+   "kind": "sheet",
+   "start": "idle:0",
+   "cols": 3,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "a parry: she snaps her staff up across her body with both hands and deflects an incoming strike, knocking it aside. She keeps hold of her long staff in every frame.",
+   "frames": [
+    "staff whipping up in front of her, both hands gripping it, knees bending",
+    "the deflect: staff held firm diagonally across her body, both arms braced, leaning forward into it, eyes fierce",
+    "follow-through: staff pushed outward and upward to the right, sweeping the blow away, chest open",
+    "staff coming back down in front of her, weight settling",
+    "nearly back in her upright stance, staff lowering to her side"
+   ]
+  },
+  "turnaround": {
+   "kind": "sheet",
+   "start": "idle:0",
+   "cols": 3,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "turning around on the spot: she pivots from facing right to facing the viewer. She keeps hold of her long staff in every frame.",
+   "frames": [
+    "head and shoulders beginning to turn toward the viewer, feet still pointing right",
+    "body in three-quarter view, turned halfway toward the viewer",
+    "facing the viewer directly, front view, feet shoulder-width apart, staff upright in one hand",
+    "front view, weight shifting to the other foot",
+    "three-quarter view continuing the turn, now angled toward the left"
+   ]
+  },
+  "crouchguard": {
+   "kind": "sheet",
+   "start": "crouch:3",
+   "cols": 3,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "a crouching guard. She stays crouched low in every frame (the same low crouch as the reference, never standing up). She keeps hold of her long staff in every frame.",
+   "frames": [
+    "the same low crouch, breathing in: shoulders slightly raised",
+    "the same low crouch, breathing out: shoulders slightly lowered, head a little lower",
+    "crouching guard: still crouched low, staff braced horizontally in front of her face with both hands, head ducked behind it",
+    "crouching guard absorbing a heavy impact: pushed back on her heels, staff shoved toward her face, eyes squeezed shut",
+    "crouching guard recovering: staff pushed back out in front, still crouched low"
+   ]
+  },
+  "guthit": {
+   "kind": "sheet",
+   "start": "idle:0",
+   "cols": 3,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "a hit reaction: she is punched hard in the stomach and doubles over. She keeps hold of her long staff in every frame.",
+   "frames": [
+    "the moment of impact: stomach driven back, body folding forward at the waist, mouth open in pain, hips pushed backward",
+    "doubled over deeper, head down, one arm clutching her stomach, knees buckling, sliding back",
+    "still bent over, staggering a half step backward",
+    "straightening up slowly, wincing",
+    "nearly recovered, upright, guard coming back"
+   ]
+  },
+  "triumph": {
+   "kind": "sheet",
+   "start": "idle:0",
+   "cols": 3,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "a victory pose after winning a fight. She keeps hold of her long staff in every frame.",
+   "frames": [
+    "spinning her staff in one hand beside her, relaxed confident smile",
+    "staff swinging up overhead in a flourish",
+    "planting the butt of the staff firmly on the ground beside her with one hand, other hand on her hip, chin lifting",
+    "the final pose: staff planted upright, hand on hip, chest out, chin raised proudly, eyes closed, serene smile",
+    "the same final pose, hair settling, eyes open looking at the viewer"
+   ]
+  },
+  "hover": {
+   "kind": "sheet",
+   "start": "air:3",
+   "cols": 3,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "gliding through the air with her wings. She is AIRBORNE in every frame with knees tucked exactly like the reference, feet never touching any ground, no ground drawn. Her small blue wings behind her hips beat slowly. She keeps hold of her long staff in every frame.",
+   "frames": [
+    "gliding, wings spread level, hair streaming back",
+    "gliding, wings raised up at the top of a wing beat",
+    "gliding, wings sweeping down in a down-stroke, body lifting slightly",
+    "gliding, wings at the bottom of the stroke, folded low",
+    "gliding, wings rising again toward level"
+   ],
+   "lift": 120
+  },
+  "brake": {
+   "kind": "sheet",
+   "start": "idle:0",
+   "cols": 3,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "skidding to a stop after a run: she leans back and digs her heels in, then stands up. She keeps hold of her long staff in every frame.",
+   "frames": [
+    "leaning far back, front heel dug into the ground, skidding forward, hair flung forward, staff held out behind for balance",
+    "still skidding, lower, both knees bent, slowing down",
+    "the skid ending, weight coming forward over her feet, knees still bent",
+    "straightening up",
+    "upright, almost in her stance"
+   ]
+  },
+  "hopback": {
+   "kind": "sheet",
+   "start": "idle:0",
+   "cols": 3,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "a quick evasive back-hop: she springs backward (toward the left) while still facing right, and lands. She keeps hold of her long staff in every frame.",
+   "frames": [
+    "crouching and pushing off her front foot, leaning backward",
+    "airborne hopping backward low over the ground, legs tucked under her, hair and skirt flung forward",
+    "the top of the low back-hop, body leaning back, legs starting to extend down",
+    "landing on her back foot, front foot still off the ground, knees bending to absorb",
+    "both feet down in a low stance, settling"
+   ]
+  },
+  "polerise": {
+   "kind": "sheet",
+   "start": "idle:0",
+   "cols": 3,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "an upward staff sweep that launches an opponent: she swings the staff from low in front of her straight up overhead; the staff tip bursts into flame at the top.",
+   "frames": [
+    "wind-up: knees bent, staff angled down low in front of her, tip near the ground, both hands gripping",
+    "the sweep starting: staff swinging upward through knee height, body rising",
+    "staff sweeping up through chest height, pointing forward-up, fast",
+    "staff nearly vertical, arms almost fully raised",
+    "the top of the sweep, exactly the pose of the second reference image: staff raised high overhead and its tip ablaze with fire"
+   ],
+   "refs": [
+    "staffrise:3"
+   ]
+  },
+  "longthrust": {
+   "kind": "sheet",
+   "start": "idle:0",
+   "cols": 2,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "a lunging staff thrust where her magic staff TELESCOPES to three times its normal length. Each frame is a wide panel.",
+   "frames": [
+    "wind-up: crouched, staff drawn far back at her hip, normal length",
+    "full extension: deep forward lunge, both arms straight, the staff magically extended to THREE TIMES its normal length, perfectly horizontal at chest height, stretching almost all the way across the wide panel to the right, its tip glowing gold",
+    "retracting: still in the lunge, the staff shrinking back to twice its normal length, horizontal"
+   ]
   }
  },
  "anims": {
@@ -401,6 +585,7 @@
     2,
     3,
     4,
+    2,
     5
    ],
    "fps": 14
@@ -479,6 +664,159 @@
     3,
     2,
     4
+   ],
+   "fps": 14
+  },
+  "wingbeat": {
+   "clip": "airsweep",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 14
+  },
+  "glidepoke": {
+   "clip": "airpoke",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 14
+  },
+  "staffthrust": {
+   "clip": "lunge",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    2,
+    5
+   ],
+   "fps": 14
+  },
+  "parry": {
+   "clip": "deflect",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 14
+  },
+  "turn": {
+   "clip": "turnaround",
+   "pick": [
+    3,
+    4
+   ],
+   "fps": 14
+  },
+  "crouchidle": {
+   "clip": "crouchguard",
+   "pick": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "fps": 4,
+   "mode": "loop"
+  },
+  "crouchblock": {
+   "clip": "crouchguard",
+   "pick": [
+    3,
+    4,
+    5
+   ],
+   "fps": 12
+  },
+  "hitlow": {
+   "clip": "guthit",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 12
+  },
+  "victory": {
+   "clip": "triumph",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 8
+  },
+  "glide": {
+   "clip": "hover",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  "skid": {
+   "clip": "brake",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 12
+  },
+  "backdash": {
+   "clip": "hopback",
+   "pick": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "fps": 14
+  },
+  "staffrise": {
+   "clip": "polerise",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 14
+  },
+  "extendthrust": {
+   "clip": "longthrust",
+   "pick": [
+    "lunge:1",
+    1,
+    "lunge:2",
+    2,
+    3,
+    "lunge:3",
+    "lunge:2",
+    "lunge:5"
    ],
    "fps": 14
   }

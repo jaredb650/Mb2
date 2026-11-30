@@ -21,6 +21,7 @@ Run: `node server.js` → http://localhost:8000 (`PORT=8102 node server.js` to p
     combat.js      hit/block/parry resolution, projectiles
     cine.js        scripted cinematics (own both bodies while they run)
     atlas.js       baked sprite atlases
+    animset.js     per-character animation direction for the cel animator (data only)
     anim.js        animation controller: game state → sprite frame (view only)
     fx.js          particles / blood / sparks / decals
     stage.js       stages
@@ -66,6 +67,16 @@ Run: `node server.js` → http://localhost:8000 (`PORT=8102 node server.js` to p
   feed back into game logic.
 - After changing a hitbox or frame data, re-run `node tools/bake/export_moves.js` and re-bake so
   `sync` matches.
+- **The cel animator** (`animset.js` + the `SET` paths in `anim.js`) is opt-in per character;
+  only `xamora` uses it so far. It adds eased cel timing, cel blending (smear under a snap,
+  dissolve over a settle, hard cut on any impact), state variants (low guard, body-blow
+  reaction, glide, victory), bridge clips (parry, turn, braking out of a run), sprite recoil,
+  footwork dust and breathing held poses. A character with no `ANIMSET` entry animates as before.
+  Its bookkeeping runs at draw time, once per logic frame (`sync`), and is view state only.
+  Combat stamps two view-only fields for it: `parryAt` and `lastHitY`.
+- An air move that stays active until landing holds its contact pose. Give a SWING the move flag
+  `airSwing` so its follow-through plays (dives keep the held pose). A sheet that ends on the hit
+  rewinds its wind-up during recovery. Both are tuned in `CFG.ANIM`.
 
 ## Verifying changes
 
@@ -75,6 +86,9 @@ There is no unit-test suite; verification is simulation + captures:
     node tools/dev/soak.mjs                  # real browser build, every pairing, watches for errors
     node tools/dev/sheet.mjs out.png '<json>'  # frame-by-frame contact sheet of the real game
     node tools/dev/tour.mjs /tmp/tour        # every menu screen
+    node tools/dev/animaudit.mjs <char>      # which moves sit on one sprite frame in play
+    node tools/dev/hitgallery.mjs <char> out.png   # every move's hitbox drawn over its contact frame
+    node tools/dev/clip.mjs out.mp4 '<json>' # record the real game to a 60 fps video
 
 To validate combat changes, drive the real input path (scripted pad input / `game.ai[i]`), not
 internal functions — otherwise buffering, cancel routes and direction snapshots are bypassed.
@@ -90,7 +104,8 @@ internal functions — otherwise buffering, cancel routes and direction snapshot
   before generating; look at every result before using it. `tools/gen/sheets/` is derived
   (`gen.py cut <char>` rebuilds it).
 - Most of `xamora`'s animations are generated; her `CHAR_FALLBACK` entries are only base moves
-  her kit never maps.
+  her kit never maps. Her hitboxes and active windows were fitted to that art with
+  `hitgallery.mjs` — when a move's art changes, re-fit the move, not the other way round.
 - `LOCKED_CHARS` (`menu.js`) gates an unfinished fighter to Training; currently empty.
 - Scripts run from `file://` too: atlas data loads via `<script>`, not `fetch`.
 - `CFG` is the only place tuning numbers belong.

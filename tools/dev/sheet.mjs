@@ -17,6 +17,9 @@
 //   cols             cells per row (default 10)
 //   debug            true → hitbox overlay
 //   stage            stage id
+//   mode             'versus' | 'cpu' | 'arcade' — a real match (rounds, KO, win poses); default is training
+//   at               [[frame, "js"], ...] run a snippet before that frame (game, f = P1, e = P2 in scope) —
+//                    for set-ups the pads cannot reach (teleport the dummy, set hp, end the round)
 import fs from 'fs';
 import { openGame } from './browser.mjs';
 
@@ -39,7 +42,7 @@ const res = await page.evaluate(async (o) => {
     } };
   };
   game.scene = 'fight'; game.dummyMode = 1;
-  Game.debugStart(o.char, o.opp, o.stage);
+  Game.debugStart(o.char, o.opp, o.stage, o.mode);
   // the match starts once its atlases resolve (a promise) — yield until the round is live
   for (let i = 0; i < 200 && (!game.match || game.match.phase === 'load'); i++) await new Promise(r => setTimeout(r, 10));
   game.fade = 0; game.fadeTo = 0;
@@ -49,6 +52,7 @@ const res = await page.evaluate(async (o) => {
   f.x = o.x; e.x = Math.min(CFG.WALL_R - 40, o.x + o.dist); f.prevX = f.x; e.prevX = e.x;
   game.ai = [null, null];
   window.__step(12);
+  if (o.mode) for (let i = 0; i < 600 && game.match && game.match.phase !== 'fight'; i++) window.__step(1);   // a real match: sit through the intro
   game.ai[0] = o.inputs ? scripted(o.inputs) : { update: () => ({}) };
   if (o.oppInputs) game.ai[1] = scripted(o.oppInputs);
   else if (o.oppMode === 'block') game.ai[1] = { update: () => (e.x > f.x ? { right: true } : { left: true }) };
@@ -62,7 +66,9 @@ const res = await page.evaluate(async (o) => {
   const sx = sheet.getContext('2d'); sx.imageSmoothingEnabled = false;
   const main = document.getElementById('game'), k = main.width / 1280;
   const log = [];
+  const at = (o.at || []).map(([fr, code]) => [fr, new Function('game', 'f', 'e', code)]);
   for (let i = 0, c = 0; i < o.frames; i++) {
+    for (const [fr, fn] of at) if (fr === i) fn(game, f, e);
     window.__step(1);
     log.push(`${f.state}${f.moveName ? '(' + f.moveName + ')' : ''}:${f.f}`);
     if (i % o.every) continue;

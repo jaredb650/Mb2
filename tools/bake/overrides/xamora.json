@@ -29,6 +29,70 @@
           2
         ]
       }
+    },
+    "dashpunch": {
+      "sync": {
+        "dashpunch": [
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "dashkick": {
+      "sync": {
+        "dashkick": [
+          2,
+          2,
+          3
+        ]
+      }
+    },
+    "staffthrust": {
+      "sync": {
+        "staffswat2": [
+          2,
+          2,
+          3
+        ],
+        "extendthrust": [
+          2,
+          2,
+          3
+        ],
+        "spearrush": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "glidepoke": {
+      "sync": {
+        "glidepoke": [
+          2,
+          3,
+          3
+        ]
+      }
+    },
+    "staffrise": {
+      "sync": {
+        "risingpole": [
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "extendthrust": {
+      "sync": {
+        "extendthrust": [
+          3,
+          3,
+          3
+        ]
+      }
     }
   }
 }

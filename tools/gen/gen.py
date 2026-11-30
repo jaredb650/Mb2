@@ -27,7 +27,9 @@ A clip is a VIDEO by default. Give it "kind": "sheet" to have an image model dra
 animation as ONE sprite-sheet image instead: cell 0 is the reference pose (it calibrates the
 scale), "frames" describes the other cells. About 5 cents instead of 15-40, and crisper; there
 are no in-betweens, so use it for moves that read as a few strong poses. Optional: "quality"
-(low | medium | high), "anchor" (feet | back | front | center).
+(low | medium | high), "anchor" (feet | back | front | center), "refs" (extra baked frames the
+sheet must match, e.g. ["staffrise:3"]). A sheet animation's pick may borrow a cell from another
+sheet of the same character: "pick": ["lunge:1", 1, 2, "lunge:5"].
 
       "upknee": { "kind": "sheet", "start": "idle:0", "cols": 3, "rows": 2,
                   "prompt": "a rising knee strike…",
@@ -170,6 +172,9 @@ def sheet_cells(path, c, cid):
     out as blobs (assigned to the cell holding their centre), so a limb or weapon that strays
     over a cell line stays with its owner instead of being sliced. Blobs are found on a coarse,
     slightly grown mask so detached details (a halo, a thin staff) stay with their body."""
+    ck = (path, os.path.getmtime(path), json.dumps(c, sort_keys=True))
+    if ck in _cells_cache:
+        return _cells_cache[ck]
     cols, rows = c.get('cols', 3), c.get('rows', 2)
     im = cut_sheet(Image.open(path))
     H, W = im.shape[:2]
@@ -210,35 +215,98 @@ def sheet_cells(path, c, cid):
     world_h = m_['frames'][m_['anims'][key]['f'][int(fi or 0)]][4]
     scale = world_h / float(ref.shape[0])
     anchor = c.get('anchor', 'feet')
-    out = []
+    feet = []
     for p in poses:
-        cell = np.zeros((SHEET_CELL, SHEET_CELL, 4), np.uint8)
+        if p is None:
+            feet.append(0); continue
+        h, w = p.shape[:2]
+        bx = np.where(p[int(h * 0.9):, :, 3] > 0)[1]            # the feet: where the pose meets the ground
+        if not len(bx) or anchor == 'center':
+            fx = w / 2
+        elif anchor == 'back':                                  # the rear foot stays where the idle stood
+            fx = np.percentile(bx, 12)
+        elif anchor == 'front':
+            fx = np.percentile(bx, 88)
+        else:
+            fx = (bx.min() + bx.max()) / 2
+        feet.append(fx)
+    # the seat is a square big enough for the widest / tallest pose about its feet point
+    # (a telescoping staff reaches far outside a normal cell)
+    need = SHEET_CELL
+    for p, fx in zip(poses, feet):
+        if p is not None:
+            need = max(need, 2 * fx + 8, 2 * (p.shape[1] - fx) + 8, p.shape[0] / FLOOR + 8)
+    S = int(-(-need // 64) * 64)
+    out = []
+    for p, fx in zip(poses, feet):
+        cell = np.zeros((S, S, 4), np.uint8)
         if p is not None:
             h, w = p.shape[:2]
-            bx = np.where(p[int(h * 0.9):, :, 3] > 0)[1]        # the feet: where the pose meets the ground
-            if not len(bx) or anchor == 'center':
-                fx = w / 2
-            elif anchor == 'back':                              # the rear foot stays where the idle stood
-                fx = np.percentile(bx, 12)
-            elif anchor == 'front':
-                fx = np.percentile(bx, 88)
-            else:
-                fx = (bx.min() + bx.max()) / 2
-            x = int(round(SHEET_CELL * 0.5 - fx)); y = int(SHEET_CELL * FLOOR) - h
+            x = int(round(S * 0.5 - fx)); y = int(S * FLOOR) - h
             xs0, ys0 = max(0, -x), max(0, -y)
-            xe, ye = min(w, SHEET_CELL - x), min(h, SHEET_CELL - y)
+            xe, ye = min(w, S - x), min(h, S - y)
             if xe > xs0 and ye > ys0:
                 cell[y + ys0:y + ye, x + xs0:x + xe] = p[ys0:ye, xs0:xe]
         out.append(cell)
+    _cells_cache[ck] = (out, scale)
     return out, scale
 
 
-def ingest(cid, key, clip, o, bg='green', ox=0.5, lift=0, c=None):
+_cells_cache = {}
+
+
+def pad_cell(cell, S):
+    """Grow a seated cell to S x S keeping its feet point at (S/2, S*FLOOR)."""
+    s0 = cell.shape[0]
+    if s0 == S:
+        return cell
+    out = np.zeros((S, S, 4), np.uint8)
+    x0 = (S - s0) // 2; y0 = int(S * FLOOR) - int(s0 * FLOOR)
+    out[y0:y0 + s0, x0:x0 + s0] = cell
+    return out
+
+
+def rescale_cell(cell, k):
+    """Resize a seated cell about its feet point so a cell from another sheet matches this sheet's scale."""
+    if abs(k - 1) < 0.01:
+        return cell
+    S = cell.shape[0]
+    im = Image.fromarray(cell, 'RGBA').resize((max(1, round(S * k)), max(1, round(S * k))), Image.LANCZOS)
+    a = np.asarray(im).copy(); a[..., 3] = np.where(a[..., 3] > 127, 255, 0)
+    if k > 1:                                        # growing: give it a seat that still holds it
+        S2 = int(-(-(S * k) // 64) * 64)
+        cell = pad_cell(cell, S2)
+        im = Image.fromarray(cell, 'RGBA').resize((max(1, round(S2 * k)), max(1, round(S2 * k))), Image.LANCZOS)
+        a = np.asarray(im).copy(); a[..., 3] = np.where(a[..., 3] > 127, 255, 0)
+        S = S2
+    out = np.zeros_like(cell)
+    ax, ay = S * 0.5, S * FLOOR                      # the feet point stays put
+    x0, y0 = int(round(ax - ax * k)), int(round(ay - ay * k))
+    sx0, sy0 = max(0, -x0), max(0, -y0)
+    w, h = min(a.shape[1] - sx0, S - max(0, x0)), min(a.shape[0] - sy0, S - max(0, y0))
+    if w > 0 and h > 0:
+        out[max(0, y0):max(0, y0) + h, max(0, x0):max(0, x0) + w] = a[sy0:sy0 + h, sx0:sx0 + w]
+    return out
+
+
+def ingest(cid, key, clip, o, bg='green', ox=0.5, lift=0, c=None, job=None):
     """Cut one game animation out of a clip. o = the job file's anim entry."""
     if clip.endswith('.png'):                    # an image-model sprite sheet: pick cells
         cells, scale = sheet_cells(clip, c or {}, cid)
-        pick = [int(i) for i in o.get('pick', range(len(cells)))]
-        sel = [cells[i] for i in pick if 0 <= i < len(cells) and cells[i][..., 3].any()]
+        pick = o.get('pick', list(range(len(cells))))
+        sel = []
+        for i in pick:
+            if isinstance(i, str) and ':' in i:   # "othersheet:3" — a cell borrowed from another sheet of this character
+                other, _, j = i.partition(':')
+                oc = (job or {}).get('clips', {}).get(other, {})
+                ocells, oscale = sheet_cells(clip_path(cid, other, oc), oc, cid)
+                cell = rescale_cell(ocells[int(j)], oscale / scale)
+            else:
+                cell = cells[int(i)] if 0 <= int(i) < len(cells) else None
+            if cell is not None and cell[..., 3].any():
+                sel.append(cell)
+        S = max(x.shape[0] for x in sel)             # cells from different sheets: pad to one seat size
+        sel = [pad_cell(x, S) for x in sel]
         write_sheet(cid, key, sel, o, scale, 0.5, 0, air=bool(lift))
         print(f'  {cid}/{key}: {len(sel)} cells from {os.path.basename(clip)} {pick} (scale {scale:.3f})')
         return
@@ -322,8 +390,11 @@ def generate(cid, name, c, job, key):
 
 def generate_sheet(cid, name, c, job, key):
     """One image-model call that draws the whole animation as a grid of poses."""
-    img = start_frame(cid, c.get('start', 'idle:0'), 0.5, c.get('lift', 0), job.get('bg', 'green'), c.get('flip', False))
-    buf = io.BytesIO(); img.save(buf, 'PNG')
+    def b64(spec):
+        buf = io.BytesIO()
+        start_frame(cid, spec, 0.5, c.get('lift', 0), job.get('bg', 'green'), c.get('flip', False)).save(buf, 'PNG')
+        return 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
+    images = [b64(c.get('start', 'idle:0'))] + [b64(r) for r in c.get('refs', [])]   # extra key poses the model must hit
     cols, rows = c.get('cols', 3), c.get('rows', 2)
     n = cols * rows
     steps = c.get('frames')
@@ -335,7 +406,10 @@ def generate_sheet(cid, name, c, job, key):
               f'Keep the character exactly the same size, proportions, outfit, colours and pixel-art style in every frame, side view facing right, '
               f'feet on the same baseline within a row, each pose fully inside its own cell with empty {bgname} space around it. '
               f'No borders, no grid lines, no text, no numbers, no shadows, no background scenery.')
-    body = {'prompt': prompt, 'image_urls': ['data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()],
+    if c.get('refs'):
+        prompt += (' The FIRST image is the reference for frame 1. The other image(s) are existing key frames of this same animation: '
+                   'the frames described as matching them must reproduce their pose, and every frame must match their art style exactly.')
+    body = {'prompt': prompt, 'image_urls': images,
             'image_size': {'width': SHEET_SIZE[0], 'height': SHEET_SIZE[1]}, 'quality': c.get('quality', 'medium'),
             'background': 'opaque', 'output_format': 'png', 'num_images': 1}
     sub = fal_call('https://queue.fal.run/' + SHEET_MODEL, key, body)
@@ -358,7 +432,21 @@ def cmd_run(a):
         sys.exit(f'over the --budget of ${a.budget:.2f}; raise it to proceed')
     if todo:
         key = fal_key()
-        pending = {n: (generate_sheet if job['clips'][n].get('kind') == 'sheet' else generate)(a.char, n, job['clips'][n], job, key) for n in todo}
+        # Submitted jobs are remembered on disk: a run that dies (or a submit that errors half way
+        # through the batch) picks the already-paid-for jobs back up instead of paying again.
+        pfile = os.path.join(CLIPS, a.char, '.pending.json')
+        pending = {n: tuple(v) for n, v in (json.load(open(pfile)) if os.path.exists(pfile) else {}).items() if n in todo}
+        for n in todo:
+            if n in pending:
+                continue
+            for attempt in (1, 2, 3):
+                try:
+                    pending[n] = (generate_sheet if job['clips'][n].get('kind') == 'sheet' else generate)(a.char, n, job['clips'][n], job, key)
+                    json.dump(pending, open(pfile, 'w'))
+                    break
+                except Exception as e:
+                    print(f'  clip {n}: submit failed ({e})' + (' — retrying' if attempt < 3 else ' — skipped'))
+                    time.sleep(4 * attempt)
         t0 = time.time()
         while pending and time.time() - t0 < 900:
             time.sleep(6)
@@ -375,9 +463,9 @@ def cmd_run(a):
                             print(f'  clip {n}: {out["video"].get("width")}x{out["video"].get("height")} {out["video"].get("num_frames")}f')
                     except Exception as e:
                         print(f'  clip {n}: FAILED ({e})')
-                    del pending[n]
+                    del pending[n]; json.dump(pending, open(pfile, 'w'))
                 elif st.get('status') not in ('IN_QUEUE', 'IN_PROGRESS'):
-                    print(f'  clip {n}: {st.get("status")}'); del pending[n]
+                    print(f'  clip {n}: {st.get("status")}'); del pending[n]; json.dump(pending, open(pfile, 'w'))
         for n in pending:
             print(f'  clip {n}: still running after 15 min — run again later')
     cmd_cut(a)
@@ -389,7 +477,7 @@ def cmd_cut(a):
         c = job['clips'].get(o['clip'], {})
         path = clip_path(a.char, o['clip'], c)
         if os.path.exists(path):
-            ingest(a.char, key, path, o, job.get('bg', 'green'), c.get('ox', 0.5), c.get('lift', 0), c)
+            ingest(a.char, key, path, o, job.get('bg', 'green'), c.get('ox', 0.5), c.get('lift', 0), c, job)
         else:
             print(f'  {a.char}/{key}: waiting on clip {o["clip"]}')
 

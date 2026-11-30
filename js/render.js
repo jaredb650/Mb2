@@ -49,6 +49,8 @@ function drawFighter(ctx, f, game, opt) {
   opt = opt || {};
   let rx, ry;
   if (opt.x != null) { rx = opt.x; ry = opt.y; } else { [rx, ry] = fighterPos(f, game); }
+  if (res.ox) rx += res.ox;            // cel animator: recoil / landing dip (the sprite, never the body)
+  if (res.oy) ry += res.oy;
   const v = f.view || {};
   const ko = game.koFreeze > 0;
   const flashAge = v.flashAt != null ? game.frame - v.flashAt : 99;
@@ -60,7 +62,21 @@ function drawFighter(ctx, f, game, opt) {
   const fr = res.fr;
   ctx.save();
   ctx.translate(Math.round(rx), Math.round(ry));
-  ctx.scale(f.facing === -1 ? -1 : 1, 1);
+  const face = (f.facing === -1 ? -1 : 1) * (res.flip ? -1 : 1);
+  ctx.scale(face, 1);
+  // cel animator: the cel this one replaced, carried for a few ticks — UNDER it as a smear behind
+  // a snap, or dissolving OVER it while a pose settles
+  const bl = (!opt.tint && !ko && res.blend && res.blend.page.naturalWidth && !res.rot && !res.blend.rot && !(f.invuln > 0)) ? res.blend : null;   // (not on top of the i-frame flicker)
+  const drawBlend = () => {
+    const b = bl.fr;
+    ctx.save();
+    if (bl.face !== face) ctx.scale(-1, 1);
+    ctx.globalAlpha = (opt.alpha != null ? opt.alpha : 1) * bl.alpha;
+    ctx.drawImage(bl.page, b[1], b[2], b[3], b[4], b[5], b[6], b[3], b[4]);
+    ctx.restore();
+  };
+  ctx.imageSmoothingEnabled = false;
+  if (bl && bl.mode === 'under') drawBlend();
   if (res.rot) {                       // stand-in pose tipped over (see anim.js CHAR_FALLBACK): spin about the sprite's
     const th = res.rot * Math.PI / 180;  // own centre, then rest the rotated body on the fighter's feet line
     const hh = Math.abs(fr[3] * Math.sin(th)) + Math.abs(fr[4] * Math.cos(th));
@@ -78,6 +94,7 @@ function drawFighter(ctx, f, game, opt) {
     ctx.drawImage(tintedFrame(res.page, fr, '#fff'), 0, 0, fr[3], fr[4], fr[5], fr[6], fr[3], fr[4]);
   } else {
     ctx.drawImage(res.page, fr[1], fr[2], fr[3], fr[4], fr[5], fr[6], fr[3], fr[4]);
+    if (bl && bl.mode === 'over') { drawBlend(); ctx.globalAlpha = alpha; }
     // contact flash: 2 frames solid white, then a quick fade — frame-locked to the hit
     if (flashAge < 5) {
       ctx.globalAlpha = alpha * (flashAge < 2 ? 1 : flashAge < 3 ? 0.6 : 0.3);

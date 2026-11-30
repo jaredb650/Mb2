@@ -43,6 +43,15 @@ across their real duration; idle/walk/run never restart mid-cycle; landings and 
 Every animation steps at one shared cadence (a new pose at most every 3 frames), so sheets made
 from 30 video frames and sheets made from 3 hand-picked poses move with the same rhythm.
 
+**A cel animator, piloted on Xamora.** On top of that, a character listed in `js/animset.js`
+is animated the way hand-drawn fighters are: cel timing is eased (the wind-up lingers, the
+frames into the hit flash by, the recovery settles), cels that are far apart blend for a few
+ticks (a smear behind a snap, a dissolve while a pose settles, never across an impact), states
+pick between clips (a low guard, a body-blow reaction, a wing-beat glide, a victory pose),
+short transition clips bridge states (the parry deflect, turning around, braking out of a
+run), a struck sprite recoils and springs back, footwork kicks up dust, and held poses keep
+breathing. Xamora is the only fighter on it so far.
+
 **Impact you can see.** The hit flash, hit-stop vibration and invulnerability flicker only ever
 existed for the old placeholder bodies. Sprites now get all of it, plus a guard pose that comes
 up *before* a blocked hit lands, afterimage trails, KO silhouettes, camera punch-ins on heavy
@@ -120,6 +129,7 @@ js/
   combat.js           hit / block / parry resolution, projectiles
   cine.js             scripted cinematics (finishers, throws, signature combos)
   atlas.js            baked sprite atlases
+  animset.js          per-character animation direction for the cel animator
   anim.js             animation controller: game state → sprite frame
   fx.js               particles, blood, sparks, decals
   stage.js            the five stages
@@ -173,6 +183,9 @@ node tools/sim/sim.js --matches 20          # headless CPU-vs-CPU matches + inva
 node tools/dev/soak.mjs                     # the same, in a real browser with rendering
 node tools/dev/sheet.mjs out.png '{"char":"brawler","action":"move:hook","frames":30}'   # frame-by-frame capture
 node tools/dev/tour.mjs /tmp/tour           # screenshots of every menu screen
+node tools/dev/animaudit.mjs xamora         # which moves sit on one sprite frame in play
+node tools/dev/hitgallery.mjs xamora /tmp/hits.png   # every hitbox drawn over its contact frame
+node tools/dev/clip.mjs /tmp/clip.mp4 '{"char":"xamora","opp":"vesper","mode":"versus","p1Mode":"cpu","oppMode":"cpu","frames":900}'   # record a fight
 ```
 
 The `tools/dev` scripts need `playwright-core` and a Chromium build (see `tools/dev/README.md`).
