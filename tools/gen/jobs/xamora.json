@@ -95,6 +95,111 @@
    "lift": 150,
    "duration": 2,
    "prompt": "2D pixel art fighting game sprite animation. The woman is in mid-air, jumping. While airborne she points her open palm diagonally down toward the lower right and casts a small glowing white-blue orb of magic from her hand, then tucks back into her jumping pose. She stays airborne in the same place in the frame the whole time, never landing."
+  },
+  "lunge": {
+   "kind": "sheet",
+   "start": "idle:0",
+   "cols": 3,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "a fast lunging two-handed staff thrust. She steps forward and drives the tip of her staff straight out horizontally at chest height, then pulls back to guard.",
+   "frames": [
+    "crouching slightly, staff drawn back at her hip, wings tucked",
+    "front foot stepping forward, staff starting to push out",
+    "full extension: deep lunge, both arms straight, staff horizontal pointing right at chest height",
+    "holding the extended thrust, wings flared back",
+    "recovering upright, staff pulled halfway back"
+   ]
+  },
+  "sidekick": {
+   "kind": "sheet",
+   "start": "idle:0",
+   "cols": 3,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "a hard stepping side kick. She plants her back foot, chambers her front knee and thrusts her front armoured boot straight out to the right at waist height, staff held upright in her rear hand for balance.",
+   "frames": [
+    "front knee lifted and chambered high, leaning back slightly",
+    "leg half extended toward the right",
+    "full extension: front leg perfectly horizontal at waist height, heel driving right, body leaning back",
+    "same full extension, held",
+    "leg retracting, foot coming back down to the ground"
+   ]
+  },
+  "slide": {
+   "kind": "sheet",
+   "start": "idle:0",
+   "cols": 3,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "a low feet-first slide tackle along the ground toward the right. She drops low and slides with her leading leg stretched out along the floor, leaning back on one hand, staff held along her body.",
+   "frames": [
+    "dropping low into a deep crouch, front leg starting to shoot forward",
+    "sliding on the ground: leading leg fully stretched out to the right along the floor, torso leaning far back, very low to the ground",
+    "same low slide, held, slightly more stretched",
+    "end of the slide: sitting low, front knee bending, starting to push up",
+    "rising to a low crouch, almost standing"
+   ]
+  },
+  "grab": {
+   "kind": "sheet",
+   "start": "idle:0",
+   "cols": 3,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "a quick grab attempt. She lunges one step forward and shoots her free front hand out, open, to seize an opponent by the collar at chest height, while her other hand keeps the staff back behind her. No opponent is drawn.",
+   "frames": [
+    "leaning forward, front hand starting to reach out, open",
+    "full reach: front arm fully extended to the right at chest height, open grasping hand, deep forward lean",
+    "hand clenched into a fist as if gripping cloth, arm still extended",
+    "pulling the clenched hand back toward her chest",
+    "returning to her upright stance"
+   ]
+  },
+  "toss": {
+   "kind": "sheet",
+   "start": "idle:0",
+   "cols": 3,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "a judo overhead throw performed on an invisible opponent (no opponent is drawn). She grips in front of her with both hands, heaves upward, arches back and hurls the invisible weight over her head to slam it down behind her (toward the left). Staff slung on her back.",
+   "frames": [
+    "both hands gripping forward at chest height, knees bent, loading",
+    "heaving upward: both arms lifting high in front, back starting to arch",
+    "peak: both arms straight overhead, body arched backward, looking up",
+    "arms swung down behind her toward the left, torso twisted back, follow-through",
+    "recovering, turning back toward the right into guard"
+   ]
+  },
+  "kip": {
+   "kind": "sheet",
+   "start": "idle:0",
+   "cols": 3,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "a kip-up: springing from lying on the ground back onto her feet. She grips her long staff in her right hand in EVERY frame, including while lying down and while crouching; the staff never leaves her hand and never disappears.",
+   "frames": [
+    "lying flat on her back on the ground, head toward the left, feet toward the right, staff gripped in her hand lying along her body",
+    "still on her back, both legs swung up and back over her body, knees tucked toward her chest, staff in hand",
+    "kicking both legs up and forward, hips leaving the ground, back arched, body airborne just above the floor, staff in hand",
+    "landing on both feet in a deep crouch, staff held upright in her hand, planted on the ground",
+    "rising from the crouch, nearly upright, staff upright in her hand"
+   ]
+  },
+  "roll": {
+   "kind": "sheet",
+   "start": "idle:0",
+   "cols": 3,
+   "rows": 2,
+   "quality": "medium",
+   "prompt": "a tight evasive roll along the ground: she tucks into a ball, rolls over her shoulder and comes up in a crouch.",
+   "frames": [
+    "dropping into a tight crouch, chin tucked, staff hugged against her body",
+    "tucked into a ball on the ground, rolling over her shoulder, back on the floor, knees to chest, boots in the air",
+    "still a tight ball, upside-down a little further round, weight on her upper back",
+    "coming out of the roll onto her feet in a low crouch",
+    "low crouch, one knee down, head up, ready"
+   ]
   }
  },
  "anims": {
@@ -277,6 +382,105 @@
     13,
     15
    ]
+  },
+  "dashpunch": {
+   "clip": "lunge",
+   "pick": [
+    1,
+    2,
+    3,
+    2,
+    5
+   ],
+   "fps": 14
+  },
+  "dashkick": {
+   "clip": "sidekick",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 14
+  },
+  "slidetackle": {
+   "clip": "slide",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 12
+  },
+  "throwgrab": {
+   "clip": "grab",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 14
+  },
+  "clinchgrab": {
+   "clip": "grab",
+   "pick": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "fps": 14
+  },
+  "throwanim": {
+   "clip": "toss",
+   "pick": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 10
+  },
+  "kipup": {
+   "clip": "kip",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 14
+  },
+  "wakeuproll": {
+   "clip": "roll",
+   "pick": [
+    1,
+    2,
+    3,
+    2,
+    3,
+    4
+   ],
+   "fps": 14
+  },
+  "backroll": {
+   "clip": "roll",
+   "pick": [
+    1,
+    3,
+    2,
+    3,
+    2,
+    4
+   ],
+   "fps": 14
   }
  }
 }

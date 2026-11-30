@@ -20,6 +20,15 @@
           6
         ]
       }
+    },
+    "slidetackle": {
+      "sync": {
+        "slidetackle": [
+          1,
+          1,
+          2
+        ]
+      }
     }
   }
 }

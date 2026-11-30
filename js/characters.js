@@ -263,6 +263,10 @@ CHARACTERS.vesper = {
 // disjointed long-reach staff (P) + magic (K). Slow, tanky, big damage. Poses borrow brawler anims for now.
 const XAMORA_MOVES = {
   ...MOVES,
+  // dash attacks: her own art (a lunging staff thrust and a stepping side kick), so the boxes sit
+  // on the drawn staff / boot. The thrust reaches further than a fist, and pays for it in damage.
+  dashpunch: { ...MOVES.dashpunch, damage: 56, hitbox: { x: 40, y: -140, w: 150, h: 30 } },
+  dashkick: { ...MOVES.dashkick, hitbox: { x: 30, y: -158, w: 128, h: 40 } },
   // ── STAFF (P) — long disjoint reach, swats them back ──
   // neutral-P STAFF SWAT rekka, link 1: a horizontal staff SWING (swats them back).
   staffswat: { anim: 'staffswing', startup: 6, active: 5, recovery: 12, damage: 20, hitstun: 16, blockstun: 11, stamina: 3,

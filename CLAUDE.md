@@ -85,10 +85,12 @@ internal functions — otherwise buffering, cancel routes and direction snapshot
 - Char #2's id is `vesper`; her display name is ANDROMEDA. Don't rename the id.
 - `brawler` (MEKA) owns the base `MOVES` table; other kits spread it and override.
 - New/replacement animations are generated with `tools/gen/gen.py` (job file per character →
-  clip from an image-to-video model → `tools/bake/gen.json` → bake). Read `tools/gen/README.md`
-  before generating; look at every clip before using it. `tools/gen/sheets/` is derived
+  an image-model sprite sheet (`"kind": "sheet"`, ~5¢, the default choice) or a video clip
+  (15–40¢, for long flowing motion) → `tools/bake/gen.json` → bake). Read `tools/gen/README.md`
+  before generating; look at every result before using it. `tools/gen/sheets/` is derived
   (`gen.py cut <char>` rebuilds it).
-- `xamora`'s reactions/casts/air attacks are generated; a few moves still use `CHAR_FALLBACK`.
+- Most of `xamora`'s animations are generated; her `CHAR_FALLBACK` entries are only base moves
+  her kit never maps.
 - `LOCKED_CHARS` (`menu.js`) gates an unfinished fighter to Training; currently empty.
 - Scripts run from `file://` too: atlas data loads via `<script>`, not `fetch`.
 - `CFG` is the only place tuning numbers belong.

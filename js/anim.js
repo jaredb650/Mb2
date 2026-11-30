@@ -62,15 +62,11 @@ const Anim = (() => {
   const CHAR_FALLBACK = {
     vesper: { clinchknee: ['frontkick'] },          // no knee art: a short kick reads better than her knife stab
     brawler: { magiccombo: ['supercombo'] },        // his auto-combo is the same teleport-strike as the super combo
-    // XAMORA: locomotion, staff attacks and (generated) hit reactions are real art. The moves below
-    // still borrow the nearest staff animation until their own sheets are generated (tools/gen).
+    // XAMORA: her whole kit has its own art now (much of it generated, tools/gen). These are base
+    // moves her kit never maps to a button; they borrow a staff animation in case one is ever reached.
     xamora: {
-      staffsweeplow: ['staffswing'], staffvert: ['staffrise'], cross: ['staffthrust'], sweep: ['staffslam'],
-      airpunch: ['staffswing'], jumpkick: ['staffthrust'], divekick: ['staffslam'],
       jab: ['staffswing'], frontkick: ['staffthrust'], legkick: ['staffswing'], soccer: ['staffslam'],
-      dashpunch: ['staffthrust'], dashkick: ['staffswing'], slidetackle: ['staffswing'], uppercut: ['staffrise'],
-      clinchgrab: ['staffthrust'], throwgrab: ['staffthrust'], throwanim: ['staffrise'], superstart: ['staffrise@last'],
-      backroll: ['getup'], wakeuproll: ['getup'], kipup: ['getup'], crumpled: ['crumple@last'],
+      uppercut: ['staffrise'], crumpled: ['crumple@last'],
     },
   };
 

@@ -100,9 +100,9 @@ Training keys: `1` dummy stands · `2` dummy blocks · `3` dummy fights back · 
 | **BLACKWILL** | heavy grappler | machete rekkas, armor, grenades and molotovs, a chainsaw command grab |
 | **XAMORA** | winged staff zoner | long staff pokes, traps and orbs, a command grab, glide, a meteor-storm super |
 
-Xamora shipped in the original with 13 of ~70 animations. Her hit reactions, knockdown, get-up,
-casts and air attacks were generated with `tools/gen` (see below); a few rarely-seen moves
-(dash attacks, throws) still borrow her other staff animations.
+Xamora shipped in the original with 13 of ~70 animations. The rest of her kit — hit reactions,
+knockdown, get-up, casts, air attacks, dash attacks, grab, throw, rolls — was generated with
+`tools/gen` (see below).
 
 ## Project layout
 
@@ -132,7 +132,7 @@ js/
 assets/atlas/         baked sprites (generated — do not edit by hand)
 assets/sfx/           sound effects
 tools/bake/           the sprite pipeline
-tools/gen/            generate new animations with an image-to-video model
+tools/gen/            generate new animations (image-model sprite sheets or video clips)
 tools/sim/            headless logic simulator (CPU vs CPU, invariant checks)
 tools/dev/            headless-browser capture tools (contact sheets, soak test)
 ```
@@ -154,9 +154,10 @@ bake aligns it, and the animation controller picks it up by key.
 
 ## Generating new animations
 
-`tools/gen/gen.py` makes a new animation with an image-to-video model, starting from the
-character's own baked sprite so the result needs no hand-scaling or alignment, and registers it
-for the bake. Describe the clip in `tools/gen/jobs/<char>.json`, then:
+`tools/gen/gen.py` makes a new animation with an image model (a 6-pose sprite sheet, about 5¢)
+or an image-to-video model (a clip to pick frames from, 15–40¢), starting from the character's
+own baked sprite so the result needs no hand-scaling or alignment, and registers it for the
+bake. Describe it in `tools/gen/jobs/<char>.json`, then:
 
 ```bash
 FAL_KEY=… python3 tools/gen/gen.py run xamora        # generate missing clips (fal.ai), cut frames
