@@ -1,387 +1,150 @@
 // ─────────────────────────────────────────────────────────────
-// Mindless Brawler II — Main Game Loop, Round Flow & Hotkeys
-// Deterministic 60Hz logic accumulator + interpolated pixel render.
+// main.js — boot, display pipeline, and the frame loop.
+//
+// DISPLAY. The fight is rendered into a fixed 1280×720 "world" buffer where
+// one sprite pixel is exactly one buffer pixel. That buffer is then blitted to
+// the screen canvas at a whole-number scale K with nearest-neighbour sampling
+// (the camera — zoom punches + screen shake — is just the source rectangle of
+// that blit), and the HUD / menus are drawn on top in screen space. The browser
+// scales the K× canvas down to fit the window, so pixels stay evenly sized at
+// any window size instead of the uneven rows a fractional nearest-neighbour
+// upscale produces.
+//
+// TIME. Logic is a fixed 60Hz step (game.js: logicStep); rendering interpolates
+// body positions between steps for displays faster than 60Hz.
 // ─────────────────────────────────────────────────────────────
-'use strict';
+const screenCanvas = document.getElementById('game');
+const sctx = screenCanvas.getContext('2d');
+const worldCanvas = document.createElement('canvas');
+worldCanvas.width = CFG.STAGE_W; worldCanvas.height = CFG.STAGE_H;
+const wctx = worldCanvas.getContext('2d');
+const DISPLAY = { K: 2, env: { world: worldCanvas, wctx } };
 
+function fitDisplay() {
+  const dpr = window.devicePixelRatio || 1;
+  const fit = Math.min(window.innerWidth / CFG.STAGE_W, window.innerHeight / CFG.STAGE_H);
+  const K = Math.max(1, Math.min(3, Math.ceil(fit * dpr - 0.02)));
+  if (K !== DISPLAY.K || screenCanvas.width !== CFG.STAGE_W * K) {
+    DISPLAY.K = K;
+    screenCanvas.width = CFG.STAGE_W * K; screenCanvas.height = CFG.STAGE_H * K;
+    DISPLAY.scan = null;
+  }
+}
+window.addEventListener('resize', fitDisplay);
+fitDisplay();
+
+// World → screen, through the camera: zoom about the focus point + shake, clamped so the
+// source rectangle never leaves the buffer (no black edges, ever).
+function blitWorld() {
+  const K = DISPLAY.K, W = CFG.STAGE_W, H = CFG.STAGE_H, cam = game.cam;
+  const shakeOn = Options.get('shake') !== false;
+  const sh = shakeOn ? game.shake : 0;
+  let zoom = cam.zoom + cam.kick + (sh > 0 ? Math.min(0.05, sh * 0.0022) + 0.012 : 0);
+  if (zoom < 1.0005) zoom = 1;
+  const sw = W / zoom, shh = H / zoom;
+  let sx = cam.x - sw / 2, sy = cam.y - shh / 2;
+  if (sh > 0) {
+    sx += (Math.random() - 0.5) * sh * 2 + (game.shakeDir || 0) * sh;
+    sy += (Math.random() - 0.5) * sh * 2;
+  }
+  sx = Math.max(0, Math.min(W - sw, sx)); sy = Math.max(0, Math.min(H - shh, sy));
+  sctx.setTransform(1, 0, 0, 1, 0, 0);
+  sctx.imageSmoothingEnabled = zoom !== 1;      // exact 1:1 → hard pixels; mid-zoom → smooth (no shimmering rows)
+  sctx.drawImage(worldCanvas, sx, sy, sw, shh, 0, 0, W * K, H * K);
+  DISPLAY.view = { sx, sy, zoom };
+}
+
+// Optional CRT pass: scanlines + a soft vignette (toggle V / options).
+function drawCRT() {
+  const K = DISPLAY.K, W = CFG.STAGE_W * K, H = CFG.STAGE_H * K;
+  if (!DISPLAY.scan) {
+    const c = document.createElement('canvas'); c.width = 4; c.height = Math.max(2, K * 2);
+    const x = c.getContext('2d');
+    x.fillStyle = 'rgba(0,0,0,0.22)'; x.fillRect(0, c.height / 2, 4, c.height / 2);
+    DISPLAY.scan = sctx.createPattern(c, 'repeat');
+    const g = sctx.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 0.95);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.42)');
+    DISPLAY.vignette = g;
+  }
+  sctx.setTransform(1, 0, 0, 1, 0, 0);
+  sctx.fillStyle = DISPLAY.scan; sctx.fillRect(0, 0, W, H);
+  sctx.fillStyle = DISPLAY.vignette; sctx.fillRect(0, 0, W, H);
+}
+
+function sceneMusic() {
+  const m = game.match;
+  if (game.scene === 'title' || game.scene === 'ending') return 'title';
+  if (game.scene === 'fight' || game.scene === 'paused') {
+    if (!m || m.phase === 'load') return null;
+    const info = (typeof stageInfo === 'function') ? stageInfo(m.stage) : null;
+    return (info && info.music) || 'fight';
+  }
+  if (game.scene === 'paused' || (game.scene === 'movelist' && game.menu.returnTo === 'paused')) {
+    const info = m && (typeof stageInfo === 'function') ? stageInfo(m.stage) : null;
+    return (info && info.music) || 'fight';
+  }
+  return 'select';
+}
+
+function drawFrame(alpha) {
+  const K = DISPLAY.K;
+  const menuScene = game.scene !== 'fight' && game.scene !== 'paused' && !(game.scene === 'movelist' && game.menu.returnTo === 'paused');
+  sctx.setTransform(K, 0, 0, K, 0, 0);
+  sctx.imageSmoothingEnabled = false;
+  if (menuScene) {
+    drawMenu(sctx, game, DISPLAY.env);
+  } else {
+    const m = game.match;
+    if (!m || m.phase === 'load') drawLoading(sctx);
+    else {
+      render(wctx, game, alpha);
+      blitWorld();
+      sctx.setTransform(K, 0, 0, K, 0, 0);
+      sctx.imageSmoothingEnabled = false;
+      HUD.draw(sctx);
+      if (m.phase === 'matchEnd') drawResults(sctx, game);
+      if (game.scene === 'paused') drawPauseOverlay(sctx, game);
+      if (game.scene === 'movelist') drawMoveList(sctx, game, null);
+    }
+  }
+  if (game.fade > 0.01) { sctx.fillStyle = `rgba(4,4,8,${Math.min(1, game.fade)})`; sctx.fillRect(0, 0, CFG.STAGE_W, CFG.STAGE_H); }
+  if (Options.get('crt')) drawCRT();
+}
+
+// fixed timestep with a panic cap (background tabs etc.)
+let lastTime = performance.now();
+let acc = 0;
+const STEP = 1000 / 60;
+
+function frame(now) {
+  acc += Math.min(now - lastTime, 250);
+  lastTime = now;
+  while (acc >= STEP) { logicStep(); acc -= STEP; }
+  if (typeof Music !== 'undefined') {
+    const track = sceneMusic();
+    if (track) Music.play(track);
+    else if (game.scene === 'fight' && game.match && game.match.phase === 'load') Music.stop(300);
+    if (game.scene === 'paused' || (game.scene === 'movelist' && game.menu.returnTo === 'paused')) Music.duck(0.6, 220);   // muffled under the pause menu
+    const m = game.match;
+    if (m && game.scene === 'fight' && Music.setIntensity) {
+      const [a, b] = game.fighters;
+      const low = 1 - Math.min(a.hp / a.stats.maxHp, b.hp / b.stats.maxHp);
+      Music.setIntensity(Math.min(1, 0.35 + low * 0.55 + (m.wins[0] + m.wins[1]) * 0.1));
+    }
+  }
+  drawFrame(CFG.RENDER_INTERP ? Math.max(0, Math.min(1, acc / STEP)) : 1);
+  requestAnimationFrame(frame);
+}
+
+applyOptions();
+Atlas.loadMany(CHAR_ROSTER.slice(0, 2));          // warm the first fighters; the rest load on demand
+for (const id of CHAR_ROSTER) HUD.portrait(id);
+requestAnimationFrame(frame);
+
+// dev/QA entry: jump straight into a fight (tools/dev/*)
 const Game = {
-  canvas: null,
-  ctx: null,
-  p1: null,
-  p2: null,
-  p1Pad: new Pad(BINDINGS.p1, 0),
-  p2Pad: new Pad(BINDINGS.p2, 1),
-  ai: new AIController(),
-
-  matchMode: 'arcade', // 'arcade' | 'versus' | 'training'
-  p2Mode: 'cpu',       // 'human' | 'idle' | 'block' | 'cpu'
-  arenaId: 'alley',
-  debugBoxes: false,
-
-  tick: 0,
-  roundNumber: 1,
-  roundState: 'intro', // 'intro' | 'fight' | 'ko'
-  roundTimer: 0,
-  koTriggered: false,
-  winner: null,
-  matchWinner: null,
-
-  hitstop: 0,
-  superFreeze: 0,
-  superOwner: null,
-  koFreeze: 0,
-  slowmo: 0,
-  flash: 0,
-  impactDim: 0,
-
-  banner: '',
-  bannerSub: '',
-  bannerColor: '#ffd24a',
-  bannerTimer: 0,
-
-  init() {
-    if (typeof document !== 'undefined') {
-      this.canvas = document.getElementById('game');
-      if (this.canvas) {
-        this.ctx = this.canvas.getContext('2d');
-        this.ctx.imageSmoothingEnabled = false;
-      }
-    }
-    this.p1 = new Fighter(0, 390, 1, 'brawler');
-    this.p2 = new Fighter(1, CFG.STAGE_W - 390, -1, 'vesper');
-  },
-
-  startMatch(p1Char, p2Char, arenaId) {
-    this.arenaId = arenaId || 'alley';
-    ArenaRenderer.currentId = this.arenaId;
-    if (typeof SpriteBank !== 'undefined') {
-      SpriteBank.preloadCharacter(p1Char || 'brawler');
-      SpriteBank.preloadCharacter(p2Char || 'vesper');
-    }
-    this.p1 = new Fighter(0, 390, 1, p1Char || 'brawler');
-    this.p2 = new Fighter(1, CFG.STAGE_W - 390, -1, p2Char || 'vesper');
-    this.p1.roundWins = 0;
-    this.p2.roundWins = 0;
-    this.roundNumber = 1;
-    this.matchWinner = null;
-    VFX.reset();
-    this.startRound();
-    playMusic('fight');
-  },
-
-  startRound() {
-    this.p1.reset(390, 1);
-    this.p2.reset(CFG.STAGE_W - 390, -1);
-    this.p1Pad.reset();
-    this.p2Pad.reset();
-    this.ai.reset();
-    Combat.reset();
-    Cinematics.reset();
-    VFX.clearRound();
-
-    this.koTriggered = false;
-    this.winner = null;
-    this.hitstop = 0;
-    this.superFreeze = 0;
-    this.superOwner = null;
-    this.koFreeze = 0;
-    this.slowmo = 0;
-    this.flash = 0;
-    this.impactDim = 0;
-
-    if (this.matchMode === 'training') {
-      this.roundState = 'fight';
-      this.roundTimer = 0;
-      this.setBanner('TRAINING LAB', 'KEYS 1-4 DUMMY · 5 FULL METER · 0 HITBOXES', '#4fc3f7', 90);
-    } else {
-      this.roundState = 'intro';
-      this.roundTimer = 76;
-      this.setBanner(`ROUND ${this.roundNumber}`, `${this.p1.char.name}  VS  ${this.p2.char.name}`, '#ffd24a', 55);
-    }
-  },
-
-  setBanner(text, sub, color, duration) {
-    this.banner = text;
-    this.bannerSub = sub || '';
-    this.bannerColor = color || '#ffd24a';
-    this.bannerTimer = duration || 60;
-  },
-
-  processSystemKeys() {
-    while (KeyQueue.length > 0) {
-      const code = KeyQueue.shift();
-
-      // Universal audio & visual hotkeys work anywhere
-      if (code === 'KeyM') {
-        const muted = toggleMute();
-        addCallout(CFG.STAGE_W / 2, 130, muted ? 'AUDIO MUTED' : 'AUDIO ON', '#ffd24a', 0.9);
-        continue;
-      }
-      if (code === 'KeyN') {
-        const bgm = toggleBgm();
-        addCallout(CFG.STAGE_W / 2, 130, bgm ? 'BGM ON' : 'BGM OFF', '#4fc3f7', 0.9);
-        continue;
-      }
-      if (code === 'KeyV') {
-        CFG.RETRO.enabled = !CFG.RETRO.enabled;
-        addCallout(CFG.STAGE_W / 2, 130, CFG.RETRO.enabled ? 'CRT FILTER ON' : 'CRT FILTER OFF', '#7ee08a', 0.9);
-        continue;
-      }
-
-      // Route to active menu screen if not playing
-      if (Menu.screen !== 'playing') {
-        Menu.handleKey(code, this);
-        continue;
-      }
-
-      // Pause toggle
-      if (code === 'Escape' || code === 'KeyP') {
-        Menu.cursor = 0;
-        Menu.screen = 'pause';
-        playSfx('ui_move');
-        continue;
-      }
-
-      // Original System Hotkeys (1-5, 0, R)
-      if (code === 'Digit1') { this.p2Mode = 'human'; addCallout(CFG.STAGE_W / 2, 140, 'P2: HUMAN', '#ef7a5a', 1.0); }
-      else if (code === 'Digit2') { this.p2Mode = 'idle'; addCallout(CFG.STAGE_W / 2, 140, 'P2: IDLE DUMMY', '#4fc3f7', 1.0); }
-      else if (code === 'Digit3') { this.p2Mode = 'block'; addCallout(CFG.STAGE_W / 2, 140, 'P2: AUTO-BLOCK', '#ffd24a', 1.0); }
-      else if (code === 'Digit4') { this.p2Mode = 'cpu'; addCallout(CFG.STAGE_W / 2, 140, 'P2: CPU', '#7ee08a', 1.0); }
-      else if (code === 'Digit5') {
-        this.p1.meter = CFG.MAX_METER;
-        this.p2.meter = CFG.MAX_METER;
-        playSfx('meter_ready');
-        addCallout(CFG.STAGE_W / 2, 140, 'METERS FULL!', '#ffd24a', 1.0);
-      } else if (code === 'Digit0') {
-        this.debugBoxes = !this.debugBoxes;
-        addCallout(CFG.STAGE_W / 2, 140, this.debugBoxes ? 'HITBOXES ON' : 'HITBOXES OFF', '#4fc3f7', 0.95);
-      } else if (code === 'KeyR' && this.matchMode === 'training') {
-        this.startRound();
-      }
-    }
-  },
-
-  stepLogic() {
-    this.tick++;
-    this.processSystemKeys();
-    if (Menu.screen !== 'playing') return;
-
-    if (this.bannerTimer > 0) this.bannerTimer--;
-    if (this.flash > 0) this.flash--;
-    if (this.impactDim > 0) this.impactDim--;
-
-    // Always update VFX softly even during slowmo/KO
-    updateVfx();
-
-    // Freeze frames (KO blackout, Super freeze, Hitstop) — still poll pads so inputs buffer cleanly!
-    const frozen = this.koFreeze > 0 || this.superFreeze > 0 || this.hitstop > 0;
-    const p2Src = this.p2Mode === 'human' ? null : this.ai.sample(this.p2, this.p1, this.p2Mode);
-    this.p1Pad.poll(null, frozen);
-    this.p2Pad.poll(p2Src, frozen);
-
-    if (this.koFreeze > 0) { this.koFreeze--; return; }
-    if (this.superFreeze > 0) { this.superFreeze--; return; }
-    if (this.hitstop > 0) { this.hitstop--; return; }
-
-    // KO Slow-motion cadence (update sim every 3rd tick)
-    if (this.slowmo > 0) {
-      this.slowmo--;
-      if (this.slowmo % 3 !== 0) return;
-    }
-
-    // Round Intro Lockout
-    if (this.roundState === 'intro') {
-      this.roundTimer--;
-      if (this.roundTimer === 20) {
-        this.setBanner('FIGHT!!', '', '#ff3b4e', 30);
-        playSfx('fight_start');
-      }
-      if (this.roundTimer <= 0) {
-        this.roundState = 'fight';
-      }
-      return;
-    }
-
-    // Active Cinematics Sequencer
-    if (Cinematics.isRunning()) {
-      Cinematics.update(this.p1Pad, this.p2Pad, this);
-      this.p1.clampToStage();
-      this.p2.clampToStage();
-    } else {
-      // Witch Time slows the affected fighter by 50% (skip every other update tick)
-      const p1SlowSkip = this.p1.witchSlowTimer > 0 && ((this.tick & 1) === 1);
-      const p2SlowSkip = this.p2.witchSlowTimer > 0 && ((this.tick & 1) === 1);
-      if (this.p1.witchSlowTimer > 0) this.p1.witchSlowTimer--;
-      if (this.p2.witchSlowTimer > 0) this.p2.witchSlowTimer--;
-
-      if (!p1SlowSkip) this.p1.update(this.p1Pad, this.p2, this);
-      if (!p2SlowSkip) this.p2.update(this.p2Pad, this.p1, this);
-
-      // Pushbox separation, melee collision & projectile updates
-      Combat.resolvePushboxes(this.p1, this.p2);
-      Combat.resolveMelee(this.p1, this.p2, this.p1Pad, this.p2Pad, this);
-      Combat.updateProjectiles(this.p1, this.p2, this.p1Pad, this.p2Pad, this);
-    }
-
-    // Training mode auto-heal after returning to neutral!
-    if (this.matchMode === 'training' && !this.koTriggered) {
-      for (const f of [this.p1, this.p2]) {
-        if (f.isActionable() && f.hp < f.maxHp && f.stateFrame > 45) {
-          f.hp = Math.min(f.maxHp, f.hp + 12);
-        }
-      }
-    }
-
-    // KO & Round / Match Progression
-    if (this.koTriggered && this.roundState !== 'ko') {
-      this.roundState = 'ko';
-      this.roundTimer = 115;
-    }
-    if (this.roundState === 'ko') {
-      this.roundTimer--;
-      if (this.roundTimer <= 0) {
-        if (this.matchMode === 'training') {
-          this.startRound();
-        } else {
-          if (this.winner) this.winner.roundWins++;
-          if (this.p1.roundWins >= CFG.ROUNDS_TO_WIN || this.p2.roundWins >= CFG.ROUNDS_TO_WIN) {
-            this.matchWinner = this.p1.roundWins >= CFG.ROUNDS_TO_WIN ? this.p1 : this.p2;
-            Menu.cursor = 0;
-            Menu.screen = 'matchover';
-          } else {
-            this.roundNumber++;
-            this.startRound();
-          }
-        }
-      }
-    }
-  },
-
-  render(alpha) {
-    const ctx = this.ctx;
-    if (!ctx) return;
-
-    ctx.save();
-    ctx.imageSmoothingEnabled = false;
-    ctx.fillStyle = '#080912';
-    ctx.fillRect(0, 0, CFG.STAGE_W, CFG.STAGE_H);
-
-    if (Menu.screen === 'title' || Menu.screen === 'select' || Menu.screen === 'movelist') {
-      Menu.draw(ctx, this);
-      HUD.drawRetroPost(ctx);
-      ctx.restore();
-      return;
-    }
-
-    // Camera Shake, Wall-Kick & Dynamic Zoom Transform
-    const cam = VFX.camera;
-    const sx = (cam.shake ? (Math.random() - 0.5) * cam.shake * 2 : 0) + cam.kickX;
-    const sy = (cam.shake ? (Math.random() - 0.5) * cam.shake * 2 : 0) + cam.kickY;
-
-    ctx.save();
-    if (cam.zoom > 1.002) {
-      ctx.translate(CFG.STAGE_W / 2, CFG.STAGE_H / 2);
-      ctx.scale(cam.zoom, cam.zoom);
-      ctx.translate(-CFG.STAGE_W / 2 + (CFG.STAGE_W / 2 - cam.focusX) * (cam.zoom - 1), -CFG.STAGE_H / 2 + (CFG.STAGE_H / 2 - cam.focusY) * (cam.zoom - 1));
-    }
-    ctx.translate(Math.round(sx), Math.round(sy));
-
-    // 1. KO Silhouette Blackout OR Pixel-Art Arena
-    const koSil = this.koFreeze > 0;
-    if (koSil) {
-      ctx.fillStyle = '#06060b';
-      ctx.fillRect(-40, -40, CFG.STAGE_W + 80, CFG.STAGE_H + 80);
-    } else {
-      ArenaRenderer.draw(ctx, this.arenaId, this.tick);
-      drawVfxDecals(ctx);
-    }
-
-    // Cinematic / Super / Impact Dimming Layer
-    const dimAlpha = koSil ? 0 : Math.max(
-      this.superFreeze > 0 ? 0.58 : 0,
-      this.impactDim > 0 ? 0.45 : 0,
-      (Cinematics.active && Cinematics.active.dim) || 0
-    );
-    if (dimAlpha > 0) {
-      ctx.fillStyle = `rgba(5, 5, 14, ${dimAlpha})`;
-      ctx.fillRect(0, 0, CFG.STAGE_W, CFG.STAGE_H);
-    }
-
-    // 2. Render Interpolated Code-Generated Pixel-Art Fighters
-    const interp = (f) => {
-      if (!CFG.RENDER_INTERP || Math.hypot(f.x - f.prevX, f.y - f.prevY) > CFG.INTERP_SNAP) {
-        return { x: f.x, y: f.y };
-      }
-      return {
-        x: f.prevX + (f.x - f.prevX) * alpha,
-        y: f.prevY + (f.y - f.prevY) * alpha,
-      };
-    };
-    const r1 = interp(this.p1);
-    const r2 = interp(this.p2);
-
-    // Draw attacker on top for clean visual readability
-    const p1Front = MOVE_STATES.has(this.p1.state) || this.p1.state === 'gpmount';
-    if (p1Front) {
-      PixelArt.drawFighter(ctx, this.p2, this.tick, r2.x, r2.y, { silhouette: koSil });
-      PixelArt.drawFighter(ctx, this.p1, this.tick, r1.x, r1.y, { silhouette: koSil });
-    } else {
-      PixelArt.drawFighter(ctx, this.p1, this.tick, r1.x, r1.y, { silhouette: koSil });
-      PixelArt.drawFighter(ctx, this.p2, this.tick, r2.x, r2.y, { silhouette: koSil });
-    }
-
-    // 3. Projectiles, Beams, Fire Pools & Front VFX
-    if (!koSil) {
-      Combat.drawProjectiles(ctx, this.p1, this.p2, this.tick);
-      drawVfxFront(ctx);
-    }
-
-    ctx.restore(); // end camera transform
-
-    // 4. Screen White Flash
-    if (this.flash > 0) {
-      ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.85, this.flash * 0.08)})`;
-      ctx.fillRect(0, 0, CFG.STAGE_W, CFG.STAGE_H);
-    }
-
-    // 5. Arcade HUD
-    HUD.draw(ctx, this.p1, this.p2, this.p1Pad, this.p2Pad, this);
-
-    // 6. Pause / Post-Match Overlays
-    if (Menu.screen === 'pause' || Menu.screen === 'matchover') {
-      Menu.draw(ctx, this);
-    }
-
-    // 7. Optional CRT Post-Process
-    HUD.drawRetroPost(ctx);
-    ctx.restore();
-  },
-
-  startLoop() {
-    if (typeof requestAnimationFrame === 'undefined') return;
-    const STEP = 1000 / 60;
-    let last = performance.now();
-    let acc = 0;
-
-    const frame = (now) => {
-      const dt = Math.min(100, Math.max(0, now - last));
-      last = now;
-      acc += dt;
-      while (acc >= STEP) {
-        this.stepLogic();
-        acc -= STEP;
-      }
-      this.render(acc / STEP);
-      requestAnimationFrame(frame);
-    };
-    requestAnimationFrame(frame);
+  debugStart(a, b, stage, mode) {
+    beginMatch({ mode: mode || 'training', chars: [a || 'brawler', b || 'brawler'], stage: stage || 'foundry' });
+    game.fade = 0; game.fadeTo = 0;
   },
 };
-
-if (typeof window !== 'undefined') {
-  window.addEventListener('DOMContentLoaded', () => {
-    Game.init();
-    playMusic('menu');
-    Game.startLoop();
-  });
-}

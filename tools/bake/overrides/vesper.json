@@ -1,0 +1,486 @@
+{
+  "sheets": {
+    "run": {
+      "fps": 22,
+      "order": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        9,
+        18,
+        19,
+        20
+      ]
+    },
+    "jab": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        0
+      ]
+    },
+    "cross": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        12,
+        1,
+        0
+      ],
+      "sync": {
+        "thrust": [
+          3,
+          6,
+          12
+        ]
+      }
+    },
+    "slasharc": {
+      "order": [
+        0,
+        {
+          "cell": 1,
+          "flip": true
+        },
+        {
+          "cell": 2,
+          "flip": true
+        },
+        {
+          "cell": 3,
+          "flip": true
+        },
+        {
+          "cell": 4,
+          "flip": true
+        },
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sync": {
+        "slash2": [
+          2,
+          2,
+          3
+        ]
+      }
+    },
+    "uppercut": {
+      "v": "airfeet",
+      "h": "feet",
+      "sync": {
+        "risingslash": [
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "shotgun": {
+      "fps": 6.5,
+      "sync": {
+        "shotgun": [
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "rifleaim": {
+      "sync": {
+        "rifleburst": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "soccer": {
+      "v": "airfeet",
+      "h": "feet",
+      "sync": {
+        "soccer": [
+          4,
+          4,
+          5
+        ]
+      }
+    },
+    "frontkick": {
+      "order": [
+        {
+          "cell": 2,
+          "dx": -7
+        },
+        {
+          "cell": 3,
+          "dx": 21
+        },
+        {
+          "cell": 4,
+          "dx": 22
+        },
+        {
+          "cell": 6,
+          "dx": -23
+        },
+        {
+          "cell": 7
+        }
+      ]
+    },
+    "sidekick": {
+      "order": [
+        {
+          "cell": 2,
+          "dx": -16,
+          "dy": -1,
+          "ds": -0.055
+        },
+        {
+          "cell": 4,
+          "dx": -11,
+          "dy": 5
+        },
+        {
+          "cell": 5,
+          "dx": 2,
+          "dy": 6
+        },
+        {
+          "cell": 8,
+          "dx": -23,
+          "dy": 3
+        },
+        {
+          "cell": 9,
+          "dx": -22,
+          "dy": 3
+        },
+        {
+          "cell": 1
+        },
+        {
+          "cell": 0
+        }
+      ],
+      "v": "airfeet",
+      "h": "feet",
+      "sync": {
+        "sidekick": [
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "airpunch": {
+      "sync": {
+        "airslash": [
+          2,
+          6,
+          6
+        ],
+        "teleslash": [
+          2,
+          6,
+          6
+        ]
+      }
+    },
+    "legkick": {
+      "order": [
+        {
+          "cell": 2,
+          "dx": -47,
+          "dy": -41
+        },
+        {
+          "cell": 3,
+          "dx": -22,
+          "dy": -44
+        },
+        {
+          "cell": 5,
+          "dx": -33,
+          "dy": -38
+        },
+        {
+          "cell": 6,
+          "dx": -45,
+          "dy": -38
+        },
+        {
+          "cell": 7,
+          "dx": -45,
+          "dy": -40
+        }
+      ],
+      "v": "airfeet",
+      "h": "feet"
+    },
+    "dashkick": {
+      "sync": {
+        "dashkick": [
+          2,
+          3,
+          3
+        ]
+      }
+    },
+    "aerupslash": {
+      "sync": {
+        "aerupslash": [
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "airuzi": {
+      "frames": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        2,
+        4,
+        6
+      ],
+      "sync": {
+        "airuzi": [
+          2,
+          7,
+          7
+        ]
+      }
+    },
+    "upuzi": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sync": {
+        "upshot": [
+          1,
+          1,
+          2
+        ]
+      }
+    },
+    "getup": {
+      "v": "airfeet",
+      "h": "feet"
+    },
+    "kipup": {
+      "exclude": [
+        11,
+        12
+      ]
+    },
+    "backroll": {
+      "order": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "wakeuproll": {
+      "scaleMul": 0.955,
+      "order": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "flipheel": {
+      "order": [
+        {
+          "cell": 1,
+          "dx": 44,
+          "dy": 10,
+          "ds": 0.04
+        },
+        {
+          "cell": 2,
+          "dx": 56,
+          "dy": -58,
+          "ds": 0.085
+        },
+        {
+          "cell": 3,
+          "dx": 77,
+          "dy": -116,
+          "ds": 0.055
+        },
+        {
+          "cell": 4,
+          "dx": 120,
+          "dy": -47,
+          "ds": 0.08
+        },
+        {
+          "cell": 13,
+          "dx": 101,
+          "dy": -14
+        },
+        {
+          "cell": 14,
+          "dx": 118
+        },
+        {
+          "cell": 15,
+          "dx": 120,
+          "dy": 15
+        },
+        {
+          "cell": 16,
+          "dx": 108,
+          "dy": 20
+        },
+        {
+          "cell": 17,
+          "dx": 120,
+          "dy": 3,
+          "ds": 0.035
+        },
+        {
+          "cell": 18,
+          "dx": 120,
+          "dy": -3,
+          "ds": 0.06
+        },
+        {
+          "cell": 19,
+          "dx": 120,
+          "dy": -4,
+          "ds": 0.125
+        }
+      ]
+    },
+    "magiccombo": {
+      "order": [
+        {
+          "cell": 3,
+          "ds": -0.01,
+          "dy": -11,
+          "dx": 19
+        },
+        {
+          "cell": 5,
+          "dy": -21,
+          "dx": 7
+        }
+      ]
+    },
+    "clinchgrab": {
+      "v": "airfeet",
+      "h": "feet"
+    },
+    "throwgrab": {
+      "scaleMul": 0.96,
+      "v": "airfeet",
+      "h": "feet"
+    },
+    "gpmount": {
+      "v": "airfeet",
+      "h": "feet"
+    },
+    "gpmounted": {
+      "dy": -16
+    },
+    "electrified": {
+      "v": "airfeet",
+      "h": "feet"
+    },
+    "executed": {
+      "dy": 4,
+      "tint": [
+        0.8,
+        1,
+        1
+      ]
+    },
+    "execpistol": {
+      "scaleMul": 1.038
+    },
+    "countered": {
+      "scaleMul": 0.902
+    },
+    "crouchjab": {
+      "scaleMul": 0.89
+    },
+    "downed": {
+      "from": {
+        "key": "fallheavy",
+        "frames": [
+          6
+        ],
+        "bob": [
+          0
+        ]
+      }
+    },
+    "execute": {
+      "tint": [
+        0.8,
+        1,
+        1
+      ]
+    },
+    "skeetkick": {
+      "tint": [
+        0.8,
+        1,
+        1
+      ]
+    }
+  }
+}

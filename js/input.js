@@ -1,209 +1,128 @@
 // ─────────────────────────────────────────────────────────────
-// Mindless Brawler II — Input System & Freeze-Safe Buffer
-// Exact original P1 & P2 bindings + Gamepad support + Input History
+// Input: keyboard + gamepads → per-player virtual pads.
+// Pads expose held/pressed per logical button plus double-tap dashes,
+// so Fighter never touches key codes or gamepad APIs.
+//
+// Presses are BUFFERED for a few frames (and the buffer doesn't tick
+// during hitstop/super-freeze), so a chain input pressed during the
+// freeze beat of the previous hit still comes out. Actions that fire
+// must call pad.consume(btn) so one press can't trigger twice.
 // ─────────────────────────────────────────────────────────────
-'use strict';
+const RawKeys = {};
+const KeyQueue = [];       // one-shot key presses (menus / system keys), drained by whoever owns the frame
+const INPUT_BUFFER = 10;   // frames a press stays live
 
-const BINDINGS = {
-  p1: {
-    left: 'KeyA', right: 'KeyD', down: 'KeyS', up: 'KeyW',
-    punch: 'KeyF', kick: 'KeyG', jump: 'Space', superBtn: 'KeyH',
-  },
-  p2: {
-    left: 'ArrowLeft', right: 'ArrowRight', down: 'ArrowDown', up: 'ArrowUp',
-    punch: 'KeyK', kick: 'KeyL', jump: 'Semicolon', superBtn: 'Quote',
-  },
-};
+const GAME_CODES = new Set(['Space', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Quote', 'Semicolon', 'Enter', 'Escape', 'Backspace', 'Tab']);
 
-const ACTIONS = ['left', 'right', 'down', 'up', 'punch', 'kick', 'jump', 'superBtn'];
-const BUFFER_FRAMES = 10;
-
-const RawKeys = new Set();
-const KeyQueue = [];
-
-if (typeof window !== 'undefined') {
-  window.addEventListener('keydown', (e) => {
-    if (typeof unlockAudio === 'function') unlockAudio();
-    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Semicolon', 'Quote'].includes(e.code)) {
-      e.preventDefault();
-    }
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('keydown', e => {
+    if (GAME_CODES.has(e.code)) e.preventDefault();
+    if (typeof unlockAudio === 'function') unlockAudio();   // resume + pre-decode SFX on the first gesture (sfx.js)
     if (!e.repeat) KeyQueue.push(e.code);
-    RawKeys.add(e.code);
+    RawKeys[e.code] = true;
   });
-  window.addEventListener('keyup', (e) => {
-    RawKeys.delete(e.code);
-  });
-  window.addEventListener('blur', () => {
-    RawKeys.clear();
-  });
+  window.addEventListener('keyup', e => { RawKeys[e.code] = false; });
+  window.addEventListener('blur', () => { for (const k in RawKeys) RawKeys[k] = false; });
+  window.addEventListener('pointerdown', () => { if (typeof unlockAudio === 'function') unlockAudio(); });
 }
 
+// ── gamepads ───────────────────────────────────────────────────
+// Standard mapping. Fight:  X/□ punch · A/✕ kick · B/○ jump · Y/△ super · RB/R1 punch+kick (grab)
+//                    d-pad or left stick = directions (UP is the up-modifier, not jump).
+// Menus: d-pad/stick navigate · A confirm · B back · START pause.
+// Each connected pad drives one player (first pad = P1, second = P2). Menu actions are pushed
+// into KeyQueue as synthetic codes (PadUp/PadConfirm/…) so every screen handles them like keys.
+const Input = (() => {
+  const state = [{}, {}];          // per-player held states from a gamepad
+  const prev = [{}, {}];
+  const MENU = { up: 'PadUp', down: 'PadDown', left: 'PadLeft', right: 'PadRight', kick: 'PadConfirm', jump: 'PadBack', start: 'PadStart', punch: 'PadAlt', super: 'PadAlt2' };
+  let any = false;
+  function read(gp) {
+    const b = i => !!(gp.buttons[i] && gp.buttons[i].pressed);
+    const ax = gp.axes || [];
+    const dz = 0.45;
+    const s = {
+      left: b(14) || ax[0] < -dz, right: b(15) || ax[0] > dz, up: b(12) || ax[1] < -dz, down: b(13) || ax[1] > dz,
+      punch: b(2) || b(5), kick: b(0) || b(5), jump: b(1) || b(4), super: b(3) || b(7), start: b(9),
+    };
+    return s;
+  }
+  function poll() {
+    if (typeof navigator === 'undefined' || !navigator.getGamepads) return;
+    let pads;
+    try { pads = navigator.getGamepads(); } catch (e) { return; }
+    let slot = 0;
+    for (let i = 0; i < 2; i++) state[i] = {};
+    for (const gp of pads) {
+      if (!gp || !gp.connected || slot > 1) continue;
+      const s = read(gp);
+      state[slot] = s;
+      for (const k in MENU) if (s[k] && !prev[slot][k]) { KeyQueue.push(MENU[k]); if (typeof unlockAudio === 'function') unlockAudio(); }
+      prev[slot] = s;
+      slot++;
+    }
+    any = slot > 0;
+  }
+  return { poll, state, connected: () => any };
+})();
+
+const P1_MAP = { left: 'KeyA', right: 'KeyD', up: 'KeyW', down: 'KeyS', punch: 'KeyF', kick: 'KeyG', jump: 'Space', super: 'KeyH' };
+const P2_MAP = { left: 'ArrowLeft', right: 'ArrowRight', up: 'ArrowUp', down: 'ArrowDown', punch: 'KeyK', kick: 'KeyL', jump: 'Semicolon', super: 'Quote' };
+
 class Pad {
-  constructor(map, gpIndex) {
+  constructor(map, index) {
     this.map = map;
-    this.gpIndex = gpIndex != null ? gpIndex : -1;
+    this.index = index || 0;   // which gamepad slot also feeds this pad
     this.held = {};
-    this.prev = {};
-    this.pressed = {};
-    this.buffer = {};
-    this.snap = {};
-    this.tap = { left: 999, right: 999 };
-    this.doubleTap = { left: false, right: false };
-    this.history = [];
-    this.reset();
+    this.pressed = {};   // buffered edge: true while the press is still "live"
+    this.snap = {};      // direction state captured at each button's press edge —
+                         // buffered presses resolve against THIS, not current held
+    this._prev = {};
+    this._buf = {};      // frames of buffer left per button
+    this.tapDir = 0;     // ±1 on the frame a double-tap completes (dash trigger)
+    this._lastTapDir = 0;
+    this._tapTimer = 0;
+    this.history = [];   // last N press edges {b, t} — drawn by the debug overlay (training aid)
+    this._t = 0;         // monotonic update counter timestamping history entries
   }
 
-  reset() {
-    for (const a of ACTIONS) {
-      this.held[a] = false;
-      this.prev[a] = false;
-      this.pressed[a] = false;
-      this.buffer[a] = 0;
-      this.snap[a] = null;
-    }
-    this.tap = { left: 999, right: 999 };
-    this.doubleTap = { left: false, right: false };
-    this.history = [];
-  }
+  // `synth` (optional) replaces the keyboard as the down-state source — dummy AI uses this.
+  // `frozen` = hitstop/super-freeze: edges still register, but buffers don't tick down.
+  update(synth, frozen) {
+    this.tapDir = 0;
+    this._t++;
+    if (!frozen && this._tapTimer > 0) this._tapTimer--;
+    for (const btn in this.map) {
+      const down = synth ? !!synth[btn] : (!!RawKeys[this.map[btn]] || !!Input.state[this.index][btn]);
+      const edge = down && !this._prev[btn];
+      if (edge) {
+        this._buf[btn] = INPUT_BUFFER;
+        // direction keys come first in the map, so held.* is current-frame here
+        this.snap[btn] = { up: this.held.up, down: this.held.down, left: this.held.left, right: this.held.right };
+        this.history.push({ b: btn, t: this._t });   // training-mode input strip (debug overlay)
+        if (this.history.length > 12) this.history.shift();
+      } else if (!frozen && this._buf[btn] > 0) this._buf[btn]--;
+      this.held[btn] = down;
+      this._prev[btn] = down;
+      this.pressed[btn] = this._buf[btn] > 0;
 
-  _readGamepad() {
-    if (this.gpIndex < 0 || typeof navigator === 'undefined' || !navigator.getGamepads) return null;
-    const pads = navigator.getGamepads();
-    const gp = pads && pads[this.gpIndex];
-    if (!gp || !gp.connected) return null;
-    const axX = gp.axes[0] || 0;
-    const axY = gp.axes[1] || 0;
-    const btn = (i) => !!(gp.buttons[i] && gp.buttons[i].pressed);
-    return {
-      left: axX < -0.45 || btn(14),
-      right: axX > 0.45 || btn(15),
-      up: axY < -0.5 || btn(12),
-      down: axY > 0.5 || btn(13),
-      punch: btn(2) || btn(0),
-      kick: btn(3) || btn(1),
-      jump: btn(4) || btn(5) || btn(6),
-      superBtn: btn(7),
-    };
-  }
-
-  poll(source, frozen) {
-    const gp = source ? null : this._readGamepad();
-    this.doubleTap.left = false;
-    this.doubleTap.right = false;
-
-    for (const a of ACTIONS) {
-      this.prev[a] = this.held[a];
-      let down = false;
-      if (source) {
-        down = !!source[a];
-      } else {
-        down = RawKeys.has(this.map[a]) || (gp ? gp[a] : false);
-      }
-      this.held[a] = down;
-      this.pressed[a] = down && !this.prev[a];
-
-      if (this.pressed[a]) {
-        this.buffer[a] = BUFFER_FRAMES;
-      } else if (!frozen && this.buffer[a] > 0) {
-        this.buffer[a]--;
-      }
-    }
-
-    // Snapshot direction held at press time so directional moves never misfire
-    const dirSnap = {
-      left: this.held.left,
-      right: this.held.right,
-      up: this.held.up,
-      down: this.held.down,
-    };
-    for (const a of ACTIONS) {
-      if (this.pressed[a]) this.snap[a] = { ...dirSnap };
-    }
-
-    // Double-tap detection for left & right (run / backdash / air-dash)
-    for (const d of ['left', 'right']) {
-      if (this.pressed[d]) {
-        if (this.tap[d] <= CFG.DOUBLE_TAP_WINDOW) {
-          this.doubleTap[d] = true;
-          this.tap[d] = 999;
+      // double-tap dash detection uses true edges, not buffered presses
+      if (edge && (btn === 'left' || btn === 'right')) {
+        const dir = btn === 'left' ? -1 : 1;
+        if (this._lastTapDir === dir && this._tapTimer > 0) {
+          this.tapDir = dir;
+          this._tapTimer = 0;
+          this._lastTapDir = 0;
         } else {
-          this.tap[d] = 0;
+          this._lastTapDir = dir;
+          this._tapTimer = CFG.DOUBLE_TAP_WINDOW;
         }
-      } else if (!frozen && this.tap[d] < 999) {
-        this.tap[d]++;
       }
     }
-
-    // Record compact input history for Training overlay
-    if (this.pressed.punch || this.pressed.kick || this.pressed.jump || this.pressed.superBtn) {
-      let dir = '';
-      if (this.held.up) dir += '↑';
-      else if (this.held.down) dir += '↓';
-      if (this.held.left) dir += '←';
-      else if (this.held.right) dir += '→';
-      const btns = [];
-      if (this.pressed.punch) btns.push('P');
-      if (this.pressed.kick) btns.push('K');
-      if (this.pressed.jump) btns.push('J');
-      if (this.pressed.superBtn) btns.push('S');
-      this.history.unshift({ dir, btn: btns.join('+'), age: 0 });
-      if (this.history.length > 12) this.history.pop();
-    }
-    for (const h of this.history) h.age++;
   }
 
-  buffered(action) {
-    return (this.buffer[action] || 0) > 0;
-  }
-
-  bufferedWithin(action, frames) {
-    return (this.buffer[action] || 0) > (BUFFER_FRAMES - frames);
-  }
-
-  consume(action) {
-    if (this.buffer[action] > 0) {
-      this.buffer[action] = 0;
-      return true;
-    }
-    return false;
-  }
-
-  clearBuffers() {
-    for (const a of ACTIONS) this.buffer[a] = 0;
-  }
-
-  dirCategory(facing, snapObj) {
-    const s = snapObj || this.held;
-    if (s.up) return 'up';
-    if (s.down) return 'down';
-    const fwd = facing > 0 ? s.right : s.left;
-    const back = facing > 0 ? s.left : s.right;
-    if (fwd && !back) return 'forward';
-    if (back && !fwd) return 'back';
-    return 'neutral';
-  }
-
-  holdingForward(facing) {
-    return facing > 0 ? (this.held.right && !this.held.left) : (this.held.left && !this.held.right);
-  }
-
-  holdingBack(facing) {
-    return facing > 0 ? (this.held.left && !this.held.right) : (this.held.right && !this.held.left);
-  }
-
-  doubleTapForward(facing) {
-    return facing > 0 ? this.doubleTap.right : this.doubleTap.left;
-  }
-
-  doubleTapBack(facing) {
-    return facing > 0 ? this.doubleTap.left : this.doubleTap.right;
-  }
-
-  freshMashCount() {
-    let n = 0;
-    for (const a of ACTIONS) {
-      if (this.pressed[a]) n++;
-    }
-    return n;
+  consume(btn) {
+    this._buf[btn] = 0;
+    this.pressed[btn] = false;
   }
 }

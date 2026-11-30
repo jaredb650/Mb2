@@ -1,0 +1,7770 @@
+{
+  "version": 1,
+  "_note": "Sprite config edited by tools/sprite-tool.html. Per character: `global` defaults + `sheets` keyed by STATE name (idle/walk/run/prejump/air/land/...) or a move's animKey (jab/cross/pistolaim/...). Per-sheet keys: src, cols, rows, cw, ch, start, frames, fps, mode, scale, offX, offY, tint. mode = loop | once | syncMove | jumpStart | jumpAir | jumpLand.",
+  "characters": {
+    "vesper": {
+      "global": {
+        "scale": 1.045,
+        "offX": 0,
+        "offY": 55,
+        "artFacesLeft": false,
+        "tint": null,
+        "bright": 1,
+        "contrast": 0,
+        "sat": 1,
+        "cellW": 161,
+        "cellH": 240
+      },
+      "sheets": {
+        "idle": {
+          "src": "assets/sprites/vesper/andromedaIdle.png",
+          "cols": 4,
+          "rows": 3,
+          "start": 0,
+          "frames": 12,
+          "fps": 17,
+          "mode": "loop",
+          "scale": 1.005,
+          "offY": 40,
+          "offX": -4,
+          "tint": [
+            0.94,
+            1,
+            1
+          ]
+        },
+        "walk": {
+          "src": "assets/sprites/vesper/andromedaWalk.png",
+          "cols": 3,
+          "rows": 3,
+          "start": 0,
+          "frames": 8,
+          "fps": 17,
+          "mode": "loop",
+          "scale": 1.02,
+          "offX": -7,
+          "offY": 41,
+          "tint": [
+            0.94,
+            1,
+            1
+          ]
+        },
+        "run": {
+          "src": "assets/sprites/vesper/andromedaRun.png",
+          "cols": 25,
+          "rows": 1,
+          "start": 12,
+          "frames": 9,
+          "fps": 15,
+          "mode": "loop",
+          "cw": 240,
+          "ch": 240,
+          "scale": 0.945,
+          "offY": 22,
+          "offX": -12,
+          "tint": [
+            0.9,
+            1.04,
+            1
+          ],
+          "bright": 0.95
+        },
+        "prejump": {
+          "src": "assets/sprites/vesper/andromedaJumpStart.png",
+          "cols": 4,
+          "rows": 4,
+          "start": 0,
+          "frames": 13,
+          "fps": 45,
+          "mode": "jumpStart",
+          "offX": -8,
+          "offY": 41,
+          "scale": 1
+        },
+        "air": {
+          "src": "assets/sprites/vesper/andromedaJumpAir.png",
+          "cols": 2,
+          "rows": 2,
+          "start": 0,
+          "frames": 4,
+          "fps": 9,
+          "mode": "jumpAir",
+          "offX": -13,
+          "offY": 46
+        },
+        "land": {
+          "src": "assets/sprites/vesper/andromedaJumpLand.png",
+          "cols": 13,
+          "rows": 1,
+          "start": 0,
+          "frames": 13,
+          "fps": 38,
+          "mode": "jumpLand",
+          "offX": -6,
+          "scale": 1.035,
+          "offY": 43
+        },
+        "jab": {
+          "src": "assets/sprites/vesper/andromedaStab.png",
+          "cols": 4,
+          "rows": 4,
+          "start": 0,
+          "frames": 14,
+          "fps": 37,
+          "mode": "syncMove",
+          "cw": 240,
+          "ch": 240,
+          "scale": 1.075,
+          "offY": 57,
+          "offX": 12,
+          "tint": [
+            0.8,
+            0.96,
+            1
+          ],
+          "bright": 1.22
+        },
+        "cross": {
+          "src": "assets/sprites/vesper/andromedaThrust.png",
+          "cols": 6,
+          "rows": 5,
+          "start": 0,
+          "frames": 13,
+          "fps": 43,
+          "mode": "syncMove",
+          "cw": 240,
+          "ch": 240,
+          "scale": 1.035,
+          "offY": 45,
+          "offX": -1,
+          "tint": [
+            0.7,
+            1,
+            1
+          ],
+          "bright": 1.08
+        },
+        "pistolaim": {
+          "src": "assets/sprites/vesper/andromedaPistol.png",
+          "cols": 19,
+          "rows": 1,
+          "start": 0,
+          "frames": 19,
+          "fps": 38,
+          "mode": "syncMove",
+          "cw": 240,
+          "ch": 240,
+          "scale": 1.135,
+          "offY": 51,
+          "offX": -4,
+          "tint": [
+            0.76,
+            0.99,
+            1
+          ],
+          "bright": 1.11
+        },
+        "crouch": {
+          "src": "assets/sprites/vesper/spritesheet-table-161-240__1_.png",
+          "cols": 33,
+          "rows": 1,
+          "start": 9,
+          "frames": 24,
+          "fps": 60,
+          "mode": "once",
+          "cw": 161,
+          "ch": 240,
+          "scale": 1.045,
+          "offY": 42,
+          "offX": -7
+        },
+        "slashup": {
+          "src": "assets/sprites/vesper/andromedaRisingSlash.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 14,
+          "mode": "loop",
+          "cw": 240,
+          "ch": 240,
+          "scale": 0.965,
+          "offX": 4,
+          "offY": 27,
+          "cells": {
+            "1": {
+              "ds": -0.035
+            },
+            "2": {
+              "dy": -5
+            },
+            "3": {
+              "dy": -4
+            }
+          },
+          "tint": [
+            0.78,
+            1,
+            1
+          ]
+        },
+        "uppercut": {
+          "src": "assets/sprites/vesper/andromedaUppercut.png",
+          "cols": 5,
+          "rows": 1,
+          "start": 0,
+          "frames": 5,
+          "fps": 20,
+          "mode": "once",
+          "cw": 240,
+          "ch": 240,
+          "scale": 1.115,
+          "bright": 1.34,
+          "cells": {
+            "1": {
+              "dx": 1
+            },
+            "2": {
+              "dy": -3
+            }
+          },
+          "offY": 47,
+          "offX": 9,
+          "tint": [
+            0.7,
+            0.96,
+            1
+          ]
+        },
+        "backdash": {
+          "src": "assets/sprites/vesper/andromedaDodge.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 16,
+          "mode": "loop",
+          "cw": 240,
+          "ch": 240,
+          "cells": {
+            "0": {
+              "ds": 0.155,
+              "dy": 10
+            },
+            "1": {
+              "ds": 0.15,
+              "dy": 12,
+              "dx": -16
+            },
+            "2": {
+              "ds": 0.02,
+              "dx": -24,
+              "dy": 0
+            },
+            "3": {
+              "ds": 0.19,
+              "dy": 12,
+              "dx": -7
+            },
+            "4": {
+              "ds": 0.08
+            },
+            "5": {
+              "ds": 0.075
+            }
+          },
+          "tint": [
+            0.62,
+            0.88,
+            1
+          ],
+          "bright": 1.29,
+          "scale": 0.995,
+          "offY": 49,
+          "offX": -13
+        },
+        "slasharc": {
+          "src": "assets/sprites/vesper/spritesheet-table-240-240__5_.png",
+          "cols": 4,
+          "rows": 3,
+          "start": 0,
+          "frames": 10,
+          "fps": 26,
+          "mode": "loop",
+          "cw": 240,
+          "ch": 240,
+          "tint": [
+            0.74,
+            1.04,
+            1
+          ],
+          "bright": 1.15,
+          "offX": -2,
+          "offY": 45,
+          "scale": 1.055
+        },
+        "blockstun": {
+          "src": "assets/sprites/vesper/spritesheet-table-240-240__6_.png",
+          "cols": 15,
+          "rows": 1,
+          "start": 0,
+          "frames": 15,
+          "fps": 19,
+          "mode": "loop",
+          "cw": 240,
+          "ch": 240,
+          "scale": 1.12,
+          "offY": 50,
+          "bright": 1.29,
+          "tint": [
+            0.78,
+            1,
+            1
+          ],
+          "offX": -9
+        },
+        "hitstun": {
+          "src": "assets/sprites/vesper/andromedaSheet_clean.png",
+          "cols": 5,
+          "rows": 1,
+          "start": 1,
+          "frames": 4,
+          "fps": 13,
+          "mode": "loop",
+          "cw": 240,
+          "ch": 240,
+          "bright": 1.37,
+          "tint": [
+            0.68,
+            0.92,
+            1
+          ],
+          "scale": 0.885,
+          "offY": 14,
+          "offX": -17
+        },
+        "shotgun": {
+          "src": "assets/sprites/vesper/andromedaShotgun.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 16,
+          "mode": "once",
+          "cw": 240,
+          "ch": 240,
+          "bright": 1.37,
+          "tint": [
+            0.7,
+            0.96,
+            1
+          ],
+          "cells": {
+            "2": {
+              "ds": 0.04
+            },
+            "3": {
+              "ds": 0.045
+            },
+            "4": {
+              "ds": -0.03
+            },
+            "5": {
+              "dx": -4
+            },
+            "6": {
+              "dx": -3
+            },
+            "7": {
+              "dx": -2
+            }
+          },
+          "scale": 0.87,
+          "offX": -24,
+          "offY": 12
+        },
+        "crumple": {
+          "src": "assets/sprites/vesper/andromedaPoses_sheet.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 2,
+          "frames": 6,
+          "fps": 8,
+          "mode": "boomerang",
+          "cw": 240,
+          "ch": 240,
+          "offY": 16,
+          "offX": -8,
+          "scale": 0.865,
+          "cells": {
+            "5": {
+              "ds": 0.04
+            }
+          },
+          "tint": [
+            0.7,
+            1,
+            1
+          ],
+          "bright": 1.33
+        },
+        "launched": {
+          "src": "assets/sprites/vesper/andromedaTumble2.png",
+          "cols": 12,
+          "rows": 1,
+          "start": 0,
+          "frames": 12,
+          "fps": 19,
+          "mode": "loop",
+          "cw": 240,
+          "ch": 240,
+          "scale": 0.745,
+          "offY": 14,
+          "bright": 1.28,
+          "tint": [
+            0.78,
+            0.96,
+            1
+          ],
+          "offX": 9
+        },
+        "fallheavy": {
+          "src": "assets/sprites/vesper/vesper_knockdown_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 8,
+          "fps": 10,
+          "mode": "once",
+          "cw": 240,
+          "ch": 240,
+          "scale": 0.795,
+          "offY": 30,
+          "cells": {
+            "0": {
+              "dy": -15
+            },
+            "1": {
+              "dx": 24,
+              "dy": -15
+            },
+            "2": {
+              "dx": 27,
+              "dy": -11
+            },
+            "3": {
+              "dx": 26,
+              "dy": -13,
+              "ds": 0.075
+            },
+            "4": {
+              "dy": 14,
+              "dx": 5
+            },
+            "5": {
+              "dy": 15,
+              "dx": 13
+            },
+            "6": {
+              "dx": 25,
+              "dy": 24
+            },
+            "7": {
+              "dx": 20,
+              "dy": 17
+            }
+          },
+          "offX": -7,
+          "tint": [
+            0.88,
+            1,
+            1
+          ],
+          "exclude": [
+            0
+          ]
+        },
+        "rifleaim": {
+          "src": "assets/sprites/vesper/andromedaRifleKneel.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 3,
+          "frames": 5,
+          "fps": 11,
+          "mode": "once",
+          "cw": 240,
+          "ch": 240,
+          "scale": 0.92,
+          "offX": 35,
+          "offY": 16,
+          "cells": {
+            "2": {
+              "dx": -30
+            },
+            "3": {
+              "dx": -8
+            },
+            "4": {
+              "dx": 1
+            }
+          },
+          "bright": 1.45,
+          "tint": [
+            0.82,
+            1,
+            1
+          ]
+        },
+        "kipup": {
+          "src": "assets/sprites/vesper/vesper_kipup_240.png",
+          "cols": 4,
+          "rows": 4,
+          "start": 1,
+          "frames": 13,
+          "fps": 16,
+          "mode": "loop",
+          "cw": 240,
+          "ch": 240,
+          "scale": 0.865,
+          "offX": -11,
+          "offY": 20,
+          "bright": 1.4,
+          "tint": [
+            0.72,
+            0.94,
+            1
+          ],
+          "cells": {
+            "1": {
+              "dx": -37
+            },
+            "2": {
+              "dx": -40
+            },
+            "3": {
+              "dy": 3,
+              "dx": 2
+            },
+            "5": {
+              "dx": -13,
+              "dy": -8
+            },
+            "6": {
+              "dy": -25,
+              "dx": 4
+            },
+            "7": {
+              "dy": 5
+            }
+          }
+        },
+        "downed": {
+          "src": "assets/sprites/vesper/vesper_knockdown_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 7,
+          "frames": 1,
+          "fps": 30,
+          "mode": "loop",
+          "cw": 240,
+          "ch": 240,
+          "scale": 0.76,
+          "offX": 46,
+          "offY": 50,
+          "cells": {
+            "0": {
+              "dx": -35,
+              "dy": -13
+            }
+          },
+          "tint": [
+            0.82,
+            1,
+            1
+          ]
+        },
+        "thrown": {
+          "src": "assets/sprites/vesper/andromedaTumble.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 14,
+          "mode": "loop",
+          "cw": 240,
+          "ch": 240,
+          "scale": 0.595,
+          "offX": 8,
+          "offY": -54,
+          "tint": [
+            0.76,
+            1,
+            1
+          ],
+          "bright": 1.3
+        },
+        "getup": {
+          "src": "assets/sprites/vesper/vesper_getup2_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 7,
+          "fps": 15,
+          "mode": "loop",
+          "ch": 240,
+          "cw": 240,
+          "tint": [
+            0.7,
+            0.96,
+            0.96
+          ],
+          "bright": 1.22,
+          "scale": 0.875,
+          "offX": 15,
+          "offY": 42,
+          "cells": {
+            "1": {
+              "dx": -17
+            },
+            "3": {
+              "dx": 20
+            },
+            "4": {
+              "dx": -16,
+              "dy": 7
+            },
+            "6": {
+              "ds": -0.055
+            }
+          }
+        },
+        "crouchjab": {
+          "src": "assets/sprites/vesper/vesper_riflekneel_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 3,
+          "frames": 5,
+          "fps": 17,
+          "mode": "loop",
+          "ch": 240,
+          "cw": 240,
+          "offX": -17,
+          "offY": 19,
+          "cells": {
+            "1": {
+              "dx": -6
+            },
+            "2": {
+              "dx": -6
+            },
+            "3": {
+              "dx": -4
+            },
+            "4": {
+              "dx": -8
+            }
+          },
+          "scale": 1.11,
+          "tint": [
+            0.82,
+            1,
+            1
+          ],
+          "bright": 1.14
+        },
+        "elbowdrop": {
+          "src": "assets/sprites/vesper/vesper_divespin_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 6,
+          "frames": 2,
+          "fps": 10,
+          "mode": "once",
+          "ch": 240,
+          "cw": 240,
+          "scale": 0.655,
+          "offY": -39,
+          "cells": {
+            "0": {
+              "dy": 13
+            }
+          },
+          "tint": [
+            0.86,
+            1,
+            1
+          ],
+          "bright": 1.34
+        },
+        "gassed": {
+          "src": "assets/sprites/vesper/vesper_walk_240.png",
+          "cols": 5,
+          "rows": 2,
+          "start": 0,
+          "frames": 9,
+          "fps": 10,
+          "mode": "boomerang",
+          "cw": 240,
+          "ch": 240,
+          "offY": 22,
+          "scale": 0.82,
+          "offX": -14,
+          "tint": [
+            0.8,
+            0.92,
+            1
+          ],
+          "bright": 1.38
+        },
+        "backroll": {
+          "src": "assets/sprites/vesper/vesper_roll_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 2,
+          "frames": 4,
+          "fps": 10,
+          "mode": "loop",
+          "ch": 240,
+          "cw": 240,
+          "scale": 0.835,
+          "offX": -9,
+          "offY": 25,
+          "tint": [
+            0.8,
+            1,
+            1
+          ],
+          "bright": 1.16
+        },
+        "divekick": {
+          "src": "assets/sprites/vesper/vesper_airdash_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 3,
+          "frames": 3,
+          "fps": 23,
+          "mode": "once",
+          "ch": 240,
+          "cw": 240,
+          "bright": 1.23,
+          "tint": [
+            0.74,
+            1,
+            1
+          ],
+          "scale": 0.845,
+          "offX": 3,
+          "offY": -22
+        },
+        "frontkick": {
+          "src": "assets/sprites/vesper/vesper_kick_240-1.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 5,
+          "fps": 18,
+          "mode": "loop",
+          "ch": 240,
+          "cw": 240,
+          "scale": 0.825,
+          "offY": 15,
+          "offX": -28,
+          "exclude": [
+            0,
+            1,
+            5
+          ],
+          "cells": {
+            "0": {
+              "dx": 19
+            },
+            "2": {
+              "dx": -7
+            },
+            "3": {
+              "dx": 21
+            },
+            "4": {
+              "dx": 22
+            },
+            "5": {
+              "dx": -11
+            },
+            "6": {
+              "dx": -23
+            }
+          },
+          "tint": [
+            0.72,
+            1,
+            1
+          ],
+          "bright": 1.21
+        },
+        "airpunch": {
+          "src": "assets/sprites/vesper/vesper_airslash_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 8,
+          "fps": 20,
+          "mode": "loop",
+          "ch": 240,
+          "cw": 240,
+          "scale": 0.93,
+          "offY": -12,
+          "offX": -7,
+          "cells": {
+            "1": {
+              "dy": 2,
+              "dx": -5
+            },
+            "3": {
+              "dx": 27
+            },
+            "4": {
+              "dx": 6
+            },
+            "5": {
+              "dx": 16
+            },
+            "6": {
+              "dx": 16,
+              "dy": 19
+            },
+            "7": {
+              "dx": 14,
+              "dy": 9
+            }
+          },
+          "exclude": [
+            0
+          ],
+          "tint": [
+            0.74,
+            1,
+            1
+          ],
+          "bright": 1.17
+        },
+        "wallsplat": {
+          "src": "assets/sprites/vesper/vesper_flyattack_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 2,
+          "frames": 4,
+          "fps": 14,
+          "mode": "once",
+          "ch": 240,
+          "cw": 240,
+          "offY": 4,
+          "scale": 0.895,
+          "offX": 22,
+          "faceLeft": true,
+          "tint": [
+            0.92,
+            1,
+            1
+          ],
+          "bright": 1.39
+        },
+        "aerupslash": {
+          "src": "assets/sprites/vesper/vesper_airslash2_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 8,
+          "fps": 27,
+          "mode": "once",
+          "ch": 240,
+          "cw": 240,
+          "offX": -13,
+          "offY": 43,
+          "cells": {
+            "2": {
+              "dx": -11,
+              "dy": -7
+            },
+            "3": {
+              "dy": -20,
+              "dx": 13
+            },
+            "4": {
+              "dx": -4,
+              "dy": -14
+            },
+            "5": {
+              "dy": -21,
+              "dx": -8
+            }
+          },
+          "exclude": [
+            0,
+            4,
+            6
+          ],
+          "tint": [
+            0.82,
+            1,
+            1
+          ],
+          "bright": 1.21
+        },
+        "legkick": {
+          "src": "assets/sprites/vesper/vesper_kick2_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 7,
+          "fps": 16,
+          "mode": "loop",
+          "ch": 240,
+          "cw": 240,
+          "scale": 0.85,
+          "cells": {
+            "0": {
+              "dy": -44,
+              "dx": -11,
+              "ds": 0.035
+            },
+            "1": {
+              "dy": -41,
+              "dx": -11
+            },
+            "2": {
+              "dx": -47,
+              "dy": -41
+            },
+            "3": {
+              "dx": -22,
+              "dy": -44
+            },
+            "4": {
+              "dx": -8,
+              "dy": -42
+            },
+            "5": {
+              "dx": -33,
+              "dy": -38
+            },
+            "6": {
+              "dx": -45,
+              "dy": -38
+            }
+          },
+          "tint": [
+            0.68,
+            0.92,
+            1
+          ],
+          "offX": 29,
+          "offY": 56,
+          "exclude": [
+            0,
+            1,
+            4
+          ],
+          "bright": 1.49
+        },
+        "soccer": {
+          "src": "assets/sprites/vesper/vesper_soccerkick_240.png",
+          "cols": 5,
+          "rows": 2,
+          "start": 0,
+          "frames": 9,
+          "fps": 22,
+          "mode": "once",
+          "cw": 240,
+          "ch": 240,
+          "scale": 0.85,
+          "offX": -9,
+          "offY": 20,
+          "cells": {
+            "1": {
+              "dx": 1,
+              "dy": -5,
+              "ds": 0.04
+            },
+            "2": {
+              "dx": 30,
+              "dy": -7,
+              "ds": 0.04
+            },
+            "4": {
+              "dx": 21,
+              "dy": -9
+            },
+            "5": {
+              "dx": 36,
+              "dy": -9
+            },
+            "6": {
+              "dx": 37,
+              "ds": 0.035,
+              "dy": -7
+            },
+            "7": {
+              "dx": 27,
+              "dy": -8
+            },
+            "8": {
+              "ds": 0.085
+            }
+          },
+          "exclude": [
+            3
+          ],
+          "tint": [
+            0.66,
+            1,
+            1
+          ],
+          "bright": 1.17
+        },
+        "jumpkick": {
+          "src": "assets/sprites/vesper/sprite_sheet_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 6,
+          "fps": 23,
+          "mode": "once",
+          "ch": 240,
+          "cw": 240,
+          "offX": -21,
+          "offY": 10,
+          "cells": {
+            "2": {
+              "dy": -16,
+              "dx": 28
+            },
+            "3": {
+              "dy": -14,
+              "dx": 24
+            },
+            "4": {
+              "dx": 33,
+              "dy": -14
+            },
+            "5": {
+              "dx": 18,
+              "dy": -13
+            }
+          },
+          "exclude": [
+            3,
+            4
+          ],
+          "tint": [
+            0.78,
+            1,
+            1
+          ],
+          "bright": 1.07,
+          "scale": 0.925
+        },
+        "wakeuproll": {
+          "src": "assets/sprites/vesper/vesper_roll_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 1,
+          "frames": 4,
+          "fps": 13,
+          "mode": "loop",
+          "ch": 240,
+          "cw": 240,
+          "scale": 0.875,
+          "offX": -9,
+          "offY": 24,
+          "tint": [
+            0.8,
+            1,
+            1
+          ],
+          "bright": 1.08
+        },
+        "electrified": {
+          "src": "assets/sprites/vesper/sprite_sheet2_240_truepixel_240x240_raw.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 8,
+          "fps": 9,
+          "mode": "boomerang",
+          "ch": 240,
+          "cw": 240,
+          "scale": 0.89,
+          "offY": 26,
+          "offX": 1,
+          "bright": 1.17,
+          "tint": [
+            0.76,
+            0.92,
+            1
+          ]
+        },
+        "upuzi": {
+          "src": "assets/sprites/vesper/sprite_sheet3_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 1,
+          "frames": 7,
+          "fps": 14,
+          "mode": "loop",
+          "ch": 240,
+          "cw": 240,
+          "cells": {
+            "1": {
+              "dy": -12,
+              "dx": -1
+            },
+            "2": {
+              "dy": -10,
+              "dx": -9
+            },
+            "3": {
+              "dx": -7,
+              "dy": -9
+            },
+            "4": {
+              "dy": -9,
+              "dx": -15
+            },
+            "5": {
+              "dy": 3
+            },
+            "6": {
+              "dy": 2
+            }
+          },
+          "bright": 1.28,
+          "tint": [
+            0.76,
+            1,
+            1
+          ],
+          "offX": -2,
+          "offY": 25,
+          "scale": 0.99
+        },
+        "slidetackle": {
+          "src": "assets/sprites/vesper/vesper_lowsweep_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 1,
+          "frames": 7,
+          "fps": 14,
+          "mode": "loop",
+          "ch": 240,
+          "cw": 240,
+          "scale": 0.84,
+          "offY": 14,
+          "offX": -21,
+          "tint": [
+            0.86,
+            1,
+            1
+          ]
+        },
+        "flipheel": {
+          "src": "assets/sprites/vesper/vesper_airspin_240.png",
+          "cols": 5,
+          "rows": 4,
+          "start": 1,
+          "frames": 19,
+          "fps": 20,
+          "mode": "once",
+          "cw": 240,
+          "ch": 240,
+          "scale": 0.775,
+          "offX": -123,
+          "offY": 32,
+          "tint": [
+            0.68,
+            0.94,
+            1
+          ],
+          "bright": 1.12,
+          "cells": {
+            "0": {
+              "dy": 3,
+              "ds": 0.04
+            },
+            "1": {
+              "dy": -58,
+              "dx": 26,
+              "ds": 0.085
+            },
+            "2": {
+              "dy": -116,
+              "dx": 80,
+              "ds": 0.055
+            },
+            "3": {
+              "dx": 160,
+              "dy": -47,
+              "ds": 0.08
+            },
+            "4": {
+              "dx": 1,
+              "dy": 0
+            },
+            "7": {
+              "dx": 55,
+              "dy": -42
+            },
+            "12": {
+              "dx": 141,
+              "dy": -22
+            },
+            "13": {
+              "dx": 158
+            },
+            "14": {
+              "dy": 15,
+              "dx": 160
+            },
+            "15": {
+              "dx": 148,
+              "dy": 20
+            },
+            "16": {
+              "dx": 160,
+              "dy": 3,
+              "ds": 0.035
+            },
+            "17": {
+              "dx": 160,
+              "dy": -3,
+              "ds": 0.06
+            },
+            "18": {
+              "dx": 160,
+              "dy": -4,
+              "ds": 0.125
+            }
+          },
+          "exclude": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "sidekick": {
+          "src": "assets/sprites/vesper/sprite_sheet5_240.png",
+          "cols": 4,
+          "rows": 3,
+          "start": 1,
+          "frames": 11,
+          "fps": 18,
+          "mode": "loop",
+          "ch": 240,
+          "cw": 240,
+          "scale": 0.85,
+          "offX": 0,
+          "offY": 14,
+          "tint": [
+            0.76,
+            0.96,
+            1
+          ],
+          "cells": {
+            "1": {
+              "dx": -16,
+              "dy": -1,
+              "ds": -0.055
+            },
+            "2": {
+              "dx": -8,
+              "dy": 2
+            },
+            "3": {
+              "dx": -11,
+              "dy": 5
+            },
+            "4": {
+              "dx": 2,
+              "dy": 6
+            },
+            "5": {
+              "dx": 53,
+              "dy": 7
+            },
+            "6": {
+              "dx": 31,
+              "dy": 6
+            },
+            "7": {
+              "dx": -23,
+              "dy": 3
+            },
+            "8": {
+              "dx": -22,
+              "dy": 3
+            },
+            "9": {
+              "dx": -5,
+              "dy": 5
+            },
+            "10": {
+              "dy": 4
+            }
+          },
+          "exclude": [
+            0,
+            4,
+            6
+          ]
+        },
+        "magiccombo": {
+          "src": "assets/sprites/vesper/sprite_sheet6_240.png",
+          "cols": 5,
+          "rows": 2,
+          "start": 3,
+          "frames": 2,
+          "fps": 14,
+          "mode": "once",
+          "ch": 240,
+          "cw": 240,
+          "offX": 0,
+          "cells": {
+            "0": {
+              "ds": -0.01,
+              "dy": -11,
+              "dx": 19
+            },
+            "1": {
+              "dx": 13,
+              "dy": -29
+            },
+            "2": {
+              "dy": -21,
+              "dx": 7
+            },
+            "3": {
+              "dx": 12,
+              "dy": -28
+            },
+            "4": {
+              "dx": 6,
+              "dy": -26
+            },
+            "5": {
+              "dx": 21,
+              "dy": -39,
+              "ds": 0.015
+            },
+            "6": {
+              "dx": 10,
+              "dy": -38
+            }
+          },
+          "offY": 29,
+          "scale": 0.935,
+          "tint": [
+            0.8,
+            1,
+            1
+          ]
+        },
+        "skeetkick": {
+          "src": "assets/sprites/vesper/vesper_airdash_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 3,
+          "frames": 5,
+          "fps": 19,
+          "mode": "once",
+          "ch": 240,
+          "cw": 240,
+          "scale": 0.78,
+          "offX": 13,
+          "offY": -36,
+          "cells": {
+            "3": {
+              "dx": 15,
+              "dy": 26
+            },
+            "4": {
+              "dy": 23,
+              "dx": 16
+            },
+            "5": {
+              "dx": 27,
+              "dy": 27
+            }
+          }
+        },
+        "airuzi": {
+          "src": "assets/sprites/vesper/vesper_airuzi_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 8,
+          "fps": 30,
+          "mode": "loop",
+          "ch": 240,
+          "cw": 240,
+          "offX": 9,
+          "cells": {
+            "2": {
+              "dx": 15
+            },
+            "3": {
+              "dx": -8
+            },
+            "4": {
+              "dx": 12
+            },
+            "5": {
+              "dx": 8
+            },
+            "6": {
+              "dx": -3
+            },
+            "7": {
+              "dx": -3
+            }
+          },
+          "offY": 33,
+          "tint": [
+            0.72,
+            0.84,
+            0.88
+          ],
+          "bright": 1.24
+        },
+        "scissorkick": {
+          "src": "assets/sprites/vesper/sprite_sheet4_240.png",
+          "cols": 4,
+          "rows": 3,
+          "start": 1,
+          "frames": 9,
+          "fps": 16,
+          "mode": "loop",
+          "cw": 240,
+          "ch": 240,
+          "cells": {
+            "1": {
+              "dx": 4,
+              "dy": -3
+            },
+            "2": {
+              "dy": 36,
+              "dx": 22
+            },
+            "3": {
+              "dy": 32,
+              "dx": 20
+            },
+            "4": {
+              "dx": 34,
+              "dy": 25
+            }
+          },
+          "scale": 0.875,
+          "offY": -32,
+          "offX": -16,
+          "exclude": [
+            4,
+            5
+          ],
+          "tint": [
+            0.78,
+            1,
+            1
+          ],
+          "bright": 1.08
+        },
+        "clinch": {
+          "src": "assets/sprites/vesper/vesper_stance_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 8,
+          "fps": 11,
+          "mode": "boomerang",
+          "ch": 240,
+          "cw": 240,
+          "tint": [
+            0.86,
+            1,
+            1
+          ],
+          "bright": 1.17,
+          "scale": 0.845,
+          "offX": -7,
+          "offY": 16
+        },
+        "clinched": {
+          "src": "assets/sprites/vesper/sprite_sheet7_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 8,
+          "fps": 8,
+          "mode": "boomerang",
+          "ch": 240,
+          "cw": 240,
+          "cells": {
+            "1": {
+              "dx": -3
+            },
+            "2": {
+              "dx": -5,
+              "dy": 0
+            },
+            "3": {
+              "dx": -6,
+              "dy": -2
+            },
+            "4": {
+              "dx": -4
+            },
+            "5": {
+              "dx": -1,
+              "dy": -3
+            },
+            "6": {
+              "dx": -2,
+              "dy": -1
+            },
+            "7": {
+              "dx": -4,
+              "dy": -2
+            }
+          },
+          "scale": 0.85,
+          "offX": 27,
+          "offY": 20,
+          "tint": [
+            0.82,
+            1.02,
+            1.08
+          ]
+        },
+        "clinchgrab": {
+          "src": "assets/sprites/vesper/sprite_sheet8_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 8,
+          "fps": 21,
+          "mode": "once",
+          "ch": 240,
+          "cw": 240,
+          "exclude": [
+            2
+          ],
+          "scale": 0.845,
+          "offY": 16,
+          "offX": -18,
+          "cells": {
+            "1": {
+              "dx": 14,
+              "dy": 9
+            },
+            "2": {
+              "dx": 24,
+              "dy": 10
+            },
+            "3": {
+              "dx": 43,
+              "dy": 7
+            },
+            "4": {
+              "dx": 45,
+              "dy": 8
+            },
+            "5": {
+              "dx": 18,
+              "dy": 8
+            },
+            "6": {
+              "dx": -1
+            }
+          },
+          "tint": [
+            0.78,
+            1,
+            1
+          ],
+          "bright": 1.13
+        },
+        "throwanim": {
+          "src": "assets/sprites/vesper/vesper_strike_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 1,
+          "frames": 4,
+          "fps": 12,
+          "mode": "once",
+          "ch": 240,
+          "cw": 240,
+          "offY": 21,
+          "scale": 0.955,
+          "offX": -11,
+          "tint": [
+            0.8,
+            0.92,
+            1
+          ],
+          "bright": 1.07
+        },
+        "dashpunch": {
+          "src": "assets/sprites/vesper/vesper_pistolfire_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 8,
+          "fps": 18,
+          "mode": "once",
+          "ch": 240,
+          "cw": 240,
+          "exclude": [
+            0,
+            3
+          ],
+          "scale": 0.86,
+          "offX": -10,
+          "offY": 23,
+          "tint": [
+            0.84,
+            1,
+            1
+          ],
+          "cells": {
+            "1": {
+              "dx": 17
+            },
+            "2": {
+              "dx": 19
+            },
+            "3": {
+              "dx": 30
+            },
+            "4": {
+              "dx": 27
+            },
+            "5": {
+              "dx": 19
+            },
+            "6": {
+              "dx": 8
+            },
+            "7": {
+              "dx": 4
+            }
+          }
+        },
+        "throwgrab": {
+          "src": "assets/sprites/vesper/sprite_sheet8_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 1,
+          "frames": 7,
+          "fps": 18,
+          "mode": "once",
+          "ch": 240,
+          "cw": 240,
+          "exclude": [
+            1,
+            3
+          ],
+          "tint": [
+            0.8,
+            1,
+            1
+          ],
+          "bright": 1.15,
+          "offX": -11,
+          "scale": 0.88,
+          "offY": 28
+        },
+        "dashkick": {
+          "src": "assets/sprites/vesper/vesper_dashattack_240.png",
+          "cols": 5,
+          "rows": 2,
+          "start": 0,
+          "frames": 10,
+          "fps": 10,
+          "mode": "once",
+          "ch": 240,
+          "cw": 240,
+          "cells": {
+            "1": {
+              "dx": -11,
+              "dy": 8
+            },
+            "2": {
+              "dx": 9,
+              "dy": 9
+            },
+            "3": {
+              "dy": 6,
+              "dx": -53
+            },
+            "4": {
+              "dx": -8,
+              "dy": -45
+            },
+            "5": {
+              "dx": -8,
+              "dy": -42,
+              "ds": -0.05
+            },
+            "6": {
+              "dx": -12,
+              "dy": -16,
+              "ds": -0.015
+            },
+            "7": {
+              "dx": 19,
+              "dy": 6
+            },
+            "8": {
+              "dy": 5,
+              "dx": 5
+            },
+            "9": {
+              "dx": 9,
+              "dy": 5
+            }
+          },
+          "exclude": [
+            0,
+            1
+          ],
+          "offX": -3,
+          "offY": 12,
+          "tint": [
+            0.86,
+            1,
+            1
+          ],
+          "scale": 0.98
+        },
+        "parried": {
+          "src": "assets/sprites/vesper/sprite_sheet11_240.png",
+          "cols": 5,
+          "rows": 2,
+          "start": 0,
+          "frames": 10,
+          "fps": 11,
+          "mode": "loop",
+          "cw": 240,
+          "ch": 240,
+          "scale": 0.885,
+          "offX": -4,
+          "offY": 21,
+          "tint": [
+            0.84,
+            1,
+            1
+          ],
+          "bright": 1.17,
+          "cells": {
+            "1": {
+              "dx": 4,
+              "dy": 1
+            },
+            "2": {
+              "dy": 7,
+              "dx": -7
+            },
+            "3": {
+              "dy": -4,
+              "dx": -1
+            },
+            "4": {
+              "dx": -2
+            },
+            "5": {
+              "dx": -4,
+              "dy": 2
+            },
+            "6": {
+              "dx": -7,
+              "dy": 8
+            },
+            "7": {
+              "dy": 8
+            },
+            "8": {
+              "dx": 4,
+              "dy": 10
+            },
+            "9": {
+              "dx": 3,
+              "dy": 10
+            }
+          }
+        },
+        "countered": {
+          "src": "assets/sprites/vesper/andromeda_executed_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 5,
+          "fps": 11,
+          "mode": "loop",
+          "ch": 240,
+          "cw": 240,
+          "scale": 0.865,
+          "offX": -10,
+          "offY": 16,
+          "tint": [
+            0.8,
+            0.94,
+            1
+          ],
+          "bright": 1.12
+        },
+        "slipcounter": {
+          "src": "assets/sprites/vesper/vesper_swordslash_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 8,
+          "fps": 12,
+          "mode": "once",
+          "ch": 240,
+          "cw": 240,
+          "scale": 0.95,
+          "offX": -15,
+          "offY": 11,
+          "cells": {
+            "3": {
+              "dx": 38,
+              "dy": 0
+            },
+            "4": {
+              "dx": 37
+            },
+            "5": {
+              "dx": 12
+            },
+            "6": {
+              "dx": 9
+            },
+            "7": {
+              "dx": 11
+            }
+          },
+          "exclude": [
+            0,
+            1,
+            6
+          ],
+          "tint": [
+            0.78,
+            0.9,
+            1
+          ],
+          "bright": 1.17,
+          "loop": {
+            "from": 2,
+            "to": 2,
+            "times": 2
+          }
+        },
+        "gpmount": {
+          "src": "assets/sprites/vesper/andromeda_mountstab_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 8,
+          "fps": 16,
+          "mode": "loop",
+          "ch": 240,
+          "cw": 240,
+          "cells": {
+            "1": {
+              "dy": 7,
+              "dx": -13
+            },
+            "2": {
+              "dx": -10,
+              "dy": -16
+            },
+            "3": {
+              "dx": -11,
+              "dy": 8
+            },
+            "4": {
+              "dx": -8,
+              "dy": 20
+            },
+            "5": {
+              "dy": 0,
+              "dx": -11
+            },
+            "6": {
+              "dx": -12,
+              "dy": 7
+            },
+            "7": {
+              "dx": -7,
+              "dy": -10
+            }
+          },
+          "offX": -4,
+          "scale": 0.63,
+          "offY": 25,
+          "tint": [
+            0.8,
+            0.98,
+            1
+          ],
+          "loop": {
+            "from": 1,
+            "to": 4,
+            "times": 4
+          }
+        },
+        "gpmounted": {
+          "src": "assets/sprites/vesper/andromeda_gpmounted_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 8,
+          "fps": 8,
+          "mode": "loop",
+          "ch": 240,
+          "cw": 240,
+          "scale": 0.72,
+          "offX": 0,
+          "offY": 32,
+          "cells": {
+            "2": {
+              "ds": -0.015
+            },
+            "5": {
+              "dy": -1,
+              "ds": -0.03,
+              "dx": 3
+            },
+            "6": {
+              "dx": 3,
+              "dy": -1
+            },
+            "7": {
+              "dx": 5,
+              "dy": -1
+            }
+          },
+          "tint": [
+            0.8,
+            1,
+            1
+          ]
+        },
+        "executed": {
+          "src": "assets/sprites/vesper/andromeda_executed_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 8,
+          "fps": 11,
+          "mode": "loop",
+          "ch": 240,
+          "cw": 240,
+          "scale": 0.78,
+          "offX": -15,
+          "offY": 11
+        },
+        "superstart": {
+          "src": "assets/sprites/vesper/andromeda_superstart_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 8,
+          "fps": 20,
+          "mode": "once",
+          "ch": 240,
+          "cw": 240,
+          "scale": 0.955,
+          "offX": -6,
+          "offY": 8
+        },
+        "execpistol": {
+          "src": "assets/sprites/vesper/andromeda_execpistol_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 8,
+          "fps": 8,
+          "mode": "loop",
+          "ch": 240,
+          "cw": 240,
+          "scale": 0.785,
+          "offY": 15,
+          "offX": 30,
+          "tint": [
+            0.78,
+            1,
+            1
+          ],
+          "bright": 1.16
+        },
+        "execute": {
+          "src": "assets/sprites/vesper/andromeda_execpistol_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 8,
+          "fps": 6,
+          "mode": "loop",
+          "ch": 240,
+          "cw": 240,
+          "scale": 0.815,
+          "offX": -3,
+          "offY": 12
+        },
+        "execkneel": {
+          "src": "assets/sprites/vesper/andromeda_execkneel_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 6,
+          "fps": 10,
+          "mode": "loop",
+          "ch": 240,
+          "cw": 240,
+          "loop": {
+            "from": 0,
+            "to": 2,
+            "times": 2
+          },
+          "scale": 0.75,
+          "offX": -1,
+          "offY": 14,
+          "cells": {
+            "3": {
+              "dx": -5
+            },
+            "4": {
+              "dx": -22
+            },
+            "5": {
+              "dx": -12
+            }
+          },
+          "tint": [
+            0.78,
+            1,
+            1
+          ],
+          "bright": 1.14
+        },
+        "clinchpunch": {
+          "src": "assets/sprites/vesper/andromeda_clinchpunch_240.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 7,
+          "fps": 16,
+          "mode": "once",
+          "ch": 240,
+          "cw": 240,
+          "cells": {
+            "1": {
+              "dx": 9
+            },
+            "2": {
+              "dx": 8
+            },
+            "3": {
+              "dx": 5
+            },
+            "4": {
+              "dx": 9
+            },
+            "5": {
+              "dx": 8
+            }
+          },
+          "exclude": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "scale": 0.815,
+          "offX": -7,
+          "offY": 19,
+          "tint": [
+            0.9,
+            1,
+            1
+          ],
+          "bright": 1.2
+        }
+      }
+    },
+    "brawler": {
+      "global": {
+        "scale": 1,
+        "offX": 0,
+        "offY": 0,
+        "artFacesLeft": false,
+        "tint": null,
+        "bright": 1,
+        "contrast": 0,
+        "sat": 1,
+        "cellW": 240,
+        "cellH": 240
+      },
+      "sheets": {
+        "idle": {
+          "src": "assets/sprites/brawler/gunman_poses_truepixel_512x512_raw.png",
+          "cols": 10,
+          "rows": 1,
+          "start": 0,
+          "frames": 10,
+          "fps": 10,
+          "mode": "loop",
+          "ch": 512,
+          "cw": 512,
+          "scale": 0.465,
+          "offY": 36,
+          "offX": -6,
+          "cells": {
+            "2": {
+              "dx": -1,
+              "dy": 0
+            },
+            "3": {
+              "dx": -2,
+              "dy": 2
+            }
+          },
+          "exclude": [
+            1,
+            3,
+            5,
+            7
+          ]
+        },
+        "jab": {
+          "src": "assets/sprites/brawler/meka_jab_truepixel_512x512_raw.png",
+          "cols": 3,
+          "rows": 1,
+          "start": 0,
+          "frames": 3,
+          "fps": 21,
+          "mode": "loop",
+          "ch": 512,
+          "cw": 512,
+          "scale": 0.475,
+          "offX": -1,
+          "offY": 29,
+          "cells": {
+            "2": {
+              "dx": -1,
+              "dy": 0
+            }
+          }
+        },
+        "cross": {
+          "src": "assets/sprites/brawler/meka_cross.png",
+          "cols": 5,
+          "rows": 1,
+          "start": 0,
+          "frames": 5,
+          "fps": 16,
+          "mode": "loop",
+          "ch": 512,
+          "cw": 512,
+          "scale": 0.5,
+          "offX": -6,
+          "offY": 32,
+          "cells": {
+            "1": {
+              "dx": 7,
+              "dy": 0
+            },
+            "2": {
+              "dx": 6,
+              "dy": 0
+            },
+            "3": {
+              "dx": 10,
+              "dy": 0
+            }
+          },
+          "exclude": [
+            0
+          ]
+        },
+        "hook": {
+          "src": "assets/sprites/brawler/meka_hook_512_truepixel_324x324_raw.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 0,
+          "frames": 6,
+          "fps": 19,
+          "mode": "once",
+          "ch": 324,
+          "cw": 324,
+          "scale": 0.61,
+          "offY": 16,
+          "cells": {
+            "1": {
+              "dx": 9,
+              "dy": 1
+            },
+            "2": {
+              "dy": 1
+            },
+            "3": {
+              "dy": 2,
+              "dx": -1
+            },
+            "4": {
+              "dx": -7,
+              "dy": 2
+            },
+            "5": {
+              "dx": -8,
+              "dy": 3
+            },
+            "6": {
+              "dx": -9,
+              "dy": 3
+            }
+          },
+          "offX": 8,
+          "exclude": [
+            2
+          ],
+          "loop": {
+            "from": 0,
+            "to": 0,
+            "times": 2
+          }
+        },
+        "uppercut": {
+          "src": "assets/sprites/brawler/meka_uppercut2_truepixel_312x312_raw.png",
+          "cols": 12,
+          "rows": 2,
+          "start": 0,
+          "frames": 15,
+          "fps": 30,
+          "mode": "once",
+          "ch": 312,
+          "cw": 312,
+          "scale": 0.785,
+          "offY": 6,
+          "offX": -2,
+          "order": [
+            {
+              "cell": 2
+            },
+            {
+              "cell": 6,
+              "dx": 9,
+              "dy": -1
+            },
+            {
+              "cell": 9,
+              "dx": 9,
+              "dy": 2
+            },
+            {
+              "cell": 9,
+              "dx": 9,
+              "dy": 2
+            },
+            {
+              "cell": 9,
+              "dx": 9,
+              "dy": 2
+            },
+            {
+              "cell": 5,
+              "dy": 4
+            },
+            {
+              "cell": 5,
+              "dy": 4
+            },
+            {
+              "cell": 10,
+              "dy": 4,
+              "dx": 4
+            },
+            {
+              "cell": 10,
+              "dy": 4,
+              "dx": 4
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 11,
+              "dy": 4,
+              "dx": -2
+            }
+          ]
+        },
+        "backkick": {
+          "src": "assets/sprites/brawler/meka_spinkick_512.png",
+          "cols": 13,
+          "rows": 1,
+          "start": 0,
+          "frames": 13,
+          "fps": 21,
+          "mode": "once",
+          "ch": 512,
+          "cw": 512,
+          "scale": 0.38,
+          "offY": 13,
+          "order": [
+            {
+              "cell": 0
+            },
+            {
+              "cell": 1,
+              "dx": -7
+            },
+            {
+              "cell": 2,
+              "dx": 43,
+              "dy": -5
+            },
+            {
+              "cell": 4,
+              "dx": 36,
+              "dy": -9
+            },
+            {
+              "cell": 5,
+              "dx": 80,
+              "dy": -3
+            },
+            {
+              "cell": 6,
+              "dx": 87,
+              "dy": -3
+            },
+            {
+              "cell": 6,
+              "dx": 87,
+              "dy": -3
+            },
+            {
+              "cell": 7,
+              "dx": 31
+            },
+            {
+              "cell": 8,
+              "dx": 42
+            },
+            {
+              "cell": 1,
+              "dx": -7,
+              "flip": true
+            },
+            {
+              "cell": 9,
+              "dx": 3,
+              "dy": 3
+            },
+            {
+              "cell": 10,
+              "dx": -7,
+              "dy": 5
+            },
+            {
+              "cell": 11,
+              "dx": 1,
+              "dy": 4
+            },
+            {
+              "cell": 12,
+              "dy": 3
+            }
+          ],
+          "offX": -3
+        },
+        "axekick": {
+          "src": "assets/sprites/brawler/meka_axekick.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 14,
+          "mode": "loop",
+          "ch": 512,
+          "cw": 512,
+          "scale": 0.425,
+          "cells": {
+            "2": {
+              "dy": -4
+            },
+            "3": {
+              "dy": -7
+            },
+            "5": {
+              "dx": 38,
+              "dy": 1
+            }
+          },
+          "exclude": [
+            4,
+            6
+          ],
+          "loop": {
+            "from": 5,
+            "to": 5,
+            "times": 2
+          },
+          "offY": 9,
+          "offX": 0
+        },
+        "backfist": {
+          "src": "assets/sprites/brawler/meka_backfist.png",
+          "cols": 10,
+          "rows": 1,
+          "start": 0,
+          "frames": 10,
+          "fps": 20,
+          "mode": "once",
+          "ch": 512,
+          "cw": 512,
+          "scale": 0.365,
+          "offX": -2,
+          "offY": 11,
+          "order": [
+            {
+              "cell": 0
+            },
+            {
+              "cell": 2,
+              "dx": 3,
+              "dy": 1
+            },
+            {
+              "cell": 7,
+              "dx": 21,
+              "dy": 10
+            },
+            {
+              "cell": 5,
+              "dx": 33
+            },
+            {
+              "cell": 6,
+              "dx": 49,
+              "dy": -3
+            },
+            {
+              "cell": 7,
+              "dx": 49,
+              "dy": 4
+            },
+            {
+              "cell": 1,
+              "dy": -3,
+              "dx": -4,
+              "ds": -0.005
+            },
+            {
+              "cell": 3,
+              "dx": 4
+            }
+          ]
+        },
+        "spinelbow": {
+          "src": "assets/sprites/brawler/meka_poses_512.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 16,
+          "mode": "once",
+          "ch": 512,
+          "cw": 512,
+          "scale": 0.41,
+          "offX": -3,
+          "offY": 32,
+          "order": [
+            {
+              "cell": 4,
+              "flip": true,
+              "dy": -3,
+              "dx": 5
+            },
+            {
+              "cell": 1,
+              "dx": 5
+            },
+            {
+              "cell": 5,
+              "dx": 3
+            },
+            {
+              "cell": 4,
+              "dy": -3,
+              "dx": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 1,
+              "dx": 5
+            },
+            {
+              "cell": 7
+            }
+          ]
+        },
+        "walk": {
+          "src": "assets/sprites/brawler/Grok_Imagine_Video_1_5-6aa05095_sheet_truepixel_512x512_raw.png",
+          "cols": 6,
+          "rows": 5,
+          "start": 0,
+          "frames": 28,
+          "fps": 24,
+          "mode": "loop",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.425,
+          "offX": -1,
+          "offY": 31,
+          "order": [
+            {
+              "cell": 0
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 11
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 17
+            },
+            {
+              "cell": 20
+            },
+            {
+              "cell": 23
+            },
+            {
+              "cell": 26
+            },
+            {
+              "cell": 27
+            }
+          ]
+        },
+        "run": {
+          "src": "assets/sprites/brawler/Grok_Imagine_Video_1_5-f2b8e7c9_768x768_sheet_truepixel_320x320_raw.png",
+          "cols": 6,
+          "rows": 5,
+          "start": 0,
+          "frames": 26,
+          "fps": 30,
+          "mode": "loop",
+          "cw": 320,
+          "ch": 320,
+          "scale": 0.695,
+          "offY": 35,
+          "offX": 0
+        },
+        "crouch": {
+          "src": "assets/sprites/brawler/Grok_Imagine_Video_1_5-e3cc7992_960x960_sheet_truepixel_312x312_raw.png",
+          "cols": 6,
+          "rows": 5,
+          "start": 0,
+          "frames": 22,
+          "fps": 52,
+          "mode": "once",
+          "cw": 312,
+          "ch": 312,
+          "scale": 0.72,
+          "bright": 0.9,
+          "contrast": 10,
+          "sat": 1.13,
+          "offX": -10,
+          "offY": 35,
+          "exclude": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            13,
+            16,
+            19,
+            22,
+            23,
+            25,
+            27
+          ],
+          "cells": {
+            "6": {
+              "dx": -1,
+              "dy": 0
+            },
+            "9": {
+              "dx": 5,
+              "dy": 4
+            },
+            "10": {
+              "dx": 4,
+              "dy": 3
+            },
+            "11": {
+              "dx": 9,
+              "dy": 5
+            },
+            "12": {
+              "dx": 13,
+              "dy": 8
+            },
+            "13": {
+              "dx": 11,
+              "dy": 6
+            },
+            "14": {
+              "dx": 14,
+              "dy": 7
+            },
+            "15": {
+              "dx": 16,
+              "dy": 7
+            },
+            "16": {
+              "dx": 16,
+              "dy": 8
+            },
+            "17": {
+              "dx": 15,
+              "dy": 8
+            },
+            "18": {
+              "dx": 18,
+              "dy": 7
+            },
+            "19": {
+              "dx": 17,
+              "dy": 8
+            },
+            "20": {
+              "dx": 17,
+              "dy": 9
+            },
+            "21": {
+              "dx": 17,
+              "dy": 9
+            },
+            "22": {
+              "dx": 18,
+              "dy": 8
+            },
+            "23": {
+              "dx": 18,
+              "dy": 8
+            },
+            "24": {
+              "dx": 19,
+              "dy": 8
+            },
+            "25": {
+              "dx": 20,
+              "dy": 8
+            },
+            "26": {
+              "dx": 20,
+              "dy": 8
+            },
+            "27": {
+              "dx": 19,
+              "dy": 7
+            },
+            "28": {
+              "dx": 18,
+              "dy": 8
+            }
+          }
+        },
+        "prejump": {
+          "src": "assets/sprites/brawler/Grok_Imagine_Video_1_5-a04d1476_960x960_sheet_truepixel_310x310_raw.png",
+          "cols": 6,
+          "rows": 3,
+          "start": 0,
+          "frames": 16,
+          "fps": 60,
+          "mode": "jumpStart",
+          "cw": 310,
+          "ch": 310,
+          "scale": 0.68,
+          "offX": 3,
+          "offY": 32
+        },
+        "air": {
+          "src": "assets/sprites/brawler/Grok_Imagine_Video_1_5-a04d1476_960x960_sheet_truepixel_314x314_raw_truepixel_310x310_raw.png",
+          "cols": 6,
+          "rows": 4,
+          "start": 14,
+          "frames": 8,
+          "fps": 8,
+          "mode": "jumpAir",
+          "cw": 310,
+          "ch": 310,
+          "scale": 0.73,
+          "offX": -6,
+          "offY": 82,
+          "exclude": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        "land": {
+          "src": "assets/sprites/brawler/Grok_Imagine_Video_1_5-a04d1476_960x960_sheet_truepixel_312x312_raw.png",
+          "cols": 6,
+          "rows": 6,
+          "start": 0,
+          "frames": 32,
+          "fps": 60,
+          "mode": "jumpLand",
+          "cw": 312,
+          "ch": 312,
+          "scale": 0.725,
+          "offX": 4,
+          "offY": 33
+        },
+        "backdash": {
+          "src": "assets/sprites/brawler/meka_backdash_truepixel_324x324_raw.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 20,
+          "mode": "loop",
+          "ch": 324,
+          "cw": 324,
+          "scale": 0.64,
+          "order": [
+            {
+              "cell": 0,
+              "dx": 11
+            },
+            {
+              "cell": 1,
+              "dx": 1
+            },
+            {
+              "cell": 2,
+              "dx": 3
+            },
+            {
+              "cell": 5,
+              "dx": -12
+            }
+          ],
+          "offX": -19,
+          "offY": 23
+        },
+        "elbowdrop": {
+          "src": "assets/sprites/brawler/meka_elbowdrop_1_truepixel_324x324_raw.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "loop",
+          "ch": 324,
+          "cw": 324,
+          "scale": 0.65
+        },
+        "elbowdropland": {
+          "src": "assets/sprites/brawler/meka_elbowdrop_land_truepixel_324x324_raw.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 7,
+          "fps": 10,
+          "mode": "loop",
+          "ch": 324,
+          "cw": 324,
+          "scale": 0.715,
+          "offY": 34,
+          "offX": -4,
+          "cells": {
+            "1": {
+              "flip": true
+            }
+          },
+          "exclude": [
+            2
+          ]
+        },
+        "hitstun": {
+          "src": "assets/sprites/brawler/meka_hitstun_truepixel_324x324_raw.png",
+          "cols": 5,
+          "rows": 1,
+          "start": 0,
+          "frames": 5,
+          "fps": 16,
+          "mode": "loop",
+          "ch": 324,
+          "cw": 324,
+          "scale": 0.655,
+          "offY": 30,
+          "offX": -6
+        },
+        "blockstun": {
+          "src": "assets/sprites/brawler/meka_block_truepixel_324x324_raw.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 14,
+          "mode": "loop",
+          "cw": 324,
+          "ch": 324,
+          "scale": 0.625,
+          "offY": 26
+        },
+        "crumple": {
+          "src": "assets/sprites/brawler/meka_crumple_truepixel_324x324_raw.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 7,
+          "mode": "boomerang",
+          "ch": 324,
+          "cw": 324,
+          "scale": 0.71,
+          "offX": -15,
+          "offY": 41
+        },
+        "launched": {
+          "src": "assets/sprites/brawler/meka_tumble_truepixel_320x320_raw.png",
+          "cols": 12,
+          "rows": 1,
+          "start": 2,
+          "frames": 9,
+          "fps": 9,
+          "mode": "loop",
+          "ch": 320,
+          "cw": 320,
+          "scale": 0.575,
+          "offY": 10,
+          "exclude": [
+            2,
+            8
+          ],
+          "cells": {
+            "0": {
+              "dy": 9,
+              "ds": 0.05
+            },
+            "2": {
+              "dy": 20
+            },
+            "4": {
+              "dy": 17
+            },
+            "5": {
+              "dx": -13,
+              "dy": 26
+            }
+          }
+        },
+        "fallheavy": {
+          "src": "assets/sprites/brawler/meka_knockout_truepixel_320x320_raw.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 1,
+          "frames": 7,
+          "fps": 15,
+          "mode": "syncMove",
+          "ch": 320,
+          "cw": 320,
+          "scale": 0.735,
+          "offX": 4,
+          "offY": 34,
+          "exclude": [
+            4
+          ]
+        },
+        "downed": {
+          "src": "assets/sprites/brawler/meka_knockout.png",
+          "cols": 18,
+          "rows": 1,
+          "start": 13,
+          "frames": 2,
+          "fps": 4,
+          "mode": "boomerang",
+          "ch": 512,
+          "cw": 512,
+          "scale": 0.48,
+          "offX": 5,
+          "offY": 39
+        },
+        "wallsplat": {
+          "src": "assets/sprites/brawler/meka_wallslam.png",
+          "cols": 18,
+          "rows": 1,
+          "start": 0,
+          "frames": 18,
+          "fps": 8,
+          "mode": "loop",
+          "ch": 512,
+          "cw": 512,
+          "scale": 0.51,
+          "offX": -25,
+          "cells": {
+            "4": {
+              "dx": 160
+            },
+            "5": {
+              "dx": 83
+            },
+            "9": {
+              "dx": -10
+            }
+          },
+          "exclude": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "offY": 16
+        },
+        "gassed": {
+          "src": "assets/sprites/brawler/meka_exhausted.png",
+          "cols": 12,
+          "rows": 1,
+          "start": 0,
+          "frames": 10,
+          "fps": 12,
+          "mode": "boomerang",
+          "ch": 512,
+          "cw": 512,
+          "scale": 0.395,
+          "offY": 29,
+          "offX": -2
+        },
+        "parried": {
+          "src": "assets/sprites/brawler/meka_whiff.png",
+          "cols": 12,
+          "rows": 1,
+          "start": 0,
+          "frames": 11,
+          "fps": 13,
+          "mode": "loop",
+          "ch": 512,
+          "cw": 512,
+          "scale": 0.43,
+          "offY": 30
+        },
+        "countered": {
+          "src": "assets/sprites/brawler/meka_countered.png",
+          "cols": 9,
+          "rows": 1,
+          "start": 0,
+          "frames": 9,
+          "fps": 15,
+          "mode": "boomerang",
+          "ch": 512,
+          "cw": 512,
+          "scale": 0.47,
+          "offX": -4,
+          "offY": 28
+        },
+        "slipcounter": {
+          "src": "assets/sprites/brawler/meka_slip.png",
+          "cols": 9,
+          "rows": 1,
+          "start": 0,
+          "frames": 9,
+          "fps": 20,
+          "mode": "loop",
+          "ch": 512,
+          "cw": 512,
+          "scale": 0.455,
+          "offX": -5,
+          "offY": 32,
+          "cells": {
+            "2": {
+              "dx": 3
+            },
+            "3": {
+              "dx": -3
+            },
+            "4": {
+              "dx": -6
+            },
+            "7": {
+              "dx": 12
+            },
+            "8": {
+              "dx": 18
+            }
+          },
+          "exclude": [
+            3,
+            5
+          ],
+          "loop": {
+            "from": 7,
+            "to": 8,
+            "times": 3
+          }
+        },
+        "gazelle": {
+          "src": "assets/sprites/brawler/meka_generated/meka_gazelle_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 22,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 1.13,
+          "offX": 0,
+          "offY": 34.8,
+          "exclude": [
+            0,
+            1
+          ],
+          "cells": {
+            "5": {
+              "dx": 60
+            }
+          }
+        },
+        "dashpunch": {
+          "src": "assets/sprites/brawler/meka_generated/meka_dashpunch_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 16,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 1.03,
+          "offX": 0,
+          "offY": 34.5
+        },
+        "dashkick": {
+          "src": "assets/sprites/brawler/meka_generated/meka_dashkick_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 14,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 1.4,
+          "offX": 0,
+          "offY": 41.7
+        },
+        "crouchjab": {
+          "src": "assets/sprites/brawler/meka_generated/meka_crouchjab_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 37,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.835,
+          "offX": 0,
+          "offY": 30
+        },
+        "livershot": {
+          "src": "assets/sprites/brawler/meka_generated/meka_livershot_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 22,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.57,
+          "offX": 0,
+          "offY": 23.4
+        },
+        "frontkick": {
+          "src": "assets/sprites/brawler/meka_generated/meka_frontkick_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 24,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.82,
+          "offX": 0,
+          "offY": 30.5,
+          "exclude": [
+            0,
+            1,
+            2
+          ]
+        },
+        "legkick": {
+          "src": "assets/sprites/brawler/meka_generated/meka_legkick_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 23,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.85,
+          "offX": 0,
+          "offY": 30.9,
+          "exclude": [
+            0,
+            1
+          ]
+        },
+        "calfkick": {
+          "src": "assets/sprites/brawler/meka_generated/meka_calfkick_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 2,
+          "frames": 6,
+          "fps": 9,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.75,
+          "offX": 0,
+          "offY": 30.3
+        },
+        "sweep": {
+          "src": "assets/sprites/brawler/meka_generated/meka_sweep_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 19,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 1.04,
+          "offX": 0,
+          "offY": 34.9,
+          "exclude": [
+            3,
+            6
+          ]
+        },
+        "tornado": {
+          "src": "assets/sprites/brawler/meka_generated/meka_tornado_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 11,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.77,
+          "offX": 0,
+          "offY": 30
+        },
+        "flyknee": {
+          "src": "assets/sprites/brawler/meka_generated/meka_flyknee_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 7,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 1.03,
+          "offX": 0,
+          "offY": 34,
+          "order": [
+            {
+              "cell": 3,
+              "dx": -44,
+              "dy": -58
+            },
+            {
+              "cell": 1
+            },
+            {
+              "cell": 2,
+              "dx": 102,
+              "dy": -8
+            }
+          ]
+        },
+        "flyuppercut": {
+          "src": "assets/sprites/brawler/meka_generated/meka_flyuppercut_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 17,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.78,
+          "offX": 0,
+          "offY": 31.8
+        },
+        "airpunch": {
+          "src": "assets/sprites/brawler/meka_generated/meka_airpunch_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 1,
+          "frames": 7,
+          "fps": 17,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 1,
+          "offX": 0,
+          "offY": 11
+        },
+        "jumpkick": {
+          "src": "assets/sprites/brawler/meka_generated/meka_jumpkick_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 36,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.94,
+          "offX": 0,
+          "offY": 32.5,
+          "cells": {
+            "2": {
+              "dy": -55
+            },
+            "3": {
+              "dy": -54
+            },
+            "4": {
+              "dy": -59
+            },
+            "5": {
+              "dy": -16,
+              "dx": -20
+            },
+            "6": {
+              "dx": 44,
+              "dy": -34
+            },
+            "7": {
+              "dx": 41,
+              "dy": -30
+            }
+          }
+        },
+        "divekick": {
+          "src": "assets/sprites/brawler/meka_generated/meka_divekick_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 40,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 1.24,
+          "offX": 0,
+          "offY": 38.8
+        },
+        "soccer": {
+          "src": "assets/sprites/brawler/meka_generated/meka_soccer_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 20,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.96,
+          "offX": 0,
+          "offY": 32.4
+        },
+        "clinchpunch": {
+          "src": "assets/sprites/brawler/meka_generated/meka_clinchpunch_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 30,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.56,
+          "offX": 0,
+          "offY": 24.6
+        },
+        "clinchknee": {
+          "src": "assets/sprites/brawler/meka_generated/meka_clinchknee_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 24,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.595,
+          "offX": 0,
+          "offY": 26.5
+        },
+        "machinegun": {
+          "src": "assets/sprites/brawler/meka_generated/meka_machinegun_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 26,
+          "mode": "loop",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.75,
+          "offX": 0,
+          "offY": 27.6,
+          "order": [
+            {
+              "cell": 0
+            },
+            {
+              "cell": 1
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 6
+            }
+          ]
+        },
+        "overhand": {
+          "src": "assets/sprites/brawler/meka_generated/meka_overhand_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 16,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.82,
+          "offX": 0,
+          "offY": 30.4
+        },
+        "superman": {
+          "src": "assets/sprites/brawler/meka_generated/meka_superman_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 45,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 1.3,
+          "offX": 0,
+          "offY": 42.2
+        },
+        "slidetackle": {
+          "src": "assets/sprites/brawler/meka_generated/meka_slidetackle_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 30,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.819,
+          "offX": 0,
+          "offY": 31
+        },
+        "throwgrab": {
+          "src": "assets/sprites/brawler/meka_generated/meka_throwgrab_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 30,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.626,
+          "offX": 0,
+          "offY": 27.1
+        },
+        "throwanim": {
+          "src": "assets/sprites/brawler/meka_generated/meka_throwanim_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 16,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.658,
+          "offX": 0,
+          "offY": 27.8
+        },
+        "thrown": {
+          "src": "assets/sprites/brawler/meka_generated/meka_thrown_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 18,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.565,
+          "offX": 0,
+          "offY": 21.4
+        },
+        "getup": {
+          "src": "assets/sprites/brawler/meka_generated/meka_getup_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 18,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.8,
+          "offX": 0,
+          "offY": 31.4
+        },
+        "backroll": {
+          "src": "assets/sprites/brawler/meka_generated/meka_backroll_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 20,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.495,
+          "offX": 0,
+          "offY": 17
+        },
+        "kipup": {
+          "src": "assets/sprites/brawler/meka_generated/meka_kipup_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 21,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 1.015,
+          "offX": 0,
+          "offY": 38.5
+        },
+        "wakeuproll": {
+          "src": "assets/sprites/brawler/meka_generated/meka_wakeuproll_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 18,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.745,
+          "offX": 0,
+          "offY": 35.7
+        },
+        "clinchgrab": {
+          "src": "assets/sprites/brawler/meka_generated/meka_clinchgrab_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 30,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.55,
+          "offX": 0,
+          "offY": 21
+        },
+        "clinch": {
+          "src": "assets/sprites/brawler/meka_generated/meka_clinch_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 10,
+          "mode": "loop",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.515,
+          "offX": 0,
+          "offY": 26.3
+        },
+        "clinched": {
+          "src": "assets/sprites/brawler/meka_generated/meka_clinched_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 10,
+          "mode": "loop",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.55,
+          "offX": 0,
+          "offY": 27
+        },
+        "suplex": {
+          "src": "assets/sprites/brawler/meka_generated/meka_suplex_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 18,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.9,
+          "offX": 0,
+          "offY": 30.6
+        },
+        "suplexed": {
+          "src": "assets/sprites/brawler/meka_generated/meka_suplexed_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 18,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.995,
+          "offX": 0,
+          "offY": 37
+        },
+        "gpmount": {
+          "src": "assets/sprites/brawler/meka_generated/meka_gpmount_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 14,
+          "mode": "loop",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.49,
+          "offX": 0,
+          "offY": 27.9
+        },
+        "gpmounted": {
+          "src": "assets/sprites/brawler/meka_generated/meka_gpmounted_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 12,
+          "mode": "loop",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.595,
+          "offX": 0,
+          "offY": 27.6
+        },
+        "execute": {
+          "src": "assets/sprites/brawler/meka_generated/meka_execute_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 4,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.735,
+          "offX": 0,
+          "offY": 28.4
+        },
+        "executed": {
+          "src": "assets/sprites/brawler/meka_generated/meka_executed_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 4,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 1.003,
+          "offX": 0,
+          "offY": 34.7,
+          "cells": {
+            "0": {
+              "dy": -4,
+              "ds": -0.12
+            },
+            "1": {
+              "dy": -4,
+              "ds": -0.12
+            },
+            "2": {
+              "dy": -3,
+              "ds": -0.1
+            },
+            "3": {
+              "dy": -3,
+              "ds": -0.08
+            },
+            "4": {
+              "dy": -1,
+              "ds": -0.03
+            }
+          }
+        },
+        "crumpled": {
+          "src": "assets/sprites/brawler/meka_generated/meka_crumpled_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 18,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.84,
+          "offX": 0,
+          "offY": 30,
+          "cells": {
+            "0": {
+              "dy": -4,
+              "ds": -0.12
+            },
+            "1": {
+              "dy": -4,
+              "ds": -0.1
+            },
+            "2": {
+              "dy": -3,
+              "ds": -0.08
+            },
+            "3": {
+              "dy": -2,
+              "ds": -0.05
+            },
+            "4": {
+              "dy": -1,
+              "ds": -0.03
+            }
+          }
+        },
+        "electrified": {
+          "src": "assets/sprites/brawler/meka_generated/meka_electrified_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 12,
+          "mode": "loop",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.58,
+          "offX": 0,
+          "offY": 14
+        },
+        "superstart": {
+          "src": "assets/sprites/brawler/meka_generated/meka_superstart_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 10,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.69,
+          "offX": 0,
+          "offY": 27.8
+        },
+        "supercombo": {
+          "src": "assets/sprites/brawler/meka_generated/meka_supercombo_v1.png",
+          "cols": 3,
+          "rows": 1,
+          "start": 0,
+          "frames": 3,
+          "fps": 60,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.535,
+          "offX": 0,
+          "offY": 0,
+          "order": [
+            1,
+            2,
+            0
+          ]
+        },
+        "swordfinish": {
+          "src": "assets/sprites/brawler/meka_generated/meka_swordfinish_v1.png",
+          "cols": 5,
+          "rows": 1,
+          "start": 0,
+          "frames": 5,
+          "fps": 30,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.62,
+          "offX": 0,
+          "offY": 20,
+          "windFrame": 0,
+          "order": [
+            2,
+            3,
+            4
+          ]
+        },
+        "mechcannon": {
+          "src": "assets/sprites/brawler/meka_generated/meka_mech_fire_v1.png",
+          "cols": 9,
+          "rows": 1,
+          "start": 0,
+          "frames": 9,
+          "fps": 10,
+          "mode": "once",
+          "cw": 640,
+          "ch": 640,
+          "scale": 0.96,
+          "offX": 0,
+          "offY": 15
+        },
+        "suplexthrow": {
+          "src": "assets/sprites/brawler/meka_generated/meka_suplex_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 18,
+          "mode": "once",
+          "cw": 384,
+          "ch": 384,
+          "scale": 0.9,
+          "offX": 0,
+          "offY": 30.6
+        }
+      }
+    },
+    "xamora": {
+      "global": {
+        "scale": 1,
+        "offX": 0,
+        "offY": 0,
+        "artFacesLeft": false,
+        "tint": null,
+        "bright": 1,
+        "contrast": 0,
+        "sat": 1,
+        "cellW": 240,
+        "cellH": 240
+      },
+      "sheets": {
+        "idle": {
+          "src": "assets/sprites/xamora/Grok_Imagine_Video_1_5-247ceb8b_480x640_sheet_truepixel_480x640_raw.png",
+          "cols": 6,
+          "rows": 12,
+          "start": 0,
+          "frames": 70,
+          "fps": 39,
+          "mode": "loop",
+          "cw": 480,
+          "ch": 640,
+          "scale": 0.52,
+          "offX": -10,
+          "offY": 65
+        },
+        "walk": {
+          "src": "assets/sprites/xamora/Grok_Imagine_Video_1_5-067d50ba_480x640_sheet_truepixel_480x640_raw.png",
+          "cols": 6,
+          "rows": 6,
+          "start": 0,
+          "frames": 31,
+          "fps": 34,
+          "mode": "loop",
+          "cw": 480,
+          "ch": 640,
+          "scale": 0.5,
+          "offY": 56,
+          "tint": [
+            0.9,
+            0.94,
+            1
+          ],
+          "bright": 1.11,
+          "offX": -16,
+          "sat": 1.26,
+          "contrast": -5
+        },
+        "run": {
+          "src": "assets/sprites/xamora/Grok_Imagine_Video_1_5-2565b054_480x640_sheet_truepixel_480x640_raw.png",
+          "cols": 6,
+          "rows": 3,
+          "start": 0,
+          "frames": 13,
+          "fps": 17,
+          "mode": "loop",
+          "cw": 480,
+          "ch": 640,
+          "offY": 67,
+          "scale": 0.5,
+          "offX": -9,
+          "bright": 1.04,
+          "tint": [
+            0.94,
+            0.92,
+            1
+          ]
+        },
+        "prejump": {
+          "src": "assets/sprites/xamora/sorceress-2d88793a-1782320515460_512x512_sheet.png",
+          "cols": 10,
+          "rows": 10,
+          "start": 15,
+          "frames": 7,
+          "fps": 34,
+          "mode": "jumpStart",
+          "cw": 512,
+          "ch": 512,
+          "offX": -7,
+          "offY": 165,
+          "scale": 1.025,
+          "exclude": [
+            5
+          ]
+        },
+        "air": {
+          "src": "assets/sprites/xamora/xamora_air_512.png",
+          "cols": 3,
+          "rows": 2,
+          "start": 0,
+          "frames": 6,
+          "fps": 17,
+          "mode": "jumpAir",
+          "cw": 512,
+          "ch": 512,
+          "offX": -9,
+          "scale": 0.375,
+          "offY": -8,
+          "cells": {
+            "0": {
+              "dy": 1,
+              "dx": -2
+            },
+            "1": {
+              "dx": -2
+            },
+            "2": {
+              "dx": -3
+            },
+            "3": {
+              "dx": -9
+            },
+            "4": {
+              "dx": -7
+            }
+          },
+          "sat": 1.06,
+          "bright": 0.96,
+          "contrast": -2
+        },
+        "land": {
+          "src": "assets/sprites/xamora/sorceress-2d88793a-1782320515460_512x512_sheet.png",
+          "cols": 10,
+          "rows": 10,
+          "start": 41,
+          "frames": 16,
+          "fps": 42,
+          "mode": "jumpLand",
+          "cw": 512,
+          "ch": 512,
+          "offY": 164,
+          "offX": -11,
+          "contrast": -8,
+          "sat": 1.05
+        },
+        "crouch": {
+          "src": "assets/sprites/xamora/xamora_crouch_512.png",
+          "cols": 3,
+          "rows": 2,
+          "start": 0,
+          "frames": 5,
+          "fps": 24,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.44,
+          "offY": 11,
+          "offX": -10,
+          "cells": {
+            "1": {
+              "dx": 2
+            },
+            "2": {
+              "dx": 6
+            },
+            "3": {
+              "dx": 6
+            },
+            "4": {
+              "dx": 4
+            },
+            "5": {
+              "dx": 7
+            }
+          },
+          "exclude": [
+            1
+          ]
+        },
+        "backdash": {
+          "src": "assets/sprites/xamora/xamora_backdash_512_truepixel_348x348_raw.png",
+          "cols": 3,
+          "rows": 1,
+          "start": 0,
+          "frames": 3,
+          "fps": 13,
+          "mode": "once",
+          "cw": 348,
+          "ch": 348,
+          "scale": 0.665,
+          "exclude": [
+            3
+          ],
+          "offX": -99,
+          "offY": 4,
+          "cells": {
+            "0": {
+              "dx": 60
+            },
+            "1": {
+              "dx": 39,
+              "dy": 13
+            },
+            "2": {
+              "dx": 94,
+              "dy": 3
+            }
+          }
+        },
+        "staffswing": {
+          "src": "assets/sprites/xamora/xamora_staffattack_512.png",
+          "cols": 4,
+          "rows": 2,
+          "start": 1,
+          "frames": 7,
+          "fps": 15,
+          "mode": "loop",
+          "ch": 512,
+          "cw": 512,
+          "scale": 0.49,
+          "offY": 18,
+          "offX": -11,
+          "cells": {
+            "1": {
+              "dx": 93
+            },
+            "2": {
+              "dx": 76
+            },
+            "3": {
+              "dx": 45,
+              "dy": 3
+            },
+            "4": {
+              "dx": 2,
+              "dy": 3
+            },
+            "6": {
+              "dx": -17
+            }
+          },
+          "exclude": [
+            2
+          ]
+        },
+        "staffslam": {
+          "src": "assets/sprites/xamora/xamora_bigattack_512_truepixel_348x348_raw.png",
+          "cols": 6,
+          "rows": 12,
+          "start": 0,
+          "frames": 72,
+          "fps": 60,
+          "mode": "loop",
+          "cw": 348,
+          "ch": 348,
+          "offX": -1,
+          "offY": 15,
+          "cells": {
+            "2": {
+              "dx": -6
+            },
+            "3": {
+              "dx": -5
+            },
+            "4": {
+              "dx": -9
+            },
+            "5": {
+              "dx": -22
+            },
+            "6": {
+              "dx": -21
+            },
+            "7": {
+              "dx": -21
+            },
+            "8": {
+              "dx": -11
+            },
+            "9": {
+              "dx": -11
+            },
+            "10": {
+              "dx": -10
+            },
+            "11": {
+              "dx": -7
+            },
+            "12": {
+              "dx": -7
+            },
+            "13": {
+              "dx": -3
+            },
+            "14": {
+              "dx": -1
+            },
+            "15": {
+              "dx": -2
+            },
+            "16": {
+              "dx": -1
+            },
+            "17": {
+              "dx": 3
+            },
+            "18": {
+              "dx": 1
+            },
+            "19": {
+              "dx": 5
+            },
+            "20": {
+              "dx": 1
+            },
+            "21": {
+              "dx": 1
+            },
+            "22": {
+              "dx": -2
+            },
+            "23": {
+              "dx": -7
+            },
+            "24": {
+              "dx": -7
+            },
+            "25": {
+              "dx": -9
+            },
+            "26": {
+              "dx": -16
+            },
+            "27": {
+              "dx": -16
+            },
+            "28": {
+              "dx": -15,
+              "dy": 0
+            },
+            "29": {
+              "dx": -3,
+              "dy": 0
+            },
+            "30": {
+              "dx": -4,
+              "dy": 0
+            },
+            "31": {
+              "dx": 1,
+              "dy": 0
+            },
+            "32": {
+              "dx": 10,
+              "dy": 0
+            },
+            "33": {
+              "dx": 11,
+              "dy": 0
+            },
+            "34": {
+              "dx": 8,
+              "dy": 0
+            },
+            "35": {
+              "dx": 48,
+              "dy": 0
+            },
+            "36": {
+              "dx": 49,
+              "dy": 0
+            },
+            "37": {
+              "dx": 77,
+              "dy": 8
+            },
+            "38": {
+              "dx": 88,
+              "dy": 11
+            },
+            "39": {
+              "dx": 88,
+              "dy": 12
+            },
+            "40": {
+              "dx": 91,
+              "dy": 13
+            },
+            "41": {
+              "dx": 68,
+              "dy": -1
+            },
+            "42": {
+              "dx": 69,
+              "dy": 1
+            },
+            "43": {
+              "dx": 67,
+              "dy": 0
+            },
+            "44": {
+              "dx": 67,
+              "dy": 0
+            },
+            "45": {
+              "dx": 68
+            },
+            "46": {
+              "dx": 68
+            },
+            "47": {
+              "dx": 67
+            },
+            "48": {
+              "dx": 67
+            },
+            "49": {
+              "dx": 68
+            },
+            "50": {
+              "dx": 67
+            },
+            "51": {
+              "dx": 69
+            },
+            "52": {
+              "dx": 67
+            },
+            "53": {
+              "dx": 66
+            },
+            "54": {
+              "dx": 66
+            },
+            "55": {
+              "dx": 67,
+              "dy": 0
+            },
+            "56": {
+              "dx": 68
+            },
+            "57": {
+              "dx": 68
+            },
+            "58": {
+              "dx": 68
+            },
+            "59": {
+              "dx": 59
+            },
+            "60": {
+              "dx": 58
+            },
+            "61": {
+              "dx": 44
+            },
+            "62": {
+              "dx": 25,
+              "dy": 0
+            },
+            "63": {
+              "dx": 24
+            },
+            "64": {
+              "dx": 20
+            },
+            "65": {
+              "dx": 10
+            },
+            "66": {
+              "dx": 9
+            },
+            "67": {
+              "dx": 6
+            },
+            "68": {
+              "dx": 1,
+              "dy": 0
+            },
+            "70": {
+              "dx": -2,
+              "dy": 0
+            }
+          },
+          "exclude": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            12,
+            15,
+            18,
+            21,
+            24,
+            27,
+            30,
+            32,
+            33,
+            34,
+            36
+          ],
+          "scale": 1.13
+        },
+        "staffthrust": {
+          "src": "assets/sprites/xamora/xamora_poses.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 17,
+          "mode": "syncMove",
+          "ch": 512,
+          "cw": 512,
+          "offX": -16,
+          "offY": 57,
+          "cells": {
+            "0": {
+              "ds": -0.035
+            },
+            "1": {
+              "dy": 1,
+              "dx": 32
+            },
+            "2": {
+              "dx": 16,
+              "dy": 0
+            },
+            "3": {
+              "dx": 14,
+              "dy": 0
+            },
+            "4": {
+              "dx": 5
+            }
+          },
+          "scale": 1.165,
+          "exclude": [
+            1,
+            2
+          ]
+        },
+        "staffspin": {
+          "src": "assets/sprites/xamora/xamora_ringsmash_512.png",
+          "cols": 6,
+          "rows": 13,
+          "start": 0,
+          "frames": 73,
+          "fps": 60,
+          "mode": "loop",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.645,
+          "cells": {
+            "0": {
+              "dx": -4,
+              "dy": 2
+            },
+            "2": {
+              "dx": -2
+            },
+            "3": {
+              "dx": -9,
+              "dy": 0
+            },
+            "4": {
+              "dx": -8,
+              "dy": 0
+            },
+            "5": {
+              "dx": -10,
+              "dy": 0
+            },
+            "6": {
+              "dx": -8,
+              "dy": 0
+            },
+            "7": {
+              "dx": -7,
+              "dy": 0
+            },
+            "8": {
+              "dx": -6,
+              "dy": 0
+            },
+            "9": {
+              "dx": 3,
+              "dy": 0
+            },
+            "10": {
+              "dx": 3,
+              "dy": 0
+            },
+            "11": {
+              "dx": 5,
+              "dy": 0
+            },
+            "12": {
+              "dx": 10,
+              "dy": 0
+            },
+            "13": {
+              "dx": 9,
+              "dy": 0
+            },
+            "14": {
+              "dx": 21,
+              "dy": 0
+            },
+            "15": {
+              "dx": 3,
+              "dy": 0
+            },
+            "16": {
+              "dx": 3,
+              "dy": 0
+            },
+            "17": {
+              "dx": -7,
+              "dy": 0
+            },
+            "18": {
+              "dx": -25,
+              "dy": 0
+            },
+            "19": {
+              "dx": -26
+            },
+            "20": {
+              "dx": -26
+            },
+            "21": {
+              "dx": -11
+            },
+            "22": {
+              "dx": -10
+            },
+            "23": {
+              "dx": -18
+            },
+            "24": {
+              "dx": -47
+            },
+            "25": {
+              "dx": -45
+            },
+            "26": {
+              "dx": -47
+            },
+            "27": {
+              "dx": -13
+            },
+            "28": {
+              "dx": -19
+            },
+            "29": {
+              "dx": 16
+            },
+            "30": {
+              "dx": 23
+            },
+            "31": {
+              "dx": 24
+            },
+            "32": {
+              "dx": 29
+            },
+            "33": {
+              "dx": 25
+            },
+            "34": {
+              "dx": 23
+            },
+            "35": {
+              "dx": 35
+            },
+            "36": {
+              "dx": 58
+            },
+            "37": {
+              "dx": 56
+            },
+            "38": {
+              "dx": 80
+            },
+            "39": {
+              "dx": 108,
+              "dy": 19
+            },
+            "40": {
+              "dx": 111,
+              "dy": 21
+            },
+            "41": {
+              "dx": 95,
+              "dy": 28
+            },
+            "42": {
+              "dx": 86,
+              "dy": 23
+            },
+            "43": {
+              "dx": 89,
+              "dy": 22
+            },
+            "44": {
+              "dx": 89,
+              "dy": 27
+            },
+            "45": {
+              "dx": 85,
+              "dy": 28
+            },
+            "46": {
+              "dx": 88,
+              "dy": 25
+            },
+            "47": {
+              "dx": 81,
+              "dy": 21
+            },
+            "48": {
+              "dx": 72,
+              "dy": 21
+            },
+            "49": {
+              "dx": 74,
+              "dy": 21
+            },
+            "50": {
+              "dx": 83,
+              "dy": 25
+            },
+            "51": {
+              "dx": 72,
+              "dy": 15
+            },
+            "52": {
+              "dx": 69,
+              "dy": 17
+            },
+            "53": {
+              "dx": 71,
+              "dy": 20
+            },
+            "54": {
+              "dx": 73,
+              "dy": 20
+            },
+            "55": {
+              "dx": 76,
+              "dy": 20
+            },
+            "56": {
+              "dx": 68,
+              "dy": 14
+            },
+            "57": {
+              "dx": 65,
+              "dy": 18
+            },
+            "58": {
+              "dx": 67,
+              "dy": 21
+            },
+            "59": {
+              "dx": 60,
+              "dy": 13
+            },
+            "60": {
+              "dx": 56,
+              "dy": 10
+            },
+            "61": {
+              "dx": 57,
+              "dy": 9
+            },
+            "62": {
+              "dx": 58,
+              "dy": 1
+            },
+            "63": {
+              "dx": 55,
+              "dy": 0
+            },
+            "64": {
+              "dx": 56,
+              "dy": 0
+            },
+            "65": {
+              "dx": 50,
+              "dy": 0
+            },
+            "66": {
+              "dx": 49,
+              "dy": -2
+            },
+            "67": {
+              "dx": 48,
+              "dy": -2
+            },
+            "68": {
+              "dx": 38,
+              "dy": -1
+            },
+            "69": {
+              "dx": 27,
+              "dy": -1
+            },
+            "70": {
+              "dx": 23,
+              "dy": -1
+            },
+            "71": {
+              "dx": 25,
+              "dy": 1
+            },
+            "72": {
+              "dx": 18,
+              "dy": -2
+            }
+          },
+          "offX": 2,
+          "offY": 10,
+          "exclude": [
+            0,
+            4,
+            7,
+            9,
+            12,
+            15,
+            18,
+            21,
+            24,
+            28,
+            30,
+            33,
+            37,
+            39,
+            42,
+            46,
+            49,
+            52,
+            55
+          ]
+        },
+        "staffrise": {
+          "src": "assets/sprites/xamora/xamora_flamethrust_512.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 1,
+          "frames": 3,
+          "fps": 10,
+          "mode": "loop",
+          "ch": 512,
+          "cw": 512,
+          "scale": 0.79,
+          "cells": {
+            "0": {
+              "dx": -33,
+              "dy": 17
+            },
+            "1": {
+              "dx": -23,
+              "dy": 15
+            },
+            "2": {
+              "dx": -25,
+              "dy": 18
+            }
+          },
+          "loop": {
+            "from": 1,
+            "to": 1,
+            "times": 2
+          },
+          "offX": 28,
+          "offY": -9
+        }
+      }
+    },
+    "giiiooo": {
+      "global": {
+        "scale": 1,
+        "offX": 0,
+        "offY": 0,
+        "artFacesLeft": false,
+        "tint": null,
+        "bright": 1,
+        "contrast": 0,
+        "sat": 1,
+        "cellW": 512,
+        "cellH": 512
+      },
+      "sheets": {
+        "idle": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_idle_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 10,
+          "mode": "loop",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.44,
+          "offX": 0,
+          "offY": 12
+        },
+        "walk": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_walk_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 12,
+          "mode": "loop",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.44,
+          "offX": 0,
+          "offY": 12
+        },
+        "run": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_run_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 16,
+          "mode": "loop",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.66,
+          "offX": 0,
+          "offY": 17
+        },
+        "crouch": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_crouch_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 24,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.44,
+          "offX": 0,
+          "offY": 12
+        },
+        "backdash": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_backdash_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 24,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.44,
+          "offX": 0,
+          "offY": 12
+        },
+        "prejump": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_prejump_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 60,
+          "mode": "jumpStart",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.44,
+          "offX": 0,
+          "offY": 12
+        },
+        "air": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_air_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 10,
+          "mode": "jumpAir",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.45,
+          "offX": 0,
+          "offY": 30
+        },
+        "land": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_land_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 36,
+          "mode": "jumpLand",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.44,
+          "offX": 0,
+          "offY": 12
+        },
+        "blockstun": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_blockstun_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 24,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.44,
+          "offX": 0,
+          "offY": 12
+        },
+        "hitstun": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_hitstun_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 24,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.44,
+          "offX": 0,
+          "offY": 12
+        },
+        "crumple": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_crumple_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 20,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.42,
+          "offX": 0,
+          "offY": 11
+        },
+        "crumpled": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_crumpled_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 12,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.46,
+          "offX": 0,
+          "offY": 12
+        },
+        "launched": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_launched_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 18,
+          "mode": "loop",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.46,
+          "offX": 0,
+          "offY": 33
+        },
+        "fallheavy": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_fallheavy_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 18,
+          "mode": "loop",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.52,
+          "offX": 0,
+          "offY": 48
+        },
+        "wallsplat": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_wallsplat_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 18,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.52,
+          "offX": 0,
+          "offY": 13
+        },
+        "gassed": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_gassed_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 8,
+          "mode": "loop",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.41,
+          "offX": 0,
+          "offY": 11
+        },
+        "electrified": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_electrified_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 18,
+          "mode": "boomerang",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.4,
+          "offX": 0,
+          "offY": 10
+        },
+        "parried": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_parried_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 18,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.6,
+          "offX": 0,
+          "offY": 15
+        },
+        "countered": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_countered_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 20,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.57,
+          "offX": 0,
+          "offY": 15
+        },
+        "slipcounter": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_slipcounter_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 22,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.63,
+          "offX": 0,
+          "offY": 16
+        },
+        "downed": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_downed_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 5,
+          "mode": "boomerang",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.54,
+          "offX": 0,
+          "offY": 14
+        },
+        "getup": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_getup_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 24,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.64,
+          "offX": 0,
+          "offY": 16
+        },
+        "backroll": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_backroll_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 18,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.6,
+          "offX": 0,
+          "offY": 15
+        },
+        "wakeuproll": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_wakeuproll_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 18,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.58,
+          "offX": 0,
+          "offY": 15
+        },
+        "kipup": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_kipup_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 24,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.54,
+          "offX": 0,
+          "offY": 14
+        },
+        "throwgrab": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_throwgrab_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 20,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.61,
+          "offX": 0,
+          "offY": 15
+        },
+        "throwanim": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_throwanim_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 20,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.69,
+          "offX": 0,
+          "offY": 17
+        },
+        "thrown": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_thrown_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 20,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.49,
+          "offX": 0,
+          "offY": 40
+        },
+        "clinch": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_clinch_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 8,
+          "mode": "loop",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.51,
+          "offX": 0,
+          "offY": 13
+        },
+        "clinchgrab": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_clinchgrab_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 18,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.61,
+          "offX": 0,
+          "offY": 15
+        },
+        "clinched": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_clinched_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 8,
+          "mode": "loop",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.6,
+          "offX": 0,
+          "offY": 15
+        },
+        "clinchpunch": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_clinchpunch_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 24,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.54,
+          "offX": 0,
+          "offY": 14
+        },
+        "clinchknee": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_clinchknee_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 22,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.48,
+          "offX": 0,
+          "offY": 13
+        },
+        "suplexthrow": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_suplexthrow_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 18,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.54,
+          "offX": 0,
+          "offY": 14
+        },
+        "suplexed": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_suplexed_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 18,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.47,
+          "offX": 0,
+          "offY": 35
+        },
+        "gpmount": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_gpmount_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 18,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.46,
+          "offX": 0,
+          "offY": 12
+        },
+        "gpmounted": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_gpmounted_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 10,
+          "mode": "loop",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.57,
+          "offX": 0,
+          "offY": 15
+        },
+        "superstart": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_superstart_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 18,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.57,
+          "offX": 0,
+          "offY": 15
+        },
+        "execute": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_execute_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 18,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.56,
+          "offX": 0,
+          "offY": 14
+        },
+        "executed": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_executed_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 20,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.44,
+          "offX": 0,
+          "offY": 12
+        },
+        "execkneel": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_execkneel_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 18,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.42,
+          "offX": 0,
+          "offY": 11
+        },
+        "magiccombo": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_magiccombo_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 24,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.68,
+          "offX": 0,
+          "offY": 17
+        },
+        "gjab": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_gjab_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.67,
+          "offX": 0,
+          "offY": 17,
+          "order": [
+            0,
+            0,
+            1,
+            2,
+            1,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "onetwo": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_onetwo_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.59,
+          "offX": 0,
+          "offY": 15,
+          "order": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "checkhook": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_checkhook_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.59,
+          "offX": 0,
+          "offY": 15,
+          "order": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "risinghook": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_risinghook_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.46,
+          "offX": 0,
+          "offY": 12,
+          "order": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "shovelhook": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_shovelhook_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.51,
+          "offX": 0,
+          "offY": 13,
+          "order": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "goverhand": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_goverhand_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.52,
+          "offX": 0,
+          "offY": 13,
+          "order": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "footjab": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_footjab_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.57,
+          "offX": 0,
+          "offY": 14,
+          "order": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "footjab2": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_footjab2_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.81,
+          "offX": 0,
+          "offY": 20,
+          "order": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "shinrain": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_shinrain_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.7,
+          "offX": 0,
+          "offY": 18,
+          "order": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            3,
+            2,
+            1,
+            2,
+            3,
+            2,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "slidekick": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_slidekick_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.75,
+          "offX": 0,
+          "offY": 20,
+          "order": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "anklflick": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_anklflick_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.6,
+          "offX": 0,
+          "offY": 15,
+          "order": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "snaplift": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_snaplift_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.41,
+          "offX": 0,
+          "offY": 11,
+          "order": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "whipkick": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_whipkick_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.59,
+          "offX": 0,
+          "offY": 15,
+          "order": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            3,
+            5,
+            6,
+            5,
+            6,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "skipsmash": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_skipsmash_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.56,
+          "offX": 0,
+          "offY": 15,
+          "order": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "dempsey": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_dempsey_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.5,
+          "offX": 0,
+          "offY": 13,
+          "order": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            2,
+            3,
+            4,
+            5,
+            6,
+            5,
+            2,
+            3,
+            4,
+            5,
+            6,
+            5,
+            2,
+            3,
+            4,
+            5,
+            6,
+            5,
+            2,
+            3,
+            4,
+            5,
+            6,
+            5,
+            2,
+            3,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "haymaker": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_haymaker_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.73,
+          "offX": 0,
+          "offY": 19,
+          "order": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            3,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "dashrush": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_dashrush_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.95,
+          "offX": 0,
+          "offY": 24,
+          "order": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "dashslide": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_dashslide_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.7,
+          "offX": 0,
+          "offY": 18,
+          "order": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "slidetackle": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_slidetackle_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.76,
+          "offX": 0,
+          "offY": 19,
+          "order": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "gairjab": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_gairjab_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.42,
+          "offX": 0,
+          "offY": 30
+        },
+        "gaircross": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_gaircross_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.52,
+          "offX": 0,
+          "offY": 56
+        },
+        "gairupper": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_gairupper_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.52,
+          "offX": 0,
+          "offY": 48
+        },
+        "gairkick": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_gairkick_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.56,
+          "offX": 0,
+          "offY": 64
+        },
+        "gairdown": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_gairdown_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.4,
+          "offX": 0,
+          "offY": 29
+        },
+        "bicyclekick": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_bicyclekick_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.47,
+          "offX": 0,
+          "offY": 43
+        },
+        "jetkick": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_jetkick_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.5,
+          "offX": 0,
+          "offY": 43
+        },
+        "stompdive": {
+          "src": "assets/sprites/giiiooo/final/giiiooo_stompdive_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 30,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.46,
+          "offX": 0,
+          "offY": 33
+        }
+      }
+    },
+    "blackwill": {
+      "global": {
+        "scale": 1,
+        "offX": 0,
+        "offY": 0,
+        "artFacesLeft": false,
+        "tint": null,
+        "bright": 1,
+        "contrast": 0,
+        "sat": 1,
+        "cellW": 240,
+        "cellH": 240
+      },
+      "sheets": {
+        "idle": {
+          "src": "assets/sprites/blackwill/Grok_Imagine_Video_1_5-d4fc3365_768x768_sheet_truepixel_512x512_raw_truepixel_312x312_raw.png",
+          "cols": 6,
+          "rows": 4,
+          "start": 0,
+          "frames": 24,
+          "fps": 21,
+          "mode": "loop",
+          "cw": 312,
+          "ch": 312,
+          "scale": 0.75,
+          "offY": 33,
+          "offX": -7
+        },
+        "walk": {
+          "src": "assets/sprites/blackwill/blackwill_walk_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 12,
+          "mode": "loop",
+          "cw": 312,
+          "ch": 312,
+          "scale": 0.72,
+          "offX": 0,
+          "offY": 28,
+          "snap": true,
+          "cells": {
+            "1": {
+              "dx": 4
+            },
+            "2": {
+              "dx": -9
+            },
+            "3": {
+              "dx": -25
+            },
+            "4": {
+              "dx": -1
+            },
+            "5": {
+              "dx": -9
+            }
+          },
+          "exclude": [
+            0,
+            4,
+            5
+          ]
+        },
+        "run": {
+          "src": "assets/sprites/blackwill/blackwill_run_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 13,
+          "mode": "loop",
+          "cw": 640,
+          "ch": 640,
+          "scale": 0.59,
+          "offX": 39,
+          "offY": 26,
+          "snap": true,
+          "cells": {
+            "0": {
+              "dx": -73
+            },
+            "2": {
+              "dx": -42
+            },
+            "3": {
+              "dx": 12
+            },
+            "4": {
+              "dx": -6
+            },
+            "5": {
+              "dx": -71
+            },
+            "6": {
+              "dx": -76
+            }
+          },
+          "exclude": [
+            3,
+            4,
+            7
+          ]
+        },
+        "crouch": {
+          "src": "assets/sprites/blackwill/blackwill_crouch_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 18,
+          "mode": "once",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.47,
+          "offX": 0,
+          "offY": 19,
+          "snap": true
+        },
+        "backdash": {
+          "src": "assets/sprites/blackwill/blackwill_backdash_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 20,
+          "mode": "once",
+          "cw": 640,
+          "ch": 640,
+          "scale": 0.452,
+          "offX": 0,
+          "offY": 23,
+          "snap": true
+        },
+        "prejump": {
+          "src": "assets/sprites/blackwill/blackwill_prejump_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 20,
+          "mode": "jumpStart",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.39,
+          "offX": 0,
+          "offY": 18,
+          "snap": true,
+          "exclude": [
+            1,
+            2
+          ]
+        },
+        "air": {
+          "src": "assets/sprites/blackwill/blackwill_air_v1.png",
+          "cols": 4,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 9,
+          "mode": "jumpAir",
+          "cw": 640,
+          "ch": 640,
+          "scale": 0.425,
+          "offX": -18,
+          "offY": 9,
+          "snap": true,
+          "cells": {
+            "2": {
+              "dx": 31
+            }
+          },
+          "exclude": [
+            1,
+            2
+          ]
+        },
+        "land": {
+          "src": "assets/sprites/blackwill/blackwill_land_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 15,
+          "mode": "jumpLand",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.419,
+          "offX": -5,
+          "offY": 18,
+          "snap": true,
+          "exclude": [
+            0,
+            1,
+            2
+          ]
+        },
+        "blockstun": {
+          "src": "assets/sprites/blackwill/blackwill_blockstun_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 9,
+          "mode": "loop",
+          "cw": 896,
+          "ch": 896,
+          "scale": 0.3,
+          "offX": 0,
+          "offY": 20,
+          "snap": true,
+          "exclude": [
+            0,
+            1,
+            3
+          ],
+          "cells": {
+            "2": {
+              "ds": -0.06
+            },
+            "3": {
+              "ds": -0.065
+            },
+            "4": {
+              "ds": -0.06
+            },
+            "5": {
+              "ds": -0.07
+            }
+          }
+        },
+        "hitstun": {
+          "src": "assets/sprites/blackwill/blackwill_hitstun_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 14,
+          "mode": "once",
+          "cw": 896,
+          "ch": 896,
+          "scale": 0.3,
+          "offX": 0,
+          "offY": 20,
+          "snap": true,
+          "exclude": [
+            0
+          ],
+          "cells": {
+            "0": {
+              "ds": -0.02,
+              "dx": -7,
+              "dy": 11
+            },
+            "1": {
+              "dx": -9,
+              "dy": -1,
+              "ds": -0.015
+            },
+            "2": {
+              "ds": -0.02,
+              "dx": -13
+            },
+            "3": {
+              "ds": -0.03,
+              "dx": -24
+            },
+            "4": {
+              "ds": -0.015,
+              "dx": -6
+            },
+            "5": {
+              "ds": -0.03
+            }
+          }
+        },
+        "crumple": {
+          "src": "assets/sprites/blackwill/blackwill_crumple_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 4,
+          "mode": "once",
+          "cw": 640,
+          "ch": 640,
+          "scale": 0.365,
+          "offX": 0,
+          "offY": 20,
+          "snap": true,
+          "cells": {
+            "1": {
+              "dx": -8
+            },
+            "2": {
+              "dx": -18
+            },
+            "3": {
+              "dx": -2,
+              "dy": 2
+            },
+            "4": {
+              "dx": -19
+            },
+            "5": {
+              "dx": -12,
+              "dy": 1
+            }
+          },
+          "exclude": [
+            0
+          ]
+        },
+        "crumpled": {
+          "src": "assets/sprites/blackwill/blackwill_crumpled_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 12,
+          "mode": "once",
+          "cw": 640,
+          "ch": 640,
+          "scale": 0.398,
+          "offX": 0,
+          "offY": 21,
+          "snap": true
+        },
+        "launched": {
+          "src": "assets/sprites/blackwill/blackwill_launched_v2.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 10,
+          "mode": "loop",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.395,
+          "offX": 10,
+          "offY": 22,
+          "snap": true
+        },
+        "fallheavy": {
+          "src": "assets/sprites/blackwill/blackwill_fallheavy_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 9,
+          "mode": "once",
+          "cw": 1024,
+          "ch": 1024,
+          "scale": 0.292,
+          "offX": 0,
+          "offY": 25,
+          "snap": true
+        },
+        "wallsplat": {
+          "src": "assets/sprites/blackwill/blackwill_wallsplat_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 7,
+          "mode": "once",
+          "cw": 640,
+          "ch": 640,
+          "scale": 0.449,
+          "offX": 0,
+          "offY": 9,
+          "snap": true,
+          "exclude": [
+            0
+          ]
+        },
+        "gassed": {
+          "src": "assets/sprites/blackwill/blackwill_gassed_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 8,
+          "mode": "boomerang",
+          "cw": 896,
+          "ch": 896,
+          "scale": 0.24,
+          "offX": 0,
+          "offY": 18,
+          "snap": true
+        },
+        "electrified": {
+          "src": "assets/sprites/blackwill/blackwill_parried_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 20,
+          "mode": "boomerang",
+          "cw": 896,
+          "ch": 896,
+          "scale": 0.337,
+          "offX": 0,
+          "offY": 20,
+          "snap": true
+        },
+        "parried": {
+          "src": "assets/sprites/blackwill/blackwill_parried_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 8,
+          "mode": "once",
+          "cw": 896,
+          "ch": 896,
+          "scale": 0.375,
+          "offX": 0,
+          "offY": 21,
+          "snap": true,
+          "exclude": [
+            0
+          ]
+        },
+        "countered": {
+          "src": "assets/sprites/blackwill/blackwill_countered_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 4,
+          "fps": 12,
+          "mode": "boomerang",
+          "cw": 640,
+          "ch": 640,
+          "scale": 0.552,
+          "offX": 0,
+          "offY": 29,
+          "snap": true,
+          "cells": {
+            "2": {
+              "dx": -27
+            },
+            "3": {
+              "dx": -39
+            },
+            "4": {
+              "dx": -43
+            },
+            "5": {
+              "dy": -4,
+              "dx": -105
+            }
+          }
+        },
+        "slipcounter": {
+          "src": "assets/sprites/blackwill/blackwill_slipcounter_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 12,
+          "mode": "once",
+          "cw": 768,
+          "ch": 768,
+          "scale": 0.36,
+          "offX": 0,
+          "offY": 22,
+          "snap": true,
+          "exclude": [
+            4
+          ]
+        },
+        "downed": {
+          "src": "assets/sprites/blackwill/blackwill_downed_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 4,
+          "mode": "boomerang",
+          "cw": 1024,
+          "ch": 1024,
+          "scale": 0.274,
+          "offX": 28,
+          "offY": 24,
+          "snap": true
+        },
+        "getup": {
+          "src": "assets/sprites/blackwill/blackwill_getup_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 12,
+          "mode": "once",
+          "cw": 1024,
+          "ch": 1024,
+          "scale": 0.227,
+          "offX": 12,
+          "offY": 15,
+          "snap": true
+        },
+        "backroll": {
+          "src": "assets/sprites/blackwill/blackwill_backroll_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 11,
+          "mode": "once",
+          "cw": 768,
+          "ch": 768,
+          "scale": 0.32,
+          "offX": 0,
+          "offY": 19,
+          "snap": true,
+          "exclude": [
+            0,
+            1
+          ]
+        },
+        "wakeuproll": {
+          "src": "assets/sprites/blackwill/blackwill_backroll_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 13,
+          "mode": "once",
+          "cw": 768,
+          "ch": 768,
+          "scale": 0.31,
+          "offX": 27,
+          "offY": 16,
+          "snap": true,
+          "exclude": [
+            0,
+            1
+          ],
+          "cells": {
+            "3": {
+              "dx": -45
+            },
+            "4": {
+              "dx": -35
+            },
+            "5": {
+              "dx": -24
+            },
+            "6": {
+              "dx": -19
+            },
+            "7": {
+              "dx": -34
+            }
+          }
+        },
+        "kipup": {
+          "src": "assets/sprites/blackwill/blackwill_kipup_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 12,
+          "mode": "once",
+          "cw": 768,
+          "ch": 768,
+          "scale": 0.458,
+          "offX": -18,
+          "offY": 29,
+          "snap": true,
+          "cells": {
+            "2": {
+              "dx": -9
+            },
+            "3": {
+              "dx": -41,
+              "dy": -5
+            },
+            "4": {
+              "dx": 18
+            }
+          },
+          "exclude": [
+            0
+          ]
+        },
+        "throwgrab": {
+          "src": "assets/sprites/blackwill/blackwill_grabreach_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 24,
+          "mode": "once",
+          "cw": 640,
+          "ch": 640,
+          "scale": 0.44,
+          "offX": 0,
+          "offY": 21,
+          "snap": true,
+          "cells": {
+            "1": {
+              "dx": -5
+            },
+            "3": {
+              "dx": -7
+            },
+            "4": {
+              "dx": 9
+            },
+            "5": {
+              "dx": 3
+            }
+          }
+        },
+        "throwanim": {
+          "src": "assets/sprites/blackwill/blackwill_throwanim_v2.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 10,
+          "mode": "once",
+          "cw": 768,
+          "ch": 768,
+          "scale": 0.28,
+          "offX": 0,
+          "offY": 16,
+          "snap": true,
+          "exclude": [
+            3
+          ],
+          "cells": {
+            "5": {
+              "dx": -51
+            },
+            "6": {
+              "flip": true
+            }
+          }
+        },
+        "thrown": {
+          "src": "assets/sprites/blackwill/blackwill_thrown_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 15,
+          "mode": "once",
+          "cw": 1024,
+          "ch": 1024,
+          "scale": 0.4,
+          "offX": 0,
+          "offY": 8,
+          "snap": true
+        },
+        "clinch": {
+          "src": "assets/sprites/blackwill/blackwill_grabreach_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 18,
+          "mode": "once",
+          "cw": 640,
+          "ch": 640,
+          "scale": 0.46,
+          "offX": 0,
+          "offY": 23,
+          "snap": true
+        },
+        "clinchgrab": {
+          "src": "assets/sprites/blackwill/blackwill_grabreach_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 24,
+          "mode": "once",
+          "cw": 640,
+          "ch": 640,
+          "scale": 0.46,
+          "offX": 0,
+          "offY": 23,
+          "snap": true
+        },
+        "clinched": {
+          "src": "assets/sprites/blackwill/blackwill_clinched_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 9,
+          "mode": "boomerang",
+          "cw": 640,
+          "ch": 640,
+          "scale": 0.325,
+          "offX": 0,
+          "offY": 17,
+          "snap": true,
+          "exclude": [
+            4
+          ]
+        },
+        "suplexthrow": {
+          "src": "assets/sprites/blackwill/blackwill_suplexthrow_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 13,
+          "mode": "once",
+          "cw": 1024,
+          "ch": 1024,
+          "scale": 0.282,
+          "offX": 0,
+          "offY": 6,
+          "snap": true
+        },
+        "suplexed": {
+          "src": "assets/sprites/blackwill/blackwill_suplexed_v2.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 13,
+          "mode": "once",
+          "cw": 1024,
+          "ch": 1024,
+          "scale": 0.251,
+          "offX": 0,
+          "offY": 5,
+          "snap": true
+        },
+        "gpmount": {
+          "src": "assets/sprites/blackwill/blackwill_gpmount_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 15,
+          "mode": "once",
+          "cw": 768,
+          "ch": 768,
+          "scale": 0.231,
+          "offX": 0,
+          "offY": 18,
+          "snap": true
+        },
+        "gpmounted": {
+          "src": "assets/sprites/blackwill/blackwill_gpmounted_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 8,
+          "mode": "once",
+          "cw": 1024,
+          "ch": 1024,
+          "scale": 0.245,
+          "offX": 0,
+          "offY": 26,
+          "snap": true
+        },
+        "sawgrab": {
+          "src": "assets/sprites/blackwill/blackwill_sawgrab_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 19,
+          "mode": "once",
+          "cw": 1024,
+          "ch": 1024,
+          "scale": 0.5,
+          "offX": 0,
+          "offY": 24,
+          "snap": true,
+          "exclude": [
+            7
+          ]
+        },
+        "sawgrabbed": {
+          "src": "assets/sprites/blackwill/blackwill_sawgrabbed_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 15,
+          "mode": "once",
+          "cw": 768,
+          "ch": 768,
+          "scale": 0.49,
+          "offX": 0,
+          "offY": 24,
+          "snap": true
+        },
+        "superstart": {
+          "src": "assets/sprites/blackwill/blackwill_superstart_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 3,
+          "mode": "once",
+          "cw": 768,
+          "ch": 768,
+          "scale": 0.28,
+          "offX": 0,
+          "offY": 19,
+          "snap": true
+        },
+        "execute": {
+          "src": "assets/sprites/blackwill/blackwill_execute_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 4,
+          "mode": "once",
+          "cw": 768,
+          "ch": 768,
+          "scale": 0.321,
+          "offX": 0,
+          "offY": 20,
+          "snap": true
+        },
+        "executed": {
+          "src": "assets/sprites/blackwill/blackwill_executed_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 4,
+          "mode": "once",
+          "cw": 768,
+          "ch": 768,
+          "scale": 0.338,
+          "offX": 0,
+          "offY": 7,
+          "snap": true
+        },
+        "execkneel": {
+          "src": "assets/sprites/blackwill/blackwill_crumple_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 12,
+          "mode": "once",
+          "cw": 640,
+          "ch": 640,
+          "scale": 0.361,
+          "offX": 0,
+          "offY": 21,
+          "snap": true
+        },
+        "airfrag": {
+          "src": "assets/sprites/blackwill/blackwill_airfrag_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 12,
+          "mode": "syncMove",
+          "cw": 768,
+          "ch": 768,
+          "scale": 0.425,
+          "offX": 0,
+          "offY": 11,
+          "snap": true,
+          "exclude": [
+            3
+          ]
+        },
+        "airmachete": {
+          "src": "assets/sprites/blackwill/blackwill_airmachete_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 20,
+          "mode": "once",
+          "cw": 1024,
+          "ch": 1024,
+          "scale": 0.43,
+          "offX": -50,
+          "offY": 1,
+          "snap": true,
+          "cells": {
+            "5": {
+              "dx": 36
+            }
+          }
+        },
+        "bodysplash": {
+          "src": "assets/sprites/blackwill/blackwill_bodysplash_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 26,
+          "mode": "once",
+          "cw": 1024,
+          "ch": 1024,
+          "scale": 0.29,
+          "offX": 0,
+          "offY": 5,
+          "snap": true
+        },
+        "boot": {
+          "src": "assets/sprites/blackwill/blackwill_boot_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 17,
+          "mode": "syncMove",
+          "cw": 1024,
+          "ch": 1024,
+          "scale": 0.301,
+          "offX": 0,
+          "offY": 20,
+          "snap": true,
+          "order": [
+            {
+              "cell": 0
+            },
+            {
+              "cell": 1
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 5
+            }
+          ]
+        },
+        "cleave": {
+          "src": "assets/sprites/blackwill/blackwill_cleave_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 19,
+          "mode": "syncMove",
+          "cw": 768,
+          "ch": 768,
+          "scale": 0.35,
+          "offX": 12,
+          "offY": 21,
+          "snap": true,
+          "exclude": [
+            0,
+            1
+          ],
+          "cells": {
+            "3": {
+              "dx": 12
+            },
+            "4": {
+              "dx": 40
+            }
+          }
+        },
+        "curbstomp": {
+          "src": "assets/sprites/blackwill/blackwill_curbstomp_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 9,
+          "mode": "syncMove",
+          "cw": 768,
+          "ch": 768,
+          "scale": 0.375,
+          "offX": 0,
+          "offY": 21,
+          "snap": true,
+          "exclude": [
+            0
+          ]
+        },
+        "dropkick": {
+          "src": "assets/sprites/blackwill/blackwill_dropkick_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 22,
+          "mode": "once",
+          "cw": 1024,
+          "ch": 1024,
+          "scale": 0.28,
+          "offX": 21,
+          "offY": 5,
+          "snap": true,
+          "cells": {
+            "0": {
+              "dx": -26
+            },
+            "1": {
+              "dy": -34
+            },
+            "2": {
+              "dx": 37,
+              "dy": -44
+            },
+            "3": {
+              "dx": -15,
+              "dy": -67
+            },
+            "4": {
+              "dx": 32,
+              "dy": -33
+            },
+            "5": {
+              "dx": -34
+            }
+          }
+        },
+        "executioner": {
+          "src": "assets/sprites/blackwill/blackwill_executioner_v2.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.65,
+          "offX": 0,
+          "offY": 27,
+          "snap": true,
+          "order": [
+            {
+              "cell": 0
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 7
+            }
+          ]
+        },
+        "gravedigger": {
+          "src": "assets/sprites/blackwill/blackwill_gravedigger_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 30,
+          "mode": "once",
+          "cw": 1024,
+          "ch": 1024,
+          "scale": 0.22,
+          "offX": 0,
+          "offY": 5,
+          "snap": true
+        },
+        "grenadetoss": {
+          "src": "assets/sprites/blackwill/blackwill_grenadetoss_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 768,
+          "ch": 768,
+          "scale": 0.433,
+          "offX": 0,
+          "offY": 22,
+          "snap": true,
+          "order": [
+            {
+              "cell": 0
+            },
+            {
+              "cell": 1
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 5
+            }
+          ]
+        },
+        "gutslash": {
+          "src": "assets/sprites/blackwill/blackwill_gutslash_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 17,
+          "mode": "syncMove",
+          "cw": 1024,
+          "ch": 1024,
+          "scale": 0.4,
+          "offX": 0,
+          "offY": 22,
+          "snap": true,
+          "order": [
+            {
+              "cell": 0
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            }
+          ]
+        },
+        "harpoonchop": {
+          "src": "assets/sprites/blackwill/blackwill_harpoonchop_v2.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.95,
+          "offX": 0,
+          "offY": 33,
+          "snap": true,
+          "order": [
+            {
+              "cell": 0
+            },
+            {
+              "cell": 1
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4,
+              "dx": 79
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 7
+            }
+          ]
+        },
+        "horizonchop": {
+          "src": "assets/sprites/blackwill/blackwill_horizonchop_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 24,
+          "mode": "once",
+          "cw": 1280,
+          "ch": 1280,
+          "scale": 0.43,
+          "offX": 0,
+          "offY": 11,
+          "snap": true
+        },
+        "machete": {
+          "src": "assets/sprites/blackwill/blackwill_machete_v2.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.8,
+          "offX": 0,
+          "offY": 30,
+          "snap": true,
+          "order": [
+            {
+              "cell": 0
+            },
+            {
+              "cell": 1
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 7
+            }
+          ]
+        },
+        "machete2": {
+          "src": "assets/sprites/blackwill/blackwill_machete2_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 19,
+          "mode": "syncMove",
+          "cw": 768,
+          "ch": 768,
+          "scale": 0.4,
+          "offX": 0,
+          "offY": 22,
+          "snap": true,
+          "order": [
+            {
+              "cell": 1
+            },
+            {
+              "cell": 0,
+              "dy": -1,
+              "dx": -4
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 3,
+              "dx": -6,
+              "dy": 1
+            },
+            {
+              "cell": 4,
+              "dx": -10,
+              "dy": 2
+            },
+            {
+              "cell": 5,
+              "dx": -7,
+              "dy": 3
+            }
+          ]
+        },
+        "molotovtoss": {
+          "src": "assets/sprites/blackwill/blackwill_molotovtoss_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 768,
+          "ch": 768,
+          "scale": 0.291,
+          "offX": 0,
+          "offY": 19,
+          "snap": true,
+          "order": [
+            {
+              "cell": 0
+            },
+            {
+              "cell": 1
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 5
+            }
+          ]
+        },
+        "ripperupper": {
+          "src": "assets/sprites/blackwill/blackwill_ripperupper_v2.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.55,
+          "offX": 0,
+          "offY": 25,
+          "snap": true,
+          "order": [
+            {
+              "cell": 0
+            },
+            {
+              "cell": 1
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 7
+            }
+          ]
+        },
+        "runcleave": {
+          "src": "assets/sprites/blackwill/blackwill_runcleave_v2.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.9,
+          "offX": 0,
+          "offY": 32,
+          "snap": true,
+          "order": [
+            {
+              "cell": 0
+            },
+            {
+              "cell": 1
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 7
+            }
+          ]
+        },
+        "runtackle": {
+          "src": "assets/sprites/blackwill/blackwill_runtackle_v2.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.72,
+          "offX": 0,
+          "offY": 28,
+          "snap": true,
+          "order": [
+            {
+              "cell": 0
+            },
+            {
+              "cell": 1
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 7
+            }
+          ]
+        },
+        "sawplunge": {
+          "src": "assets/sprites/blackwill/blackwill_sawplunge_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 30,
+          "mode": "once",
+          "cw": 1024,
+          "ch": 1024,
+          "scale": 0.252,
+          "offX": 0,
+          "offY": 5,
+          "snap": true
+        },
+        "sawsweep": {
+          "src": "assets/sprites/blackwill/blackwill_sawsweep_v2.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 0.95,
+          "offX": 0,
+          "offY": 33,
+          "snap": true,
+          "order": [
+            {
+              "cell": 0
+            },
+            {
+              "cell": 1
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 7
+            }
+          ]
+        },
+        "sawswing": {
+          "src": "assets/sprites/blackwill/blackwill_sawswing_v2.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 30,
+          "mode": "syncMove",
+          "cw": 512,
+          "ch": 512,
+          "scale": 1.015,
+          "offX": 0,
+          "offY": 32,
+          "snap": true,
+          "order": [
+            {
+              "cell": 0
+            },
+            {
+              "cell": 1
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 3,
+              "dx": 67,
+              "dy": 11
+            },
+            {
+              "cell": 4,
+              "dx": 113,
+              "dy": 22
+            },
+            {
+              "cell": 5,
+              "dx": 150,
+              "dy": 22
+            },
+            {
+              "cell": 5,
+              "dx": 148,
+              "dy": 21
+            },
+            {
+              "cell": 7,
+              "dx": -5
+            }
+          ]
+        },
+        "skycleave": {
+          "src": "assets/sprites/blackwill/blackwill_skycleave_v1.png",
+          "cols": 6,
+          "rows": 1,
+          "start": 0,
+          "frames": 6,
+          "fps": 26,
+          "mode": "once",
+          "cw": 1024,
+          "ch": 1024,
+          "scale": 0.3,
+          "offX": 0,
+          "offY": 6,
+          "snap": true
+        },
+        "slidetackle": {
+          "src": "assets/sprites/blackwill/blackwill_slidetackle_v1.png",
+          "cols": 8,
+          "rows": 1,
+          "start": 0,
+          "frames": 8,
+          "fps": 14,
+          "mode": "syncMove",
+          "cw": 768,
+          "ch": 768,
+          "scale": 0.35,
+          "offX": 29,
+          "offY": 20,
+          "snap": true,
+          "exclude": [
+            0,
+            1
+          ],
+          "cells": {
+            "1": {
+              "dx": -43
+            },
+            "2": {
+              "dx": -45
+            },
+            "3": {
+              "dx": -17
+            },
+            "6": {
+              "dx": -28
+            },
+            "7": {
+              "dx": -35
+            }
+          }
+        }
+      }
+    }
+  }
+}

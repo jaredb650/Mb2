@@ -1,53 +1,24 @@
-#!/usr/bin/env node
-// Mindless Brawler II — zero-dependency static server.
-// Usage: node server.js  (or PORT=3000 node server.js)
-const http = require('http');
-const fs = require('fs');
-const path = require('path');
-
-const PORT = Number(process.env.PORT) || 8000;
-const ROOT = __dirname;
-
+// Mindless Brawler II — zero-dependency static dev server.
+//   node server.js            → http://localhost:8000
+//   PORT=8102 node server.js  → pick a port
+// The game is plain static files: any static host (GitHub Pages, `python3 -m http.server`)
+// works too, and index.html also runs straight from disk.
+const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = __dirname, PORT = process.env.PORT || 8000;
 const MIME = {
-  '.html': 'text/html; charset=utf-8',
-  '.js':   'application/javascript; charset=utf-8',
-  '.css':  'text/css; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.png':  'image/png',
-  '.webp': 'image/webp',
-  '.svg':  'image/svg+xml',
-  '.ico':  'image/x-icon',
-  '.m4a':  'audio/mp4',
-  '.mp3':  'audio/mpeg',
-  '.ogg':  'audio/ogg',
-  '.wav':  'audio/wav',
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml',
+  '.wav': 'audio/wav', '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.ico': 'image/x-icon', '.md': 'text/plain; charset=utf-8',
 };
 
-const server = http.createServer((req, res) => {
-  const cleanUrl = (req.url || '/').split('?')[0];
-  let relPath = decodeURIComponent(cleanUrl);
-  if (relPath === '/') relPath = '/index.html';
-  const fullPath = path.resolve(ROOT, '.' + relPath);
-  if (!fullPath.startsWith(ROOT)) {
-    res.writeHead(403);
-    res.end('Forbidden');
-    return;
-  }
-  fs.stat(fullPath, (err, stat) => {
-    if (err || !stat.isFile()) {
-      res.writeHead(404);
-      res.end('Not found');
-      return;
-    }
-    const ext = path.extname(fullPath).toLowerCase();
-    res.writeHead(200, {
-      'Content-Type': MIME[ext] || 'application/octet-stream',
-      'Cache-Control': 'no-cache',
-    });
-    fs.createReadStream(fullPath).pipe(res);
-  });
-});
-
-server.listen(PORT, '127.0.0.1', () => {
-  console.log(`\n  MINDLESS BRAWLER II running at http://127.0.0.1:${PORT}\n`);
-});
+http.createServer((req, res) => {
+  const send = (code, body, type) => {
+    res.writeHead(code, { 'Content-Type': type || 'text/plain', 'Cache-Control': 'no-cache' });
+    res.end(body);
+  };
+  let u;
+  try { u = decodeURIComponent(req.url.split('?')[0]); } catch (e) { return send(400, 'bad request'); }
+  const fp = path.normalize(path.join(ROOT, u === '/' ? 'index.html' : u.replace(/^\/+/, '')));
+  if (fp !== ROOT && !fp.startsWith(ROOT + path.sep)) return send(403, 'forbidden');   // no path traversal
+  fs.readFile(fp, (err, data) => err ? send(404, 'not found') : send(200, data, MIME[path.extname(fp).toLowerCase()] || 'application/octet-stream'));
+}).listen(PORT, () => console.log(`\n  Mindless Brawler II  →  http://localhost:${PORT}\n`));
