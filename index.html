@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MINDLESS BRAWLER II</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #06060b;
+      color: #d8dce8;
+      font-family: 'Courier New', Courier, monospace;
+      user-select: none;
+    }
+    #shell {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 50% 42%, #151426 0%, #07070d 72%, #030307 100%);
+      padding: 8px;
+      gap: 6px;
+    }
+    #cabinet {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #2a2c44;
+      box-shadow:
+        0 0 0 1px #0d0e18,
+        0 0 42px rgba(79, 195, 247, 0.14),
+        0 18px 50px rgba(0, 0, 0, 0.85);
+      background: #05050a;
+    }
+    canvas#game {
+      display: block;
+      width: min(calc(100vw - 24px), calc((100vh - 54px) * 16 / 9));
+      height: min(calc(100vh - 54px), calc((100vw - 24px) * 9 / 16));
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background: #07070d;
+    }
+    #strip {
+      width: min(calc(100vw - 24px), calc((100vh - 54px) * 16 / 9));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      color: #8890aa;
+      padding: 2px 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #strip b { color: #e2e8f8; font-weight: 700; }
+    #strip .accent { color: #4fc3f7; }
+    #strip .p2 { color: #ef7a5a; }
+    #strip .sys { color: #ffd24a; }
+  </style>
+</head>
+<body>
+  <div id="shell">
+    <div id="cabinet">
+      <canvas id="game" width="1280" height="720"></canvas>
+    </div>
+    <div id="strip">
+      <span><b class="accent">P1</b> <b>A/D</b> Move · <b>S</b> Crouch · <b>W</b> Up-Mod · <b>F</b> Punch · <b>G</b> Kick · <b>SPACE</b> Jump · <b>H</b> Super</span>
+      <span><b class="p2">P2</b> <b>←/→</b> <b>↓</b> <b>↑</b> · <b>K/L/;/'</b></span>
+      <span><b class="sys">1-4</b> Mode · <b class="sys">5</b> Full Meter · <b class="sys">0</b> Hitboxes · <b class="sys">V</b> CRT · <b class="sys">M</b> Mute · <b class="sys">N</b> BGM · <b class="sys">ESC</b> Pause</span>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/moves.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/vfx.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/pixelart.js"></script>
+  <script src="js/arenas.js"></script>
+  <script src="js/fighter.js"></script>
+  <script src="js/cinematics.js"></script>
+  <script src="js/combat.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
