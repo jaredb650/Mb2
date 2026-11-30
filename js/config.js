@@ -33,7 +33,8 @@ const CFG = {
   // ticks of running before stopping shows the brake; *_ALPHA = strength of the carried cel when two
   // cels blend (dissolved over the new one / trailing under it); SUSTAIN_TICKS = ticks per cel while a held pose breathes.
   ANIM: { POSE_TICKS: 3, LOOP_FPS_MAX: 12, AIR_SWING_HOLD: 8, AIR_SWING_STEP: 5, RECOVER_HOLD: 0.4, RECOVER_HOLD_MAX: 10,
-    LOW_HIT_H: 112, LAND_DIP: 4, SKID_MIN_RUN: 10, DISSOLVE_ALPHA: 0.8, SMEAR_ALPHA: 0.5, SUSTAIN_TICKS: 7 },
+    LOW_HIT_H: 112, LAND_DIP: 4, SKID_MIN_RUN: 10, DISSOLVE_ALPHA: 0.8, SMEAR_ALPHA: 0.5, SUSTAIN_TICKS: 7,
+    IMPACT_HOLD: 0.45, RECOVER_CEL_TICKS: 8 },   // a long recovery hangs on the impact pose for up to this share, unless each remaining cel already gets this many ticks
 
   // Physics
   GRAVITY: 0.85,

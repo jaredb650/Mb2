@@ -72,6 +72,10 @@ const Anim = (() => {
       jab: ['staffswing'], frontkick: ['staffthrust'], legkick: ['staffswing'], soccer: ['staffslam'],
       uppercut: ['staffrise'], crumpled: ['crumple@last'], wingbeat: ['airpunch'], glidepoke: ['airpunch'],
     },
+    xamora2: {
+      jab: ['staffswing'], frontkick: ['staffthrust'], legkick: ['staffswing'], soccer: ['staffslam'],
+      uppercut: ['staffrise'], crumpled: ['crumple@last'], skytalon: ['airpunch'],
+    },
   };
 
   const lookupCache = new Map();
@@ -218,8 +222,14 @@ const Anim = (() => {
       if (SET) return Math.max(0, c1 - 1 - Math.floor(easeOut((r - hold) / back, SET.ease.out) * c1));
       return Math.max(0, c1 - 1 - Math.floor(q(r - hold) * c1 / back));
     }
-    // cel animator: pull out of the hit quickly, settle slowly
-    if (SET) return c1 + 1 + Math.min(rem - 1, Math.floor(easeOut(r / R, SET.ease.out) * rem));
+    // cel animator: pull out of the hit quickly, settle slowly. A LONG recovery with few cels left
+    // first hangs on the impact pose (the follow-through beat of a heavy move) instead of parking
+    // on its last cel for half a second.
+    if (SET) {
+      const hold = Math.min(Math.floor(R * CFG.ANIM.IMPACT_HOLD), Math.max(0, R - rem * CFG.ANIM.RECOVER_CEL_TICKS));
+      if (r < hold) return c1;
+      return c1 + 1 + Math.min(rem - 1, Math.floor(easeOut((r - hold) / Math.max(1, R - hold), SET.ease.out) * rem));
+    }
     return c1 + 1 + Math.min(rem - 1, Math.max(0, Math.floor(q(r) * rem / R)));
   }
 
@@ -306,6 +316,10 @@ const Anim = (() => {
       if (p >= 0 && p < 1 && b.over.has(st)) {
         out.r = b.r;
         const n = b.r.a.f.length;
+        if (b.turn && b.full) {                                  // the art itself turns all the way round:
+          out.flip = true;                                       // drawn in the OLD facing from first cel to last
+          return Math.min(n - 1, Math.floor(p * n));
+        }
         if (b.turn) {                                            // old facing → front → new facing
           const h = Math.min(n - 1, Math.floor((p < 0.5 ? p : 1 - p) * 2 * n));
           out.flip = p < 0.5;
@@ -461,7 +475,7 @@ const Anim = (() => {
     const def = (SET.bridges || []).find(b => b.on === on);
     if (!def || !A.anims[def.clip]) return false;
     v.bridge = { r: { a: A.anims[def.clip], key: def.clip }, t0: v.clock, ticks: def.ticks, over: new Set(def.over),
-      turn: on === 'turn', start: def.start || 0, on };
+      turn: on === 'turn', full: !!def.full, start: def.start || 0, on };
     if (def.flash) { v.flashAt = game.frame; v.flashColor = def.flash; }
     if (def.dust && typeof spawnDust === 'function') spawnDust(f.x + f.facing * 18, CFG.FLOOR_Y, def.dust);
     return true;

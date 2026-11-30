@@ -1,0 +1,199 @@
+{
+ "sheets": {
+  "staffswing": {
+   "sync": {
+    "staffswat": [
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  "staffthrust": {
+   "sync": {
+    "staffswat2": [
+     3,
+     3,
+     4
+    ],
+    "spearrush": [
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "dashpunch": {
+   "sync": {
+    "dashpunch": [
+     2,
+     2,
+     3
+    ]
+   }
+  },
+  "extendthrust": {
+   "sync": {
+    "extendthrust": [
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  "staffspin": {
+   "sync": {
+    "staffswat3": [
+     4,
+     4,
+     5
+    ]
+   }
+  },
+  "staffrise": {
+   "sync": {
+    "risingpole": [
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "staffsweeplow": {
+   "sync": {
+    "staffsweep": [
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  "staffslam": {
+   "sync": {
+    "crescentslam": [
+     4,
+     5,
+     5
+    ]
+   }
+  },
+  "staffvert": {
+   "sync": {
+    "skypillar": [
+     3,
+     3,
+     4
+    ]
+   }
+  },
+  "overhand": {
+   "sync": {
+    "smite": [
+     4,
+     4,
+     5
+    ]
+   }
+  },
+  "dashkick": {
+   "sync": {
+    "dashkick": [
+     3,
+     3,
+     4
+    ]
+   }
+  },
+  "slidetackle": {
+   "sync": {
+    "slidetackle": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "airpunch": {
+   "sync": {
+    "airstaff": [
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  "wingbeat": {
+   "sync": {
+    "wingbeat": [
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  "glidepoke": {
+   "sync": {
+    "glidepoke": [
+     3,
+     3,
+     4
+    ]
+   }
+  },
+  "divekick": {
+   "sync": {
+    "meteorstaff": [
+     2,
+     3,
+     6
+    ],
+    "divebomb": [
+     2,
+     3,
+     6
+    ]
+   }
+  },
+  "skytalon": {
+   "sync": {
+    "skytalon": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "cross": {
+   "sync": {
+    "vacuum": [
+     3,
+     3,
+     4
+    ]
+   }
+  },
+  "sweep": {
+   "sync": {
+    "tremor": [
+     2,
+     3,
+     4
+    ],
+    "lantern": [
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "jumpkick": {
+   "sync": {
+    "fallingstar": [
+     3,
+     3,
+     4
+    ]
+   }
+  }
+ }
+}

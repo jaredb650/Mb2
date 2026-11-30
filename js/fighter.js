@@ -1426,7 +1426,7 @@ class Fighter {
             && Math.abs(opp.x - this.x) <= CFG.CLINCH_GRAB_RANGE * (this.char.grabRangeMult || 1);   // grapplers (Blackwill) out-reach everyone
           // Xamora's P+K is her signature UNBLOCKABLE command grab — TALON SNATCH — instead of the clinch
           // loop (gated by char id so brawler/vesper keep the clinch → byte-identical). Her way to crack a turtle.
-          if (ok && this.char.id === 'xamora') {
+          if (ok && this.char.kit === 'xamora') {
             // THROW PROTECTION: can't command-grab a foe in hit/block-stun. This closes the guaranteed
             // vacuum→Talon setup — the pull now sets up a MIXUP (grab vs strike vs block), not an unreactable grab.
             if (opp.state !== 'hitstun' && opp.state !== 'blockstun') startTalonSnatch(this, opp, game);

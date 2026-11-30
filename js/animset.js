@@ -53,3 +53,15 @@ const ANIMSET = {
     sustain: { superstart: 3, crumple: 2 },     // a HELD pose keeps breathing: its last N cels drift back and forth
   },
 };
+// XAMORA II: the same direction. Her turn art goes all the way round (seven cels, right → left),
+// so it plays in full instead of being mirrored half way, and it takes its time.
+ANIMSET.xamora2 = {
+  ...ANIMSET.xamora,
+  bridges: [
+    { on: 'parry', clip: 'parry', ticks: 24, over: ['idle', 'walk', 'crouch'], flash: '#ffe9a8' },
+    { on: 'turn', clip: 'turn', ticks: 18, full: true, over: ['idle', 'walk'] },
+    { on: 'run>idle', clip: 'skid', ticks: 18, over: ['idle'], dust: 7 },
+    { on: 'run>walk', clip: 'skid', ticks: 12, over: ['walk', 'idle'], dust: 5 },
+  ],
+  sustain: { superstart: 4, crumple: 3 },
+};

@@ -89,6 +89,7 @@ There is no unit-test suite; verification is simulation + captures:
     node tools/dev/animaudit.mjs <char>      # which moves sit on one sprite frame in play
     node tools/dev/hitgallery.mjs <char> out.png   # every move's hitbox drawn over its contact frame
     node tools/dev/clip.mjs out.mp4 '<json>' # record the real game to a 60 fps video
+    tools/dev/review.html?a=xamora&b=xamora2 # every animation looping at game speed, side by side; click to flag
 
 To validate combat changes, drive the real input path (scripted pad input / `game.ai[i]`), not
 internal functions — otherwise buffering, cancel routes and direction snapshots are bypassed.
@@ -98,6 +99,14 @@ internal functions — otherwise buffering, cancel routes and direction snapshot
 
 - Char #2's id is `vesper`; her display name is ANDROMEDA. Don't rename the id.
 - `brawler` (MEKA) owns the base `MOVES` table; other kits spread it and override.
+- A WHOLE character is generated with `tools/gen/rig.py` (job: `tools/gen/rigs/<char>.json`): every
+  sheet is an edit of a registration TEMPLATE — the same reference figure in every cell, on a drawn
+  ground line over a centre tick — so scale and foot position come from the template instead of
+  being guessed afterwards. It measures each cel (head size, planted-foot slide, pose jumps), prints
+  ok/FAIL per sheet and writes onion-skin sheets to `tools/gen/qa/`. `xamora2` (XAMORA II) is made
+  this way. Prefer it over piecemeal `gen.py` sheets, which is what made `xamora` inconsistent.
+- A character may set `kit: '<id>'` to share another's rules, AI plan and move list (`xamora2` → `xamora`).
+  Engine special cases test `char.kit`, not `char.id`.
 - New/replacement animations are generated with `tools/gen/gen.py` (job file per character →
   an image-model sprite sheet (`"kind": "sheet"`, ~5¢, the default choice) or a video clip
   (15–40¢, for long flowing motion) → `tools/bake/gen.json` → bake). Read `tools/gen/README.md`

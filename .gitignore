@@ -6,3 +6,5 @@ tools/dev/stage/out/
 __pycache__/
 tools/gen/sheets/
 tools/gen/clips/*/.pending.json
+tools/gen/qa/
+tools/gen/clips/*/.pending-rig.json

@@ -1,0 +1,1639 @@
+{
+ "model": "xamora",
+ "ref": "idle:0",
+ "style": "She keeps hold of her long staff in every cell.",
+ "sheets": {
+  "idle": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "planted": true,
+   "prompt": "an idle breathing loop in her fighting stance. The changes between cells are SMALL and smooth: she breathes, her hair and skirt sway slightly, the staff tilts a few degrees. Both feet stay planted exactly where they are in every cell.",
+   "frames": [
+    "starting to breathe in: chest lifting very slightly",
+    "breathing in: shoulders a little higher, staff tilting slightly forward",
+    "top of the breath: chest fullest, chin up a touch, hair shifted back slightly",
+    "starting to breathe out: shoulders easing down",
+    "breathing out: chest lower, staff tilting back toward where it started",
+    "bottom of the breath: knees a touch more bent, hair settled",
+    "almost back to the pose of cell 1"
+   ]
+  },
+  "walk": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "prompt": "a walk cycle toward the right, walking IN PLACE over the tick (a treadmill walk: her body stays centred over the tick in every cell while her legs cycle). Staff carried diagonally across her body in both hands, the same way in every cell. Seven cells make one full loop.",
+   "frames": [
+    "contact: RIGHT foot forward with the heel touching down, left foot back on its toes, legs spread widest",
+    "down: weight sinking onto the right leg, right knee bent, left foot leaving the ground behind",
+    "passing: standing tall on the right leg, left knee lifted and passing forward under her",
+    "up: pushing off the right toes, left leg swinging forward",
+    "contact: LEFT foot forward with the heel touching down, right foot back on its toes, legs spread widest",
+    "down: weight sinking onto the left leg, left knee bent, right foot leaving the ground behind",
+    "passing: standing tall on the left leg, right knee lifted and passing forward under her"
+   ]
+  },
+  "swat": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "anchor": 0.36,
+   "planted": true,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a fast horizontal staff swing with both hands, from behind her shoulder across to the front at chest height, then back to guard. Her feet stay planted where they are; her hips and shoulders turn. Even steps between cells.",
+   "frames": [
+    "anticipation: weight shifting to the back foot, staff starting to lift over her rear shoulder",
+    "wind-up: torso twisted back, staff drawn back over her rear shoulder pointing up and behind her",
+    "the swing starting: staff whipping forward past her shoulder, hips turning, arms leading",
+    "contact: both arms extended, staff horizontal straight out in front of her to the right at chest height, weight on the front foot",
+    "follow-through: staff swung just past horizontal and dipping low in front, torso turned fully forward",
+    "recovering: staff pulled back in toward her body, torso straightening",
+    "almost back in the stance of cell 1, staff returning to her side"
+   ],
+   "slide": 16
+  },
+  "hopback": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "prompt": "a quick evasive back-hop. She faces right the whole time and stays over the tick in every cell (the game moves her backward); only her pose and her height above the ground line change.",
+   "frames": [
+    "crouching to spring: knees bent deep, leaning slightly back, both feet still on the line",
+    "pushing off: legs straightening, heels lifting, body starting to rise",
+    "airborne: both feet clearly off the ground a short way above the line, knees tucked, hair and skirt flung forward",
+    "top of the hop: highest point, still low over the line, legs starting to reach down",
+    "coming down: feet extended toward the line, just above it",
+    "landing: both feet back on the line, knees bending deep to absorb",
+    "settling: rising out of the crouch toward her stance"
+   ]
+  },
+  "turnaround": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "prompt": "turning around on the spot, from facing right to facing LEFT, pivoting over the tick. A smooth turn in even steps.",
+   "frames": [
+    "head and shoulders starting to turn toward the viewer, feet still pointing right",
+    "body turned a quarter of the way: three-quarter view toward the viewer",
+    "facing the viewer directly: full front view, feet shoulder-width apart, staff upright in one hand",
+    "front view, weight shifting onto the other foot",
+    "three-quarter view now angled toward the LEFT",
+    "nearly side-on facing LEFT",
+    "side view facing LEFT: the exact mirror image of cell 1"
+   ],
+   "upright": true
+  },
+  "run": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a run cycle toward the right, running IN PLACE over the tick (a treadmill run: her body stays over the tick while her legs cycle). She leans forward, staff trailing behind her in her rear hand, held the same way in every cell. Seven cells make one full loop.",
+   "frames": [
+    "contact: RIGHT foot striking the ground ahead of her, left leg kicked up behind",
+    "right leg bent under her taking her weight, body lowest",
+    "pushing off the right foot, left knee driving forward and up",
+    "flight: both feet off the ground just above the line, legs split",
+    "contact: LEFT foot striking the ground ahead of her, right leg kicked up behind",
+    "left leg bent under her taking her weight, body lowest",
+    "pushing off the left foot, right knee driving forward and up"
+   ]
+  },
+  "crouch": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "crouching down, then idling and guarding in the crouch. Her feet stay planted exactly where they are; her body goes straight down over the tick. The staff lies level across her knees.",
+   "frames": [
+    "knees starting to bend, body sinking a little",
+    "half way down, knees bent, staff lowering level",
+    "full low crouch: sitting on her heels, staff level across her knees",
+    "the same low crouch, breathing in: shoulders slightly raised",
+    "the same low crouch, breathing out: shoulders lowered, head a little lower",
+    "crouching guard: the same low crouch, staff braced level in front of her face with both hands, head ducked behind it",
+    "crouching guard taking a hit: rocked back on her heels, staff pushed toward her face, eyes shut"
+   ],
+   "planted": true,
+   "slide": 14
+  },
+  "jump": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    1536,
+    1024
+   ],
+   "prompt": "a vertical jump over the tick: load, launch, rise, apex, fall, land. In the airborne cells she is clearly above the ground line with her knees tucked and the staff held diagonally across her body.",
+   "frames": [
+    "loading: knees bending, sinking, feet on the line",
+    "deepest load: low crouch, coiled to spring, feet on the line",
+    "launch: legs fully extended, on her toes on the line, body stretched upward",
+    "rising: airborne above the line, knees pulling up into a tuck, hair trailing down",
+    "apex: airborne, knees fully tucked, floating, hair level",
+    "falling: airborne, legs starting to extend downward, hair and skirt lifted",
+    "landing: feet back on the line, deep crouch absorbing the impact"
+   ]
+  },
+  "brake": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "skidding to a stop out of a run, over the tick.",
+   "frames": [
+    "leaning back hard, front heel dug in on the line, back leg bent, hair flung forward, staff held out behind for balance",
+    "skidding lower, both knees bent deep, heels on the line",
+    "the skid ending: low stance, weight coming forward over her feet",
+    "straightening: knees still bent, torso upright",
+    "rising toward her stance",
+    "nearly upright, staff returning to her side",
+    "back in the stance of cell 1"
+   ]
+  },
+  "guard": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a standing block: she snaps the staff up level in front of her with both hands and absorbs a heavy blow. Her feet stay planted exactly where they are.",
+   "frames": [
+    "staff snapping up level in front of her chest, both hands gripping it wide",
+    "braced guard: staff held level in front of her face, knees bent, leaning into it",
+    "impact: jolted, staff driven back toward her, shoulders hunched, eyes shut",
+    "pushed back: leaning back on her heels, staff still level, absorbing",
+    "pushing the staff back out, weight coming forward",
+    "lowering the staff, straightening",
+    "nearly back in the stance of cell 1"
+   ],
+   "planted": true,
+   "slide": 14
+  },
+  "deflect": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a parry: she whips the staff up across her body and knocks an incoming strike aside. Her feet stay planted exactly where they are.",
+   "frames": [
+    "staff whipping up in front of her, both hands, knees bending",
+    "the deflect: staff held firm diagonally across her body, both arms braced, leaning forward, fierce eyes, a small gold spark where the blow meets the staff",
+    "knocking it away: staff swept outward and up to the right, chest open",
+    "follow-through held, staff high to the right",
+    "staff coming back down in front of her",
+    "lowering to her side, straightening",
+    "nearly back in the stance of cell 1"
+   ],
+   "planted": true,
+   "slide": 16
+  },
+  "hit": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a hit reaction: she is struck in the face and staggers. Her back foot stays planted.",
+   "frames": [
+    "impact: head snapped back, hair whipping forward, chest lifted",
+    "recoiling further: upper body bent backward, front foot lifting",
+    "staggering: front foot stepping back down, arms loose, staff swinging wide",
+    "head coming forward again, wincing, knees soft",
+    "regaining balance, shoulders dropping",
+    "guard coming back up",
+    "nearly back in the stance of cell 1"
+   ],
+   "slide": 20
+  },
+  "guthit": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a hit reaction: she is punched hard in the stomach and doubles over. Her feet stay planted exactly where they are.",
+   "frames": [
+    "impact: stomach driven back, folding forward at the waist, mouth open",
+    "doubled over deeper, head down, one arm clutching her stomach, knees buckling",
+    "still bent double, shuddering",
+    "starting to straighten, wincing, hand still on her stomach",
+    "half upright",
+    "nearly upright, guard returning",
+    "nearly back in the stance of cell 1"
+   ],
+   "planted": true,
+   "slide": 16
+  },
+  "stagger": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "her attack has just been parried: the staff is knocked wide and she reels off balance, wide open. Her feet stay planted exactly where they are.",
+   "frames": [
+    "staff knocked up and away to her right, arms flung wide, chest exposed",
+    "reeling backward, staff arm thrown high, head back",
+    "off balance: leaning far back on her heels, free arm windmilling",
+    "catching herself, knees bent, staff dragging",
+    "pulling the staff back toward her",
+    "straightening",
+    "nearly back in the stance of cell 1"
+   ],
+   "slide": 20
+  },
+  "crumple": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a stun: a body blow doubles her over and she sags, helpless. Her feet stay planted exactly where they are.",
+   "frames": [
+    "struck: folding forward, eyes wide",
+    "doubled over, both arms wrapped round her stomach, staff tucked in her elbow",
+    "knees buckling inward, sinking",
+    "sagging lower, head hanging, leaning on the staff",
+    "lowest point: bent double, propped on the staff, panting",
+    "the same slumped pose, shoulders heaving up",
+    "the same slumped pose, shoulders dropping"
+   ],
+   "planted": true,
+   "slide": 16
+  },
+  "gassed": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    1536,
+    1024
+   ],
+   "prompt": "exhausted: out of breath, she leans on her staff and pants. A loop. Her feet stay planted exactly where they are.",
+   "frames": [
+    "slumping forward, staff planted upright in front of her",
+    "both hands on the staff, head hanging, bent at the waist",
+    "panting: shoulders rising",
+    "panting: shoulders falling, head lower",
+    "wiping her brow with the back of one hand, still bent",
+    "panting: shoulders rising",
+    "panting: shoulders falling"
+   ],
+   "planted": true,
+   "slide": 14
+  },
+  "shock": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "being electrocuted: her whole body locked rigid and jolting. No lightning or effects are drawn, only her body. Her feet stay planted exactly where they are.",
+   "frames": [
+    "rigid: back arched, arms flung out stiff, fingers splayed, head thrown back, hair standing on end",
+    "jolting: arms jerked inward, knees locked, teeth clenched",
+    "rigid again: back arched the other way, staff shaking in her fist",
+    "jolting: shoulders hunched, head snapped forward",
+    "arms flung wide again, hair wild",
+    "shuddering, knees knocking",
+    "rigid, on her toes"
+   ],
+   "planted": true,
+   "slide": 18
+  },
+  "fall": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "knocked off her feet: she is thrown backward (toward the left) and lands flat on her back on the ground line.",
+   "frames": [
+    "blasted off her feet: body leaning far back, feet leaving the line",
+    "falling backward, nearly level, arms and staff flung up",
+    "her back hitting the ground line, legs still in the air",
+    "bouncing: hips and legs slapping down, head bouncing",
+    "lying flat on her back on the line, head toward the left, feet toward the right, staff beside her",
+    "the same lying pose, chest rising with a breath",
+    "the same lying pose, chest falling"
+   ]
+  },
+  "getup": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "getting up from the ground. Cells 2 to 8 start lying down and end standing.",
+   "frames": [
+    "lying flat on her back on the line, head toward the left, feet toward the right, staff in her hand",
+    "rolling onto her side, propping up on one elbow",
+    "sitting up, planting the staff butt on the ground beside her",
+    "on one knee, both hands on the staff",
+    "pushing up off the knee, half standing",
+    "nearly upright, pulling the staff in",
+    "back in the stance of cell 1"
+   ]
+  },
+  "kip": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a kip-up: springing from lying on her back straight onto her feet. She grips the staff in every cell.",
+   "frames": [
+    "lying flat on her back on the line, head toward the left, feet toward the right",
+    "legs swung up and back over her body, knees to her chest",
+    "kicking both legs up and forward, hips leaving the ground, back arched",
+    "airborne just above the line, body whipping upright, legs coming down",
+    "landing on both feet in a deep crouch",
+    "rising from the crouch",
+    "nearly back in the stance of cell 1"
+   ]
+  },
+  "roll": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a tight evasive roll on the spot over the tick: she tucks into a ball, rolls over her shoulder and comes up crouched. She hugs the staff tight against her body in every cell.",
+   "frames": [
+    "dropping into a tight crouch, chin tucked",
+    "tipping forward onto her shoulder, hips rising",
+    "a tight ball on the ground, upside down, back on the line, knees to her chest",
+    "still a tight ball, rolled further round, boots coming down",
+    "boots back on the line, coming out of the roll in a low crouch",
+    "low crouch, one knee down, head up",
+    "rising toward her stance"
+   ]
+  },
+  "wallsplat": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "slammed back-first into a wall that is just behind her (to the left; the wall itself is NOT drawn): she hits it, hangs, then peels off and slumps.",
+   "frames": [
+    "impact: back and head flat against the unseen wall behind her, arms and legs flung wide, feet off the ground",
+    "pinned: spread-eagled against it, head lolling, staff slipping",
+    "starting to slide down, knees bending",
+    "sliding lower, arms dropping",
+    "peeling off the wall, tipping forward",
+    "on her feet in a low stagger, bent forward",
+    "straightening shakily"
+   ]
+  },
+  "grab": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a quick grab at an opponent's collar with her free front hand (no opponent is drawn). Her back foot stays planted.",
+   "frames": [
+    "leaning forward, front hand starting to reach, staff held back in the rear hand",
+    "front foot stepping forward of the tick, arm half extended, hand open",
+    "full reach: front arm straight out to the right at chest height, open grasping hand, deep forward lean",
+    "hand clenched tight as if gripping cloth, arm still extended",
+    "yanking the clenched hand back toward her chest",
+    "front foot stepping back to the tick",
+    "nearly back in the stance of cell 1"
+   ],
+   "slide": 24
+  },
+  "toss": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.3,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a judo throw on an invisible opponent (no opponent is drawn): she grips in front of her, heaves up and over her head, and slams it down behind her (to the left). The staff is tucked under her arm. Her feet stay planted exactly where they are.",
+   "frames": [
+    "both hands gripping forward at chest height, knees bent, loading",
+    "heaving: both arms lifting in front, back straightening",
+    "arms high overhead, body arched backward, looking up",
+    "arms whipping down behind her toward the left, torso twisted back",
+    "follow-through: bent backward, arms low behind her",
+    "twisting back toward the right",
+    "nearly back in the stance of cell 1"
+   ],
+   "slide": 20
+  },
+  "triumph": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.25,
+   "size": [
+    1536,
+    1024
+   ],
+   "prompt": "a victory pose after winning the fight. Her feet stay planted exactly where they are.",
+   "frames": [
+    "spinning the staff in one hand beside her, a confident smile",
+    "staff swinging up in a flourish",
+    "staff high overhead",
+    "bringing it down and planting its butt on the ground beside her",
+    "staff planted upright in one hand, other hand on her hip, chin lifting",
+    "final pose: staff planted, hand on hip, chest out, chin raised, eyes closed, serene smile",
+    "the same final pose, eyes open, looking at the viewer"
+   ],
+   "planted": true,
+   "slide": 16
+  },
+  "wrath": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.25,
+   "size": [
+    1536,
+    1024
+   ],
+   "prompt": "calling down her ultimate spell: she raises the staff straight overhead in both hands and holds it there, power gathering. No lightning or beams are drawn. Her feet stay planted exactly where they are.",
+   "frames": [
+    "staff sweeping up in front of her",
+    "staff rising past her head, both hands",
+    "staff held straight up overhead in both hands, head thrown back",
+    "the same raised pose, hair and skirt starting to lift as if in an updraft",
+    "the same raised pose, hair streaming upward",
+    "the same raised pose, hair streaming, on her toes",
+    "the same raised pose, hair whipping"
+   ],
+   "planted": true,
+   "slide": 14
+  },
+  "thrust": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a lunging two-handed staff thrust straight out at chest height, then back to guard. Her back foot stays planted on its spot; her front foot steps forward of the tick into a deep lunge.",
+   "frames": [
+    "drawing back: staff pulled back at her hip, knees bending, weight on the back foot",
+    "front foot starting to step forward, staff levelled, pointing right",
+    "pushing out: front foot landing ahead of the tick, arms half extended",
+    "full extension: deep lunge, both arms straight, staff perfectly level pointing right at chest height",
+    "the same full extension held, shoulders further forward",
+    "pulling back: arms bending, front foot starting to come back",
+    "front foot back at the tick, staff returning to her side"
+   ],
+   "anchor": 0.3,
+   "slide": 40
+  },
+  "longthrust": {
+   "cols": 2,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a lunging staff thrust where her magic staff TELESCOPES to three times its normal length. Each cell is a wide panel. Her back foot stays planted.",
+   "frames": [
+    "full extension: deep forward lunge, both arms straight, the staff magically extended to THREE TIMES its normal length, perfectly level at chest height, reaching far across the wide panel to the right, its tip glowing gold",
+    "the same pose held, the long staff still fully extended, glow fading",
+    "retracting: still in the lunge, the staff shrinking back to twice its normal length, level"
+   ],
+   "anchor": 0.2,
+   "slide": 60
+  },
+  "spin": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.25,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "her biggest staff attack: she spins the staff overhead to build power, then smashes it diagonally down across the front. Her feet stay planted exactly where they are.",
+   "frames": [
+    "staff lifted overhead level, both hands, starting to spin it",
+    "staff spinning overhead, tilted, hips turning with it",
+    "the spin whipping round behind her head, body coiled, weight on the back foot",
+    "the top of the wind-up: staff cocked high behind her, both arms raised",
+    "the smash: staff sweeping diagonally down and forward, level with her chest, arms extended",
+    "the smash completed: staff tip down low in front of her near the ground, body bent into it",
+    "recovering: pulling the staff back up toward her stance"
+   ],
+   "anchor": 0.38,
+   "slide": 24
+  },
+  "rise": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.25,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "an upward staff sweep that launches an opponent: she swings the staff from low in front of her straight up overhead, and the staff's tip bursts into flame at the top. Her feet stay planted exactly where they are.",
+   "frames": [
+    "wind-up: knees bent, staff angled down low in front of her, tip near the ground",
+    "the sweep starting: staff swinging upward through knee height, body rising",
+    "staff sweeping up through chest height, pointing forward and up, tip starting to glow",
+    "staff nearly vertical in front of her, arms rising, small flame at the tip",
+    "the top: staff raised high overhead, tip ablaze with fire",
+    "holding the top, flame trailing back",
+    "lowering the staff, flame gone, returning to her stance"
+   ],
+   "anchor": 0.4,
+   "slide": 18
+  },
+  "lowsweep": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a low staff sweep along the ground to knock an opponent's feet away: she drops to one knee and scythes the staff forward just above the ground line.",
+   "frames": [
+    "dropping: knees bending, staff swinging down and back",
+    "on one knee, staff drawn back low behind her",
+    "the sweep starting: staff scything forward just above the ground",
+    "contact: staff fully extended level along the ground in front of her to the right, just above the line",
+    "follow-through: staff swung past, low, pointing forward",
+    "rising off the knee, staff coming back",
+    "nearly back in the stance of cell 1"
+   ],
+   "anchor": 0.34,
+   "slide": 28
+  },
+  "slam": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.25,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a huge charged overhead slam: she winds the staff far back over her head, then crashes it down onto the ground in front of her. Her feet stay planted exactly where they are.",
+   "frames": [
+    "starting the wind-up: staff lifting, body leaning back",
+    "staff raised overhead in both hands",
+    "the top of the wind-up: staff cocked far back behind her head, back arched, on her toes",
+    "coming down: staff arcing over the top, vertical above her, body driving forward",
+    "nearly down: staff at forty-five degrees in front of her, arms extended",
+    "impact: staff slammed level onto the ground line in front of her, body bent double over it",
+    "recovering: lifting the staff, straightening"
+   ],
+   "anchor": 0.36,
+   "slide": 22
+  },
+  "cast": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "casting a spell: she thrusts her open front palm forward and a magic orb forms at it. Staff in her rear hand. Her feet stay planted exactly where they are.",
+   "frames": [
+    "drawing her front hand back to her shoulder, fingers curled, gathering",
+    "hand pulled back, a small glow of pale blue light in her palm",
+    "thrusting the palm forward, arm half extended, glow brighter",
+    "full extension: open palm thrust straight out to the right at chest height, a bright pale-blue glow at the palm",
+    "the same extended pose, glow fading",
+    "lowering her arm",
+    "nearly back in the stance of cell 1"
+   ],
+   "planted": true,
+   "slide": 16
+  },
+  "groundcast": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "casting a spell into the ground: she drops to one knee and drives the butt of her staff into the ground in front of her.",
+   "frames": [
+    "lifting the staff vertically in both hands, butt downward",
+    "dropping toward one knee, staff raised to stab down",
+    "driving the staff butt into the ground line in front of her, on one knee",
+    "braced on the staff, head bowed, a small pale-blue glow where the staff meets the ground",
+    "the same kneeling pose, glow fading",
+    "pulling the staff out, rising",
+    "nearly back in the stance of cell 1"
+   ],
+   "anchor": 0.42,
+   "slide": 24
+  },
+  "pillar": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.0,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "an anti-air: she thrusts her staff straight up into the sky and it telescopes to a great height. Her feet stay planted exactly where they are.",
+   "frames": [
+    "staff swung to vertical in front of her, both hands low on the shaft",
+    "crouching slightly, staff vertical, about to thrust",
+    "thrusting straight up: arms extending overhead, staff vertical",
+    "full extension: arms straight overhead, the staff magically extended to TWICE its normal length straight up toward the top of the cell",
+    "the same pose held, the long staff still vertical",
+    "the staff shrinking back to normal length, arms lowering",
+    "nearly back in the stance of cell 1"
+   ],
+   "planted": true,
+   "slide": 14
+  },
+  "smite": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.3,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "calling a lightning strike onto a spot in front of her: she raises the staff, then points it sharply forward and down. No lightning is drawn, only her. Her feet stay planted exactly where they are.",
+   "frames": [
+    "staff lifting, free hand opening toward the sky",
+    "staff raised high in one hand, head tilted up, gathering",
+    "staff at its highest, arm fully raised",
+    "the command: staff arm chopping forward",
+    "pointing: staff levelled sharply forward and slightly down to the right, front arm straight, fierce eyes",
+    "holding the point, leaning into it",
+    "lowering the staff, returning to her stance"
+   ],
+   "anchor": 0.4,
+   "slide": 18
+  },
+  "sidekick": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a hard stepping side kick: she chambers her front knee and thrusts her front boot straight out at waist height. The staff is upright in her rear hand. Her back foot stays planted.",
+   "frames": [
+    "weight shifting onto the back foot, front heel lifting",
+    "front knee chambered high across her body, leaning back slightly",
+    "leg half extended toward the right",
+    "full extension: front leg perfectly level at waist height, heel driving right, body leaning back",
+    "the same full extension held",
+    "leg folding back, knee still high",
+    "front foot coming back down to the line"
+   ],
+   "anchor": 0.4,
+   "slide": 30
+  },
+  "slide": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a low feet-first slide tackle along the ground toward the right, then back up.",
+   "frames": [
+    "dropping low: deep crouch, front leg starting to shoot forward along the ground",
+    "sliding: sitting low on the line, leading leg stretched out to the right along the ground, torso leaning far back on one hand",
+    "the same slide, fully stretched, lowest",
+    "the slide slowing, front knee starting to bend",
+    "sitting up, pushing off her hand",
+    "rising to a low crouch",
+    "nearly back in the stance of cell 1"
+   ],
+   "anchor": 0.36
+  },
+  "hover": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "gliding on her wings. Her small blue feathered wings, behind her hips, beat slowly; the rest of her tucked pose barely changes. Seven cells make one loop.",
+   "frames": [
+    "wings spread level, hair streaming back",
+    "wings lifting",
+    "wings raised high at the top of the beat",
+    "wings sweeping down, body lifting slightly",
+    "wings at the bottom of the beat, folded low",
+    "wings rising again",
+    "wings nearly level"
+   ],
+   "air": true,
+   "ref": "@jump:5",
+   "legacyLift": true
+  },
+  "airswing": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a downward staff swing in mid-air: from behind her shoulder, down and forward in front of her, then back to her tucked pose.",
+   "frames": [
+    "staff lifting back over her rear shoulder",
+    "wind-up: staff cocked back high behind her, torso twisted",
+    "the swing coming over the top",
+    "contact: both arms extended, staff pointing forward and down in front of her at forty-five degrees",
+    "follow-through: staff swung down past her knees",
+    "pulling the staff back up across her body",
+    "back in the tucked pose of cell 1"
+   ],
+   "anchor": 0.4,
+   "air": true,
+   "ref": "@jump:5",
+   "legacyLift": true
+  },
+  "airsweep": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a wide level staff sweep in mid-air at head height, from behind her round to the front, wings beating with it.",
+   "frames": [
+    "torso twisting back, staff drawn level behind her head pointing left",
+    "the sweep starting: staff coming round level beside her head",
+    "half way: staff level, pointing forward and up",
+    "contact: both arms extended, staff level in front of her pointing right at head height",
+    "follow-through: staff swept past, dipping",
+    "drawing the staff back in",
+    "back in the tucked pose of cell 1"
+   ],
+   "anchor": 0.42,
+   "air": true,
+   "ref": "@jump:5",
+   "legacyLift": true
+  },
+  "airpoke": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a long two-handed staff jab in mid-air, straight out to the right at chest height.",
+   "frames": [
+    "staff drawn back level, elbows bent, tip beside her front hand",
+    "arms starting to push forward",
+    "half extended, staff level",
+    "full extension: both arms straight, staff perfectly level pointing right at chest height",
+    "the same full extension held",
+    "pulling the staff back",
+    "back in the tucked pose of cell 1"
+   ],
+   "anchor": 0.32,
+   "air": true,
+   "ref": "@jump:5",
+   "legacyLift": true
+  },
+  "airplunge": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a diving attack: she flips to dive head-first and drives the staff straight down below her.",
+   "frames": [
+    "tipping forward, staff swinging to point down",
+    "body rotating to face downward, staff vertical beneath her",
+    "diving: head down, legs up behind her, both hands driving the staff straight down below her",
+    "the same dive, wings swept back, staff straight down",
+    "the same dive, hair and skirt streaming upward",
+    "the same dive, wings fluttering",
+    "the same dive, staff straight down"
+   ],
+   "air": true,
+   "ref": "@jump:5",
+   "legacyLift": true
+  },
+  "aircast": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "casting a spell downward in mid-air: she aims her open front palm down and forward and an orb forms at it.",
+   "frames": [
+    "front hand drawn back to her shoulder",
+    "a small pale-blue glow gathering in her palm",
+    "arm swinging down and forward",
+    "palm thrust down and forward at forty-five degrees, a bright pale-blue glow at the palm",
+    "the same pose, glow fading",
+    "arm drawing back",
+    "back in the tucked pose of cell 1"
+   ],
+   "air": true,
+   "ref": "@jump:5",
+   "legacyLift": true
+  },
+  "airgrab": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "a mid-air grab: she lunges up and forward to snatch an opponent out of the air with her free front hand (no opponent is drawn).",
+   "frames": [
+    "front hand starting to reach upward, staff held back",
+    "body stretching up and forward out of the tuck",
+    "full reach: front arm straight up and forward at forty-five degrees, open grasping hand, legs trailing",
+    "hand clenched as if gripping cloth, arm still extended",
+    "yanking the clenched hand down toward her chest",
+    "tucking back in",
+    "back in the tucked pose of cell 1"
+   ],
+   "air": true,
+   "ref": "@jump:5",
+   "legacyLift": true
+  },
+  "launched": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.5,
+   "size": [
+    2048,
+    1024
+   ],
+   "prompt": "knocked spinning through the air: she tumbles backward helplessly, limbs loose. Each cell is a different point of one slow backward tumble.",
+   "frames": [
+    "flung backward, body leaning back, arms and legs trailing in front",
+    "tumbling: body level, face up, arms and staff flailing",
+    "tumbling: head down, legs up, upside down",
+    "tumbling: body level again, face down",
+    "tumbling: nearly upright, limbs loose",
+    "tumbling: leaning back again",
+    "tumbling: body level, face up"
+   ],
+   "air": true,
+   "ref": "@jump:5",
+   "legacyLift": true
+  }
+ },
+ "anims": {
+  "idle": {
+   "sheet": "idle",
+   "pick": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  "walk": {
+   "sheet": "walk",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 8,
+   "mode": "loop",
+   "jumpy": true
+  },
+  "staffswing": {
+   "sheet": "swat",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14
+  },
+  "backdash": {
+   "sheet": "hopback",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14,
+   "jumpy": true
+  },
+  "turn": {
+   "sheet": "turnaround",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14,
+   "jumpy": true
+  },
+  "run": {
+   "sheet": "run",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 10,
+   "mode": "loop",
+   "jumpy": true
+  },
+  "crouch": {
+   "sheet": "crouch",
+   "pick": [
+    1,
+    2,
+    3
+   ],
+   "fps": 24
+  },
+  "crouchidle": {
+   "sheet": "crouch",
+   "pick": [
+    3,
+    4,
+    5,
+    4
+   ],
+   "fps": 4,
+   "mode": "loop"
+  },
+  "crouchblock": {
+   "sheet": "crouch",
+   "pick": [
+    6,
+    6
+   ],
+   "fps": 12
+  },
+  "prejump": {
+   "sheet": "jump",
+   "pick": [
+    1,
+    2,
+    3
+   ],
+   "fps": 34
+  },
+  "air": {
+   "sheet": "jump",
+   "pick": [
+    4,
+    5,
+    6
+   ],
+   "fps": 17,
+   "v": "airfeet",
+   "jumpy": true
+  },
+  "land": {
+   "sheet": "jump",
+   "pick": [
+    7,
+    2,
+    1
+   ],
+   "fps": 20,
+   "jumpy": true
+  },
+  "skid": {
+   "sheet": "brake",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "fps": 12,
+   "jumpy": true
+  },
+  "blockstun": {
+   "sheet": "guard",
+   "pick": [
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 12
+  },
+  "parry": {
+   "sheet": "deflect",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "fps": 14
+  },
+  "hitstun": {
+   "sheet": "hit",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 12
+  },
+  "hitlow": {
+   "sheet": "guthit",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 12
+  },
+  "parried": {
+   "sheet": "stagger",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "fps": 12
+  },
+  "crumple": {
+   "sheet": "crumple",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 12
+  },
+  "gassed": {
+   "sheet": "gassed",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  "electrified": {
+   "sheet": "shock",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 12,
+   "mode": "loop",
+   "jumpy": true
+  },
+  "fallheavy": {
+   "sheet": "fall",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 18,
+   "jumpy": true
+  },
+  "downed": {
+   "sheet": "fall",
+   "pick": [
+    5,
+    6,
+    7,
+    6
+   ],
+   "fps": 3,
+   "mode": "loop"
+  },
+  "getup": {
+   "sheet": "getup",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 12,
+   "jumpy": true
+  },
+  "kipup": {
+   "sheet": "kip",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14,
+   "jumpy": true
+  },
+  "wakeuproll": {
+   "sheet": "roll",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14,
+   "jumpy": true
+  },
+  "backroll": {
+   "sheet": "roll",
+   "pick": [
+    1,
+    4,
+    3,
+    2,
+    5,
+    6,
+    7
+   ],
+   "fps": 14,
+   "jumpy": true
+  },
+  "wallsplat": {
+   "sheet": "wallsplat",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 12,
+   "jumpy": true
+  },
+  "throwgrab": {
+   "sheet": "grab",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14
+  },
+  "clinchgrab": {
+   "sheet": "grab",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 14
+  },
+  "throwanim": {
+   "sheet": "toss",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 12
+  },
+  "victory": {
+   "sheet": "triumph",
+   "pick": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 8
+  },
+  "superstart": {
+   "sheet": "wrath",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 12
+  },
+  "staffthrust": {
+   "sheet": "thrust",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14
+  },
+  "dashpunch": {
+   "sheet": "thrust",
+   "pick": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14
+  },
+  "extendthrust": {
+   "sheet": "thrust",
+   "pick": [
+    1,
+    2,
+    3,
+    "longthrust:3",
+    "longthrust:3",
+    5,
+    6,
+    7
+   ],
+   "fps": 14
+  },
+  "staffspin": {
+   "sheet": "spin",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14
+  },
+  "staffrise": {
+   "sheet": "rise",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14
+  },
+  "staffsweeplow": {
+   "sheet": "lowsweep",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14
+  },
+  "staffslam": {
+   "sheet": "slam",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14
+  },
+  "cross": {
+   "sheet": "cast",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14
+  },
+  "sweep": {
+   "sheet": "groundcast",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14
+  },
+  "staffvert": {
+   "sheet": "pillar",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14
+  },
+  "overhand": {
+   "sheet": "smite",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 12
+  },
+  "dashkick": {
+   "sheet": "sidekick",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14
+  },
+  "slidetackle": {
+   "sheet": "slide",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 12,
+   "jumpy": true
+  },
+  "glide": {
+   "sheet": "hover",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 9,
+   "mode": "loop"
+  },
+  "airpunch": {
+   "sheet": "airswing",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14
+  },
+  "wingbeat": {
+   "sheet": "airsweep",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14
+  },
+  "glidepoke": {
+   "sheet": "airpoke",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14
+  },
+  "divekick": {
+   "sheet": "airplunge",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 12,
+   "jumpy": true
+  },
+  "jumpkick": {
+   "sheet": "aircast",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 12
+  },
+  "skytalon": {
+   "sheet": "airgrab",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 14
+  },
+  "launched": {
+   "sheet": "launched",
+   "pick": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 10,
+   "mode": "loop",
+   "jumpy": true
+  }
+ },
+ "head": [
+  84,
+  11,
+  112,
+  42
+ ]
+}

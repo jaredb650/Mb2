@@ -356,6 +356,7 @@ const XAMORA_MOVES = {
 
 CHARACTERS.xamora = {
   id: 'xamora',
+  kit: 'xamora',                                       // the kit's special rules key off this, not the id (XAMORA II shares them)
   name: 'XAMORA',
   moves: XAMORA_MOVES,
   neutralMap: {
@@ -752,7 +753,35 @@ CHARACTERS.blackwill = {
 };
 
 // Selectable roster, in character-select order.
-const CHAR_ROSTER = ['brawler', 'vesper', 'xamora', 'giiiooo', 'blackwill'];
+// ── XAMORA II: the same fighter, redrawn from scratch as ONE registered set (tools/gen/rig.py):
+// every cel made from the same reference, at the same scale, on the same floor line. Same kit and
+// rules as XAMORA; her move table differs only where a box or a window was fitted to the new art.
+const X2 = (name, o) => ({ ...XAMORA_MOVES[name], ...o });
+const XAMORA2_MOVES = {
+  ...XAMORA_MOVES,
+  // boxes re-fitted to where the staff / boot is drawn in HER contact cels (tools/dev/hitgallery.mjs)
+  staffswat:    X2('staffswat',    { hitbox: { x: 30, y: -186, w: 164, h: 36 } }),
+  staffswat2:   X2('staffswat2',   { hitbox: { x: 40, y: -184, w: 200, h: 32 } }),
+  spearrush:    X2('spearrush',    { hitbox: { x: 40, y: -186, w: 200, h: 64 } }),
+  dashpunch:    X2('dashpunch',    { hitbox: { x: 40, y: -184, w: 200, h: 32 } }),
+  extendthrust: X2('extendthrust', { hitbox: { x: 40, y: -152, w: 312, h: 30 } }),
+  staffswat3:   X2('staffswat3',   { hitbox: { x: 20, y: -190, w: 180, h: 186 } }),
+  risingpole:   X2('risingpole',   { hitbox: { x: 10, y: -340, w: 140, h: 250 } }),
+  staffsweep:   X2('staffsweep',   { hitbox: { x: 30, y: -58, w: 168, h: 30 } }),
+  crescentslam: X2('crescentslam', { hitbox: { x: 22, y: -200, w: 162, h: 200 } }),
+  skypillar:    X2('skypillar',    { hitbox: { x: -22, y: -470, w: 50, h: 400 } }),
+  dashkick:     X2('dashkick',     { hitbox: { x: 30, y: -170, w: 112, h: 38 } }),
+  slidetackle:  X2('slidetackle',  { hitbox: { x: 20, y: -40, w: 166, h: 40 } }),
+  airstaff:     X2('airstaff',     { hitbox: { x: 20, y: -120, w: 116, h: 88 } }),
+  wingbeat:     X2('wingbeat',     { hitbox: { x: 0, y: -150, w: 124, h: 44 } }),
+  glidepoke:    X2('glidepoke',    { hitbox: { x: 30, y: -122, w: 148, h: 34 } }),
+  meteorstaff:  X2('meteorstaff',  { hitbox: { x: -22, y: -40, w: 52, h: 120 } }),
+  divebomb:     X2('divebomb',     { hitbox: { x: -22, y: -40, w: 56, h: 126 } }),
+  skytalon:     X2('skytalon',     { anim: 'skytalon', hitbox: { x: 10, y: -175, w: 70, h: 120 } }),   // her air grab has its own reach animation
+};
+CHARACTERS.xamora2 = { ...CHARACTERS.xamora, id: 'xamora2', name: 'XAMORA II', moves: XAMORA2_MOVES };
+
+const CHAR_ROSTER = ['brawler', 'vesper', 'xamora', 'xamora2', 'giiiooo', 'blackwill'];
 
 // resolve the active character for a fighter, tolerant of an id string or a def.
 function charDef(c) {

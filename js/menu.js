@@ -25,14 +25,15 @@ const CHAR_STYLE = {
   brawler: 'CYBORG STREET BRUISER. CLOSE-RANGE POWERHOUSE WITH DEEP COMBO ROUTES, AN ARMORED ROBOT ARM, AND A MECH ON SPEED DIAL.',
   vesper: 'GUN-KATA ASSASSIN. BLINK-FAST KNIFE STRINGS INTO POINT-BLANK GUNFIRE. AIR DASH, DOUBLE JUMP, WALL JUMP. GLASS CANNON.',
   xamora: 'FALLEN-ANGEL HEAVYWEIGHT. LONG STAFF SWEEPS AND BATTLE MAGIC THAT CONTROL THE WHOLE SCREEN. SLOW, HUGE HEALTH.',
+  xamora2: 'XAMORA, REDRAWN AS ONE SET: EVERY FRAME FROM THE SAME REFERENCE, SAME SIZE, SAME FLOOR LINE. SAME KIT.',
   giiiooo: 'STREET BOXER. THE FASTEST HANDS AND FEET IN THE GAME: FLICKER JABS, FOOT JABS, TRIPLE AIR STRINGS. PAPER HEALTH... UNTIL MINDLESS RAMPAGE.',
   blackwill: 'HEAVY GRAPPLER. MACHETE REKKAS, ARMORED SWINGS, GRENADES, MOLOTOV FIRE AND THE CHAINSAW RIP COMMAND GRAB. SLOW. ENORMOUS.',
 };
-const CHAR_TITLE = { brawler: 'THE CYBORG', vesper: 'THE ASSASSIN', xamora: 'THE FALLEN', giiiooo: 'THE KID', blackwill: 'THE BUTCHER' };
-const CHAR_ACCENT = { brawler: '#ff4d3a', vesper: '#b98cff', xamora: '#ffd24a', giiiooo: '#7ee08a', blackwill: '#9fb0c8' };
+const CHAR_TITLE = { brawler: 'THE CYBORG', vesper: 'THE ASSASSIN', xamora: 'THE FALLEN', xamora2: 'THE FALLEN, REDRAWN', giiiooo: 'THE KID', blackwill: 'THE BUTCHER' };
+const CHAR_ACCENT = { brawler: '#ff4d3a', vesper: '#b98cff', xamora: '#ffd24a', xamora2: '#ffe9a0', giiiooo: '#7ee08a', blackwill: '#9fb0c8' };
 // relative ratings shown as pips on the select screen: power / speed / range / health / ease
 const CHAR_RATING = {
-  brawler: [4, 3, 3, 3, 5], vesper: [3, 5, 4, 2, 2], xamora: [5, 1, 5, 4, 2], giiiooo: [1, 5, 2, 1, 3], blackwill: [5, 1, 3, 5, 3],
+  brawler: [4, 3, 3, 3, 5], vesper: [3, 5, 4, 2, 2], xamora: [5, 1, 5, 4, 2], xamora2: [5, 1, 5, 4, 2], giiiooo: [1, 5, 2, 1, 3], blackwill: [5, 1, 3, 5, 3],
 };
 // Fighters whose animation set isn't finished are shown on the grid but can't be picked.
 const LOCKED_CHARS = {};
@@ -248,7 +249,7 @@ const MOVELISTS = {
   },
 };
 
-function movelistFor(id) { return MOVELISTS[id] || MOVELISTS.brawler; }
+function movelistFor(id) { return MOVELISTS[id] || MOVELISTS[(CHARACTERS[id] || {}).kit] || MOVELISTS.brawler; }
 
 // ── input ──────────────────────────────────────────────────────
 // Discrete nav drained from KeyQueue. `p[0]` / `p[1]` split the keyboard into its two

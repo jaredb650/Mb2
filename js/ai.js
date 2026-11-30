@@ -406,7 +406,7 @@ function aiParseInput(str) {
 function aiCompilePlan(ch) {
   let P = AI_PLAN_CACHE.get(ch);
   if (P) return P;
-  const K = aiKit(ch), src = AI_PLANS[ch.id] || aiGenericPlan(K), style = src.style;
+  const K = aiKit(ch), src = AI_PLANS[ch.kit || ch.id] || AI_PLANS[ch.id] || aiGenericPlan(K), style = src.style;
   const all = [];
   const add = (def) => {
     const r = { id: def.id, w: def.w == null ? 1 : def.w, use: def.use || 'n', tag: def.tag || '', lv: def.lv || 1, cd: def.cd || 0,
@@ -434,7 +434,7 @@ function aiCompilePlan(ch) {
   for (const def of src.routes) add(def);
   // generic tools every character has: a tick throw off its fastest poke, the raw grab, the mount
   if (K.fast && K.input[K.fast.name] != null) add({ id: 'tick-throw', w: 1.5, use: 'n', tag: 'grab', lv: 2, s: [[K.input[K.fast.name], K.fast.name], ['PK', 'throwgrab']] });
-  const cmdGrab = ch.chainsawGrab || ch.id === 'xamora';
+  const cmdGrab = ch.chainsawGrab || ch.kit === 'xamora';
   if (cmdGrab) add({ id: ch.chainsawGrab ? 'chainsaw-rip' : 'talon-snatch', w: 3.5, use: 'n', tag: 'grab', r: [0, K.grab - 18], startup: CFG.CLINCH_REACH_FRAME, dmg: 120, cost: 1, s: [['PK', 'clinchgrab']] });
   else {
     add({ id: 'clinch-suplex', w: 1.4, use: 'n', tag: 'grab', r: [0, K.grab - 18], startup: CFG.CLINCH_REACH_FRAME, dmg: 130, cost: 18, s: [['PK', 'clinchgrab'], ['uPK', 'suplexthrow', 'clinch']] });

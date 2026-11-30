@@ -252,7 +252,7 @@ function landAttack(att, vic, move, game, sourceX, contactPoint) {
   const rampArmor = vic.rampage > 0 && vic.char.rampageArmor ? 1 : 0;
   const armorOnMove = vic.state === 'attack' && vic.move && (vic.move.armor || rampArmor)
     && vic.f <= vic.move.startup + (vic.move.active || 0);
-  const armorOnWalk = vic.char.id === 'xamora' && vic.state === 'walk' && vic.stamina > CFG.ARMOR_WALK_STAMINA
+  const armorOnWalk = vic.char.kit === 'xamora' && vic.state === 'walk' && vic.stamina > CFG.ARMOR_WALK_STAMINA
     && ((away === 1 && vic.pad.held.left) || (away === -1 && vic.pad.held.right));   // walking INTO the attacker
   if (move.kind && !move.clinchHit && !vic.isAirborne() && (armorOnMove || armorOnWalk)) {
     if (move.armorBreak) { vic.armorHits = 0; vic.armorDamage = 0; }   // armor-breaker: clear the tally + fall through to the full reaction

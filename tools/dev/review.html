@@ -1,0 +1,75 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Animation review</title>
+<!-- Every animation of a character, looping at game speed on one floor line, next to another
+     character's version of the same animation. Click a card to flag it; "Copy flagged" gives a
+     list to paste back.   review.html?a=xamora&b=xamora2      (works from file:// too)        -->
+<style>
+  body { margin: 0; background: #14161f; color: #cfd6e6; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+  header { position: sticky; top: 0; z-index: 2; background: #1d2030; padding: 10px 16px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid #2c3046; }
+  header b { color: #ffd24a; } button, select { font: inherit; background: #2a2f45; color: #e6ebf7; border: 1px solid #454b68; border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 12px; padding: 14px; }
+  .card { background: #1b1e2c; border: 2px solid #2a2e42; border-radius: 6px; padding: 8px; cursor: pointer; }
+  .card.flag { border-color: #ff5a4a; background: #2a1c20; }
+  .card h3 { margin: 0 0 4px; font-size: 13px; color: #e6ebf7; display: flex; justify-content: space-between; }
+  .card h3 span { color: #7f88a6; font-weight: normal; }
+  canvas { width: 100%; image-rendering: pixelated; background: #232739; border-radius: 4px; display: block; }
+  textarea { width: 100%; box-sizing: border-box; background: #10121a; color: #cfd6e6; border: 1px solid #454b68; font: inherit; }
+</style>
+<header>
+  <b id="title">review</b>
+  <label>speed <select id="speed"><option value="1">1× (game)</option><option value="0.5">½×</option><option value="0.25">¼×</option><option value="0.1">frame-by-frame-ish</option></select></label>
+  <label><input type="checkbox" id="onion"> onion skin (all cels overlaid)</label>
+  <label><input type="checkbox" id="only"> only animations both have</label>
+  <button id="copy">Copy flagged</button> <span id="count"></span>
+</header>
+<main id="grid"></main>
+<script>
+window.ATLAS_DATA = window.ATLAS_DATA || {};
+const q = new URLSearchParams(location.search), A = q.get('a') || 'xamora', B = q.get('b') || 'xamora2';
+const base = location.pathname.includes('/tools/dev/') ? '../../' : '';
+document.getElementById('title').textContent = `${A}  vs  ${B}`;
+const load = id => new Promise((ok, bad) => { const s = document.createElement('script'); s.src = base + 'assets/atlas/' + id + '.js'; s.onload = ok; s.onerror = bad; document.head.appendChild(s); });
+const img = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.src = base + 'assets/atlas/' + src; });
+(async () => {
+  await Promise.all([load(A), load(B)]);
+  const D = {};
+  for (const id of [A, B]) { const d = window.ATLAS_DATA[id]; D[id] = { d, pages: await Promise.all(d.pages.map(img)) }; }
+  const keys = [...new Set([...Object.keys(D[B].d.anims), ...Object.keys(D[A].d.anims)])].sort();
+  const grid = document.getElementById('grid'), cards = [], flagged = new Set();
+  const W = 270, H = 300, FY = 250, OX = 100;
+  for (const key of keys) {
+    const el = document.createElement('div'); el.className = 'card'; el.dataset.key = key;
+    const a = D[A].d.anims[key], b = D[B].d.anims[key];
+    el.innerHTML = `<h3>${key}<span>${A}: ${a ? a.f.length + ' cels' : '—'}   ·   ${B}: ${b ? b.f.length + ' cels @' + b.fps + 'fps ' + (b.mode || '') : '—'}</span></h3>`;
+    const cv = document.createElement('canvas'); cv.width = W * 2 + 10; cv.height = H; el.appendChild(cv);
+    el.onclick = () => { el.classList.toggle('flag'); flagged[el.classList.contains('flag') ? 'add' : 'delete'](key); document.getElementById('count').textContent = flagged.size ? flagged.size + ' flagged' : ''; };
+    grid.appendChild(el); cards.push({ key, el, cv, ctx: cv.getContext('2d'), both: !!(a && b) });
+  }
+  document.getElementById('only').onchange = e => cards.forEach(c => c.el.style.display = e.target.checked && !c.both ? 'none' : '');
+  document.getElementById('copy').onclick = () => { const t = 'Flagged in ' + B + ': ' + ([...flagged].join(', ') || '(none)'); navigator.clipboard ? navigator.clipboard.writeText(t) : prompt('copy', t); document.getElementById('count').textContent = 'copied: ' + t; };
+  const draw = (ctx, id, key, x0, tick, onion) => {
+    const C = D[id], a = C.d.anims[key];
+    ctx.fillStyle = '#2b3048'; ctx.fillRect(x0, FY, W, 1); ctx.fillRect(x0 + OX, FY - 5, 1, 11);
+    if (!a) { ctx.fillStyle = '#566'; ctx.fillText('(none)', x0 + 8, 20); return; }
+    const n = a.f.length, fps = a.fps || 12, loop = a.mode === 'loop';
+    const t = Math.floor(tick * fps / 60), i = loop ? t % n : Math.min(n - 1, t % (n + Math.ceil(fps * 0.5)));   // a one-shot holds half a second, then replays
+    const put = (fi, al) => { const f = C.d.frames[fi]; ctx.globalAlpha = al; ctx.drawImage(C.pages[f[0]], f[1], f[2], f[3], f[4], x0 + OX + f[5], FY + f[6], f[3], f[4]); ctx.globalAlpha = 1; };
+    if (onion) a.f.forEach(fi => put(fi, 1.4 / n)); else put(a.f[i], 1);
+    ctx.fillStyle = '#7f88a6'; ctx.fillText(id + '  cel ' + i, x0 + 6, H - 6);
+  };
+  let tick = 0, last = performance.now();
+  const loop = now => {
+    tick += (now - last) / (1000 / 60) * +document.getElementById('speed').value; last = now;
+    const onion = document.getElementById('onion').checked;
+    for (const c of cards) {
+      if (c.el.style.display === 'none') continue;
+      const r = c.el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue;
+      c.ctx.imageSmoothingEnabled = false; c.ctx.clearRect(0, 0, c.cv.width, c.cv.height); c.ctx.font = '11px monospace';
+      draw(c.ctx, A, c.key, 0, tick, onion); draw(c.ctx, B, c.key, W + 10, tick, onion);
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+})();
+</script>

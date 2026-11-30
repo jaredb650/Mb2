@@ -108,6 +108,7 @@ Training keys: `1` dummy stands · `2` dummy blocks · `3` dummy fights back · 
 | **GIIIOOO** | street boxer | fastest hands in the game, triple air strings, the weave, an install super |
 | **BLACKWILL** | heavy grappler | machete rekkas, armor, grenades and molotovs, a chainsaw command grab |
 | **XAMORA** | winged staff zoner | long staff pokes, traps and orbs, a command grab, glide, a meteor-storm super |
+| **XAMORA II** | the same fighter, redrawn | every frame regenerated as one registered set: one reference, one scale, one floor line |
 
 Xamora shipped in the original with 13 of ~70 animations. The rest of her kit — hit reactions,
 knockdown, get-up, casts, air attacks, dash attacks, grab, throw, rolls — was generated with
@@ -176,6 +177,11 @@ python3 tools/bake/bake.py --src ../MindlessBrawler --char xamora
 
 Details, costs and prompting notes: `tools/gen/README.md`.
 
+To make (or remake) a whole character consistently, use `tools/gen/rig.py` instead: every sheet is
+drawn into a registration template — the same reference figure in every cell on a ground line —
+and every cel is measured for size drift and foot slide before it is used. XAMORA II is the
+worked example (`tools/gen/rigs/xamora2.json`, 46 sheets, about $3.30).
+
 ## Verifying changes
 
 ```bash
@@ -184,7 +190,7 @@ node tools/dev/soak.mjs                     # the same, in a real browser with r
 node tools/dev/sheet.mjs out.png '{"char":"brawler","action":"move:hook","frames":30}'   # frame-by-frame capture
 node tools/dev/tour.mjs /tmp/tour           # screenshots of every menu screen
 node tools/dev/animaudit.mjs xamora         # which moves sit on one sprite frame in play
-node tools/dev/hitgallery.mjs xamora /tmp/hits.png   # every hitbox drawn over its contact frame
+node tools/dev/hitgallery.mjs xamora2 /tmp/hits.png   # every hitbox drawn over its contact frame
 node tools/dev/clip.mjs /tmp/clip.mp4 '{"char":"xamora","opp":"vesper","mode":"versus","p1Mode":"cpu","oppMode":"cpu","frames":900}'   # record a fight
 ```
 

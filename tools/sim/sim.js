@@ -987,7 +987,7 @@ function kitMoves(G, id) {
   }
   if (set.has('legkick')) set.add('calfkick');
   if (set.has('jab')) set.add('machinegun');
-  if (!ch.chainsawGrab && id !== 'xamora') { set.add('clinchpunch'); set.add('clinchknee'); }
+  if (!ch.chainsawGrab && ch.kit !== 'xamora') { set.add('clinchpunch'); set.add('clinchknee'); }
   return [...set].filter((n) => ch.moves[n]).sort();
 }
 

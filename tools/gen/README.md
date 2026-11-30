@@ -22,6 +22,36 @@ background, and registers the sheet in `tools/bake/gen.json`, which the bake mer
 original sprite config. The bake does the rest (floor lock, stance registration, hit-frame sync)
 and the animation controller picks the animation up by key.
 
+## A whole character: `rig.py`
+
+Animations made one at a time never quite agree on size or footing. `rig.py` makes a character
+as one set. The sheet sent to the image model is a TEMPLATE: the same reference figure in every
+cell, at one scale, standing on a magenta ground line over a centre tick. The model edits each
+figure into its pose, so:
+
+- scale is the template's scale (measured drift on XAMORA II: about 2–5% per sheet, against 16%
+  between the old Xamora's animations);
+- a planted foot stays where the figure stood, a hop is drawn above the line, a lunge is drawn
+  away from the tick — and the cutter seats every cel by the line and tick, not its bounding box;
+- air sheets use the character's own generated jump cel as their figure (`"ref": "@jump:5"`).
+
+    python3 tools/gen/rig.py template xamora2 walk /tmp/t.png   # see the template + prompt
+    FAL_KEY=… python3 tools/gen/rig.py run xamora2 --budget 3.5 # generate what is missing, cut, measure
+    python3 tools/gen/rig.py cut xamora2                        # re-cut + re-measure (free)
+
+Each sheet prints `ok` or `FAIL` with its size per cel, planted-foot slide and smallest
+pose-to-pose overlap, and an onion-skin sheet goes to `tools/gen/qa/<char>/`. Treat the numbers
+as a prompt to LOOK (a lunge legitimately moves its front foot; give that sheet a `slide`
+allowance), not as the verdict. Then bake as usual, fit hitboxes with `tools/dev/hitgallery.mjs`,
+and review the motion in `tools/dev/review.html`.
+
+What we learned:
+- 4×2 cells at 2048×1024 (7 new cels + the reference) is the sweet spot; ask for "even steps".
+- Say which foot stays planted. Describe a walk/run as "in place over the tick" (the game moves her).
+- Tell it what NOT to draw for effects the game draws itself (lightning, walls, opponents).
+- Detached specks (her three-dot halo) come and go between cels, so the cutter drops them.
+- Set a loop's `fps` from the art: stride length ÷ move speed = ticks per step, or the feet skate.
+
 ## Doing it
 
 1. Describe the clips and the animations cut from them in `jobs/<char>.json` (format is at the

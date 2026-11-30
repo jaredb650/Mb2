@@ -67,7 +67,7 @@ const MATCH = {
 };
 
 // Home stage + arcade ladder order per character.
-const HOME_STAGE = { brawler: 'foundry', vesper: 'rooftop', giiiooo: 'block', blackwill: 'scrapyard', xamora: 'cathedral' };
+const HOME_STAGE = { brawler: 'foundry', vesper: 'rooftop', giiiooo: 'block', blackwill: 'scrapyard', xamora: 'cathedral', xamora2: 'cathedral' };
 
 function playableRoster() { return CHAR_ROSTER.filter(id => !(typeof LOCKED_CHARS !== 'undefined' && LOCKED_CHARS[id])); }
 
