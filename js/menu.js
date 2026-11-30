@@ -35,7 +35,7 @@ const CHAR_RATING = {
   brawler: [4, 3, 3, 3, 5], vesper: [3, 5, 4, 2, 2], xamora: [5, 1, 5, 4, 2], giiiooo: [1, 5, 2, 1, 3], blackwill: [5, 1, 3, 5, 3],
 };
 // Fighters whose animation set isn't finished are shown on the grid but can't be picked.
-const LOCKED_CHARS = { xamora: 'HER ANIMATION SET IS NOT FINISHED YET: ONLY 13 OF ~70 SHEETS EXIST. SHE IS PLAYABLE IN TRAINING AS A PREVIEW, WITH STAND-IN POSES FOR EVERYTHING THAT IS MISSING.' };
+const LOCKED_CHARS = {};
 
 // ── per-fighter move lists, each split into two columns (left/right) ──
 const MOVELISTS = {

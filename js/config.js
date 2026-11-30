@@ -23,6 +23,10 @@ const CFG = {
     scanlineGap: 3,      // ...screen px between scanlines
   },
 
+  // Animation cadence (js/anim.js): every animation shows a new pose at most every POSE_TICKS
+  // logic frames, so dense video-rate sheets and sparse hand-picked ones step at the same rhythm.
+  ANIM: { POSE_TICKS: 3, LOOP_FPS_MAX: 12 },
+
   // Physics
   GRAVITY: 0.85,
 

@@ -326,6 +326,9 @@ def stabilise(frames, key, air, ref_band, stats, vmode=None, hmode=None):
     elif vmode == 'airfeet':
         for f in live:
             f.y = -f.img.shape[0]
+    elif vmode == 'exact':                          # placement is already true (generated air clips)
+        for f in live:
+            f.y = f.py
     else:
         floor = stats['floor0']                     # the character's hand-tuned floor level
         for f in live:
@@ -549,11 +552,13 @@ def bake_char(src_root, cid, chars, moves, out_dir, qa_dir, overrides):
         frames, sh, decim = extract_anim(src_root, char, key)
         if 'frames' in o:                            # explicit play list: drop / repeat / reorder steps
             frames = [frames[i] for i in o['frames'] if 0 <= i < len(frames)]
-        stabilise(frames, key, air, ref_band, stats, o.get('v'), o.get('h'))
-        if o.get('dx') or o.get('dy'):
+        vmode = o.get('v') or sh.get('v')            # a generated sheet may carry its own defaults
+        stabilise(frames, key, air, ref_band, stats, vmode, o.get('h') or ('prior' if vmode == 'exact' else None))
+        ddx, ddy = int(o.get('dx', 0)), int(o.get('dy', sh.get('dy', 0)))
+        if ddx or ddy:
             for f in {id(f): f for f in frames}.values():
                 if f.img is not None:
-                    f.x += int(o.get('dx', 0)); f.y += int(o.get('dy', 0))
+                    f.x += ddx; f.y += ddy
         sh = dict(sh)
         for k in ('fps', 'mode'):
             if k in o:

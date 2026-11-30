@@ -1,0 +1,59 @@
+{
+ "bg": "magenta",
+ "suffix": "Flat solid magenta chroma key background. Fixed locked-off side-view camera, no camera movement, no zoom, no cuts. The character stays exactly the same size and keeps the same pixel art style and outfit, sunglasses, grenade bandolier across his chest and machete. Feet stay on the same ground line. No shadows, no new objects, no text.",
+ "clips": {
+  "machete": {
+   "start": "idle:0",
+   "ox": 0.42,
+   "duration": 2,
+   "prompt": "2D pixel art fighting game sprite animation. The big man swings his machete in one wide, heavy horizontal chop toward the right at chest height, arm fully extended at the end of the swing, then pulls the blade back and returns to his starting stance."
+  },
+  "harpoon": {
+   "start": "idle:0",
+   "ox": 0.42,
+   "duration": 2,
+   "prompt": "2D pixel art fighting game sprite animation. The big man lunges one long step forward toward the right and chops his machete diagonally downward in front of him, the blade ending low near the ground, then steps back and returns to his starting stance."
+  },
+  "executioner": {
+   "start": "idle:0",
+   "ox": 0.42,
+   "duration": 3,
+   "prompt": "2D pixel art fighting game sprite animation. The big man grips his machete with both hands, heaves it high above his head, then smashes it straight down into the ground in front of him toward the right with tremendous force, then straightens up and returns to his starting stance."
+  }
+ },
+ "anims": {
+  "machete": {
+   "clip": "machete",
+   "from": 0.02,
+   "to": 1,
+   "frames": 9
+  },
+  "harpoonchop": {
+   "clip": "harpoon",
+   "pick": [
+    1,
+    7,
+    19,
+    22,
+    25,
+    31,
+    43,
+    48
+   ]
+  },
+  "executioner": {
+   "clip": "executioner",
+   "pick": [
+    1,
+    9,
+    17,
+    25,
+    33,
+    48,
+    56,
+    64,
+    72
+   ]
+  }
+ }
+}

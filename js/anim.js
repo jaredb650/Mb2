@@ -62,20 +62,15 @@ const Anim = (() => {
   const CHAR_FALLBACK = {
     vesper: { clinchknee: ['frontkick'] },          // no knee art: a short kick reads better than her knife stab
     brawler: { magiccombo: ['supercombo'] },        // his auto-combo is the same teleport-strike as the super combo
-    // XAMORA only has 13 finished sheets (locomotion + staff attacks). Everything else borrows
-    // from them so she can at least be previewed in training without a single placeholder body.
+    // XAMORA: locomotion, staff attacks and (generated) hit reactions are real art. The moves below
+    // still borrow the nearest staff animation until their own sheets are generated (tools/gen).
     xamora: {
       staffsweeplow: ['staffswing'], staffvert: ['staffrise'], cross: ['staffthrust'], sweep: ['staffslam'],
-      overhand: ['staffslam'], airpunch: ['staffswing'], jumpkick: ['staffthrust'], divekick: ['staffslam'],
+      airpunch: ['staffswing'], jumpkick: ['staffthrust'], divekick: ['staffslam'],
       jab: ['staffswing'], frontkick: ['staffthrust'], legkick: ['staffswing'], soccer: ['staffslam'],
       dashpunch: ['staffthrust'], dashkick: ['staffswing'], slidetackle: ['staffswing'], uppercut: ['staffrise'],
       clinchgrab: ['staffthrust'], throwgrab: ['staffthrust'], throwanim: ['staffrise'], superstart: ['staffrise@last'],
-      hitstun: ['backdash@first'], parried: ['backdash@first'], countered: ['backdash@first'], electrified: ['backdash@first'],
-      wallsplat: ['backdash@first'], clinched: ['backdash@first'], executed: ['backdash@first'], sawgrabbed: ['backdash@first'],
-      blockstun: ['crouch@last'], crumple: ['crouch@last'], gassed: ['crouch@last'], crumpled: ['crouch@last'],
-      launched: ['backdash@first~-30'], thrown: ['backdash@first~-30'], suplexed: ['backdash@first~-100'],
-      fallheavy: ['backdash@first~-55'], downed: ['backdash@first~-55'], gpmounted: ['backdash@first~-55'],
-      getup: ['crouch@rev'], kipup: ['crouch@rev'], backroll: ['crouch@last'], wakeuproll: ['crouch@last'],
+      backroll: ['getup'], wakeuproll: ['getup'], kipup: ['getup'], crumpled: ['crumple@last'],
     },
   };
 
@@ -106,6 +101,18 @@ const Anim = (() => {
 
   const clamp = (v, lo, hi) => v < lo ? lo : v > hi ? hi : v;
 
+  // ── ONE CADENCE ──────────────────────────────────────────────
+  // The sheets were made at wildly different rates: some are 3 hand-picked poses, some are
+  // 30 consecutive video frames. Played as-is, one move steps like a sprite and the next
+  // glides like footage. Every animation is therefore shown "on threes": a new pose at most
+  // every POSE_TICKS logic frames (20 poses/second), whatever the sheet contains. Dense
+  // sheets get evenly sub-sampled; sparse ones are unaffected. The one exception is an
+  // attack's CONTACT frame, which always lands exactly on its first active frame.
+  const POSE_TICKS = (CFG.ANIM && CFG.ANIM.POSE_TICKS) || 3;
+  const LOOP_FPS_MAX = (CFG.ANIM && CFG.ANIM.LOOP_FPS_MAX) || 12;   // idle-type loops never run faster than this
+  const q = t => t - (t % POSE_TICKS);
+  const loopFps = (a, dflt) => Math.min(a.fps || dflt, LOOP_FPS_MAX);
+
   // ── ATTACKS: phase-locked to frame data ──────────────────────
   function moveIndex(a, f, direct) {
     const mv = f.move, n = a.f.length;
@@ -123,7 +130,7 @@ const Anim = (() => {
       c0 = cm = c1 = clamp(Math.round((n - 1) * (S + 1) / Math.max(1, total)), 0, n - 1);
     }
     const airHeld = Act >= 900;                                 // active until landing
-    if (t <= S) return c0 === 0 ? 0 : Math.min(c0 - 1, Math.floor(t * c0 / (S + 1)));
+    if (t <= S) return c0 === 0 ? 0 : Math.min(c0 - 1, Math.floor(q(t) * c0 / (S + 1)));
     const k = t - S - 1;                                        // frames into the active window
     if (airHeld) {
       if (mv.multihit && c1 > c0) return c0 + (Math.floor(k * 18 / 60) % (c1 - c0 + 1));   // a grinding multi-hit dive keeps churning
@@ -143,7 +150,7 @@ const Anim = (() => {
     const r = t - total - 1;
     const rem = n - 1 - c1;
     if (rem <= 0) return n - 1;
-    return c1 + 1 + Math.min(rem - 1, Math.max(0, Math.floor(r * rem / R)));
+    return c1 + 1 + Math.min(rem - 1, Math.max(0, Math.floor(q(r) * rem / R)));
   }
 
   // ── timed states: art stretched over the state's real length ──
@@ -159,7 +166,7 @@ const Anim = (() => {
   function playMode(a, t, mode) {
     const n = a.f.length;
     if (n <= 1) return 0;
-    const ft = Math.floor(t * (a.fps || 12) / 60);
+    const ft = Math.floor(q(t) * loopFps(a, 12) / 60);
     if (mode === 'once') return Math.min(ft, n - 1);
     if (mode === 'boomerang') { const per = 2 * (n - 1), p = ((ft % per) + per) % per; return p < n ? p : per - p; }
     return ((ft % n) + n) % n;
@@ -239,7 +246,7 @@ const Anim = (() => {
       const natural = n * 60 / (r.a.fps || 30);
       const dur = Math.max(f.landFrames, Math.min(natural, f.landFrames > 8 ? f.landFrames : 13));
       v.landDur = dur;
-      return Math.min(n - 1, Math.floor(f.f * n / dur));
+      return Math.min(n - 1, Math.floor(q(f.f) * n / dur));
     }
 
     // 3) visual tails over idle (land settle / stand-up) — cut by any other state
@@ -282,7 +289,7 @@ const Anim = (() => {
     if (!r) return null;
     out.r = r;
     const a = r.a, n = a.f.length;
-    if (r.hold === 'rev') { const fit = FIT[st]; return n - 1 - Math.min(n - 1, Math.floor(f.f * n / Math.max(1, fit ? fit(f) : 14))); }
+    if (r.hold === 'rev') { const fit = FIT[st]; return n - 1 - Math.min(n - 1, Math.floor(q(f.f) * n / Math.max(1, fit ? fit(f) : 14))); }
     if (r.hold) return r.hold === 'last' ? n - 1 : 0;
 
     // 5) cinematics drive both bodies on the sequencer's clock
@@ -293,7 +300,7 @@ const Anim = (() => {
     }
 
     switch (st) {
-      case 'idle': return Math.floor(f.animClock * (a.fps || 10) / 60) % n;
+      case 'idle': return Math.floor(f.animClock * loopFps(a, 10) / 60) % n;
       case 'run': return Math.floor(f.animClock * (a.fps || 14) / 60) % n;
       case 'walk': return ((Math.floor(v.walk) % n) + n) % n;
       case 'crouch': return Math.min(n - 1, Math.floor(f.f * n / 7));          // snap down fast, then hold
@@ -331,7 +338,7 @@ const Anim = (() => {
       }
     }
     const fit = FIT[st];
-    if (fit) return Math.min(n - 1, Math.floor(f.f * n / Math.max(1, fit(f))));
+    if (fit) return Math.min(n - 1, Math.floor(q(f.f) * n / Math.max(1, fit(f))));
     return playMode(a, f.f, a.mode === 'syncMove' ? 'once' : (a.mode || 'loop'));
   }
 

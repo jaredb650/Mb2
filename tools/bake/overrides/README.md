@@ -14,7 +14,7 @@ from the original sheets + `prior.json` (the original game's hand-tuned sprite c
       "frames": [0, 1, 2, 2, 3],         // explicit play list of step indices: drop / repeat / reorder
       "exclude": [3], "order": [...],    // replace the prior's own frame selection; order entries may be
                                          // plain cell numbers or {cell, dx, dy, ds, flip}
-      "v": "ground|airfeet|prior",       // vertical anchoring (default by animation type). "airfeet" puts every
+      "v": "ground|airfeet|prior|exact",       // vertical anchoring (default by animation type). "airfeet" puts every
                                          // frame's lowest pixel on the feet line — pair it with "h": "feet"
                                          // if the sheet should still register its stance against idle
       "h": "feet|torso|prior",           // horizontal stabilisation (default by animation type)

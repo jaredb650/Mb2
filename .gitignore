@@ -4,3 +4,4 @@ node_modules/
 tools/dev/stage/out/
 *.log
 __pycache__/
+tools/gen/sheets/

@@ -1,0 +1,282 @@
+{
+ "bg": "green",
+ "suffix": "Flat solid green chroma key background. Fixed locked-off side-view camera, no camera movement, no zoom, no cuts. The character stays exactly the same size and keeps the same pixel art style, outfit and staff. No shadows, no new objects, no text.",
+ "clips": {
+  "hit": {
+   "start": "idle:0",
+   "duration": 2,
+   "prompt": "2D pixel art fighting game sprite animation. The woman is punched hard in the face: her head and upper body snap backward away from the right side, she staggers half a step back in pain, then recovers back to her starting fighting stance. Feet stay on the same ground line."
+  },
+  "fall": {
+   "start": "idle:0",
+   "duration": 3,
+   "prompt": "2D pixel art fighting game sprite animation. The woman is knocked out by a heavy blow: her knees buckle and she collapses backward to the left, falling flat onto her back on the ground, and lies still on the floor, head to the left, feet to the right. She lands on the same ground line her feet started on."
+  },
+  "block": {
+   "start": "idle:0",
+   "duration": 2,
+   "prompt": "2D pixel art fighting game sprite animation. The woman raises her staff horizontally in front of her body with both hands in a defensive block, braces as a hit lands on the staff, and holds the guard. Feet stay planted on the same ground line."
+  },
+  "parried": {
+   "start": "idle:0",
+   "duration": 2,
+   "prompt": "2D pixel art fighting game sprite animation. The woman's attack is deflected: she is thrown off balance and staggers backward to the left with her arms and staff flung wide open, wobbling, chest exposed, then regains her footing. Feet stay on the same ground line."
+  },
+  "smite": {
+   "start": "idle:0",
+   "duration": 2,
+   "prompt": "2D pixel art fighting game sprite animation. The woman raises her free hand high above her head, then swings it sharply down to point forward toward the right, commanding a lightning strike, her staff held at her side, then returns to her starting stance. Feet stay planted on the same ground line."
+  },
+  "launched": {
+   "start": "idle:0",
+   "duration": 3,
+   "prompt": "2D pixel art fighting game sprite animation. The woman is blasted off her feet by an explosion: she is thrown up into the air and tumbles backward in a slow backward somersault, body horizontal, limbs and hair flailing, staying airborne in the middle of the frame the whole time."
+  },
+  "crumple": {
+   "start": "idle:0",
+   "duration": 2,
+   "prompt": "2D pixel art fighting game sprite animation. The woman is punched hard in the stomach: she doubles over forward clutching her belly with one arm, knees bending, gasping in pain, and stays hunched over. Feet stay on the same ground line."
+  },
+  "gassed": {
+   "start": "idle:0",
+   "duration": 3,
+   "prompt": "2D pixel art fighting game sprite animation. The woman is completely exhausted: she slumps forward, leaning on her staff with both hands, shoulders heaving as she pants heavily, head hanging down. She stays in place breathing hard. Feet stay planted on the same ground line."
+  },
+  "wallsplat": {
+   "start": "idle:0",
+   "duration": 3,
+   "prompt": "2D pixel art fighting game sprite animation. The woman is slammed backward against an invisible wall directly behind her on the left: her back hits flat, arms and legs spread out, head snapped back, and she hangs pinned there stunned, then slowly slides down a little. No wall is drawn."
+  },
+  "electrified": {
+   "start": "idle:0",
+   "duration": 2,
+   "prompt": "2D pixel art fighting game sprite animation. The woman is electrocuted: her whole body goes rigid and convulses violently on the spot, arms and legs spread stiff, head thrown back, shaking, with small blue-white lightning arcs crackling over her body. Feet stay on the same ground line."
+  },
+  "lowsweep": {
+   "start": "idle:0",
+   "ox": 0.42,
+   "duration": 2,
+   "prompt": "2D pixel art fighting game sprite animation. The woman crouches low and sweeps her long staff in one fast low horizontal arc along the ground toward the right, at ankle height, then returns to her starting stance. Feet stay on the same ground line."
+  },
+  "skypillar": {
+   "start": "idle:0",
+   "duration": 2,
+   "prompt": "2D pixel art fighting game sprite animation. The woman plants her feet and thrusts her staff straight up vertically above her head with both hands, the staff pointing directly at the sky, holds it there for a moment, then returns to her starting stance. Feet stay planted on the same ground line."
+  },
+  "cast": {
+   "start": "idle:0",
+   "duration": 2,
+   "prompt": "2D pixel art fighting game sprite animation. The woman thrusts her open palm straight forward toward the right at chest height in a spell-casting gesture, holding her staff back in her other hand, a small burst of white-blue magic flashing at her palm, then returns to her starting stance. Feet stay planted on the same ground line."
+  },
+  "groundcast": {
+   "start": "idle:0",
+   "duration": 3,
+   "prompt": "2D pixel art fighting game sprite animation. The woman drops to one knee and slams the lower end of her staff straight down into the ground in front of her with both hands, a small burst of light where it strikes the ground, then stands back up into her starting stance. She stays on the same ground line."
+  },
+  "wrath": {
+   "start": "idle:0",
+   "duration": 3,
+   "prompt": "2D pixel art fighting game sprite animation. The woman lifts her staff high above her head with both hands and holds it there triumphantly, looking up at the sky, her hair and skirt blowing upward as holy golden light gathers at the top of the staff. Feet stay planted on the same ground line."
+  },
+  "airswing": {
+   "start": "air:2",
+   "lift": 150,
+   "duration": 2,
+   "prompt": "2D pixel art fighting game sprite animation. The woman is in mid-air, jumping. While airborne she swings her long staff in one wide horizontal arc in front of her toward the right, then tucks back into her jumping pose. She stays airborne in the same place in the frame the whole time, never landing."
+  },
+  "airplunge": {
+   "start": "air:2",
+   "lift": 170,
+   "duration": 2,
+   "prompt": "2D pixel art fighting game sprite animation. The woman is in mid-air, jumping. While airborne she flips her staff to point straight down beneath her and drives it downward with both hands in a plunging attack, holding that diving pose. She stays airborne in the same place in the frame the whole time, never landing."
+  },
+  "aircast": {
+   "start": "air:2",
+   "lift": 150,
+   "duration": 2,
+   "prompt": "2D pixel art fighting game sprite animation. The woman is in mid-air, jumping. While airborne she points her open palm diagonally down toward the lower right and casts a small glowing white-blue orb of magic from her hand, then tucks back into her jumping pose. She stays airborne in the same place in the frame the whole time, never landing."
+  }
+ },
+ "anims": {
+  "hitstun": {
+   "clip": "hit",
+   "from": 0,
+   "to": 0.45,
+   "frames": 6,
+   "skip": 2
+  },
+  "blockstun": {
+   "clip": "block",
+   "from": 0.55,
+   "to": 1,
+   "frames": 5
+  },
+  "fallheavy": {
+   "clip": "fall",
+   "from": 0.08,
+   "to": 0.6,
+   "frames": 8
+  },
+  "downed": {
+   "clip": "fall",
+   "pick": [
+    50,
+    72
+   ],
+   "mode": "loop",
+   "fps": 2
+  },
+  "getup": {
+   "clip": "fall",
+   "from": 0.05,
+   "to": 0.6,
+   "frames": 8,
+   "reverse": true
+  },
+  "parried": {
+   "clip": "parried",
+   "pick": [
+    20,
+    24,
+    28,
+    34,
+    41,
+    47
+   ]
+  },
+  "overhand": {
+   "clip": "smite",
+   "from": 0.08,
+   "to": 1,
+   "frames": 9
+  },
+  "launched": {
+   "clip": "launched",
+   "pick": [
+    52,
+    56,
+    60,
+    64,
+    68,
+    72
+   ],
+   "mode": "loop",
+   "fps": 10
+  },
+  "crumple": {
+   "clip": "crumple",
+   "pick": [
+    6,
+    10,
+    14,
+    20,
+    28,
+    40
+   ]
+  },
+  "gassed": {
+   "clip": "gassed",
+   "pick": [
+    18,
+    27,
+    36,
+    45,
+    54
+   ],
+   "mode": "boomerang",
+   "fps": 5
+  },
+  "wallsplat": {
+   "clip": "wallsplat",
+   "pick": [
+    13,
+    18,
+    27,
+    40,
+    56,
+    72
+   ]
+  },
+  "electrified": {
+   "clip": "electrified",
+   "pick": [
+    12,
+    18,
+    24,
+    30,
+    36,
+    42
+   ],
+   "mode": "loop",
+   "fps": 12
+  },
+  "staffsweeplow": {
+   "clip": "lowsweep",
+   "from": 0.04,
+   "to": 1,
+   "frames": 9
+  },
+  "staffvert": {
+   "clip": "skypillar",
+   "pick": [
+    3,
+    6,
+    9,
+    12,
+    18,
+    24,
+    36,
+    12,
+    6,
+    2
+   ]
+  },
+  "cross": {
+   "clip": "cast",
+   "from": 0.04,
+   "to": 1,
+   "frames": 9
+  },
+  "sweep": {
+   "clip": "groundcast",
+   "from": 0.04,
+   "to": 1,
+   "frames": 10
+  },
+  "superstart": {
+   "clip": "wrath",
+   "from": 0.04,
+   "to": 1,
+   "frames": 8
+  },
+  "airpunch": {
+   "clip": "airswing",
+   "from": 0.0,
+   "to": 0.75,
+   "frames": 8
+  },
+  "divekick": {
+   "clip": "airplunge",
+   "pick": [
+    2,
+    6,
+    10,
+    14,
+    18,
+    26,
+    40
+   ]
+  },
+  "jumpkick": {
+   "clip": "aircast",
+   "pick": [
+    2,
+    5,
+    8,
+    11,
+    13,
+    15
+   ]
+  }
+ }
+}

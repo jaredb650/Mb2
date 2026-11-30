@@ -1,0 +1,25 @@
+{
+  "sheets": {
+    "launched": {
+      "v": "airfeet"
+    },
+    "wallsplat": {
+      "v": "ground",
+      "h": "prior"
+    },
+    "sweep": {
+      "sync": {
+        "tremor": [
+          4,
+          5,
+          6
+        ],
+        "lantern": [
+          4,
+          5,
+          6
+        ]
+      }
+    }
+  }
+}

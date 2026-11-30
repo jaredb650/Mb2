@@ -40,6 +40,8 @@ controller phase-locks every attack to its frame data: wind-up across startup, t
 held through the active window (and through hit-stop), follow-through across the recovery the
 move actually has — including the shortened recovery of a hit-confirm. Timed states stretch
 across their real duration; idle/walk/run never restart mid-cycle; landings and stand-ups blend.
+Every animation steps at one shared cadence (a new pose at most every 3 frames), so sheets made
+from 30 video frames and sheets made from 3 hand-picked poses move with the same rhythm.
 
 **Impact you can see.** The hit flash, hit-stop vibration and invulnerability flicker only ever
 existed for the old placeholder bodies. Sprites now get all of it, plus a guard pose that comes
@@ -96,12 +98,11 @@ Training keys: `1` dummy stands · `2` dummy blocks · `3` dummy fights back · 
 | **ANDROMEDA** | gun-kata assassin | knife rekkas into point-blank gunfire, air dash, double and wall jump |
 | **GIIIOOO** | street boxer | fastest hands in the game, triple air strings, the weave, an install super |
 | **BLACKWILL** | heavy grappler | machete rekkas, armor, grenades and molotovs, a chainsaw command grab |
-| **XAMORA** | winged staff zoner | *preview only* — see below |
+| **XAMORA** | winged staff zoner | long staff pokes, traps and orbs, a command grab, glide, a meteor-storm super |
 
-**Xamora is not finished.** Only 13 of her ~70 animation sheets exist in the source art (movement
-and staff attacks; no hit reactions, knockdowns or throws). Her full kit is in the engine and she
-can be picked in Training, where the missing animations borrow from the 13 that exist — but she
-is locked out of the other modes until her art is.
+Xamora shipped in the original with 13 of ~70 animations. Her hit reactions, knockdown, get-up,
+casts and air attacks were generated with `tools/gen` (see below); a few rarely-seen moves
+(dash attacks, throws) still borrow her other staff animations.
 
 ## Project layout
 
@@ -131,6 +132,7 @@ js/
 assets/atlas/         baked sprites (generated — do not edit by hand)
 assets/sfx/           sound effects
 tools/bake/           the sprite pipeline
+tools/gen/            generate new animations with an image-to-video model
 tools/sim/            headless logic simulator (CPU vs CPU, invariant checks)
 tools/dev/            headless-browser capture tools (contact sheets, soak test)
 ```
@@ -149,6 +151,19 @@ Needs Python 3 with Pillow and NumPy. Fixes go in `tools/bake/overrides/<char>.j
 (format: `tools/bake/overrides/README.md`). To add a new animation sheet, add it to
 `tools/bake/prior.json` under the character (`src`, grid, `scale`, frame list) and re-bake — the
 bake aligns it, and the animation controller picks it up by key.
+
+## Generating new animations
+
+`tools/gen/gen.py` makes a new animation with an image-to-video model, starting from the
+character's own baked sprite so the result needs no hand-scaling or alignment, and registers it
+for the bake. Describe the clip in `tools/gen/jobs/<char>.json`, then:
+
+```bash
+FAL_KEY=… python3 tools/gen/gen.py run xamora        # generate missing clips (fal.ai), cut frames
+python3 tools/bake/bake.py --src ../MindlessBrawler --char xamora
+```
+
+Details, costs and prompting notes: `tools/gen/README.md`.
 
 ## Verifying changes
 

@@ -1,63 +1,311 @@
 {
   "sheets": {
-    "idle": { "from": { "key": "machete", "frames": [0], "bob": [0, 0, 1, 1, 2, 2, 1, 1], "split": 0.45 }, "fps": 7, "mode": "loop" },
-
-    "crouch": { "scaleMul": 0.955 },
-    "walk": { "scaleMul": 1.06 },
-    "run": { "scaleMul": 0.94, "fps": 11 },
-    "prejump": { "scaleMul": 1.10, "exclude": [] },
-    "air": { "scaleMul": 1.10 },
-    "land": { "scaleMul": 1.15 },
-
-    "blockstun": { "scaleMul": 1.08 },
-    "hitstun": { "scaleMul": 1.10 },
-    "crumpled": { "scaleMul": 1.05 },
-    "gassed": { "scaleMul": 1.07 },
-    "electrified": { "scaleMul": 1.11 },
-    "wallsplat": { "dy": 13 },
-    "fallheavy": { "scaleMul": 1.07 },
-    "getup": { "scaleMul": 1.04 },
-    "kipup": { "dx": 17 },
-    "backroll": { "scaleMul": 1.07 },
-    "wakeuproll": { "scaleMul": 1.11, "dx": 7 },
-
-    "thrown": { "scaleMul": 1.18, "dy": 15 },
-    "suplexed": { "dy": 13 },
-    "gpmounted": { "dy": -7 },
-    "executed": { "dy": 13 },
-
-    "throwgrab": { "scaleMul": 1.09 },
-    "clinch": { "scaleMul": 1.05 },
-    "clinchgrab": { "scaleMul": 1.05 },
-    "throwanim": { "scaleMul": 1.12 },
-    "suplexthrow": { "scaleMul": 0.94 },
-    "gpmount": { "scaleMul": 1.07 },
-    "superstart": { "scaleMul": 1.11 },
-
-    "machete2": { "scaleMul": 1.10, "sync": { "machete2": [1, 1, 1] } },
-    "cleave": { "scaleMul": 1.05 },
-    "harpoonchop": { "sync": { "harpoonchop": [2, 2, 3] } },
-    "ripperupper": { "scaleMul": 1.10, "sync": { "ripperupper": [3, 4, 5] } },
-    "gutslash": { "scaleMul": 0.95, "sync": { "gutslash": [3, 3, 4] } },
-    "executioner": { "sync": { "executioner": [3, 3, 3] } },
-    "boot": { "sync": { "boot": [2, 2, 3] } },
-    "sawswing": { "v": "prior", "dy": 2, "sync": { "sawswing": [4, 5, 6] } },
-    "grenadetoss": { "order": [0, 1, 3, 4, 4, 4, 5, 5], "sync": { "grenadetoss": [2, 2, 4] } },
-    "molotovtoss": { "scaleMul": 1.05, "order": [0, 1, 2, 3, 3, 3, 5, 5], "sync": { "molotovtoss": [3, 3, 4] } },
-    "curbstomp": { "scaleMul": 1.07, "sync": { "curbstomp": [2, 2, 3] } },
-    "runcleave": {
-      "order": [0, { "cell": 1, "dx": 112 }, 3, 4, 5, 6, 7, 7],
-      "sync": { "runcleave": [2, 2, 3] }
+    "idle": {
+      "from": {
+        "key": "machete",
+        "frames": [
+          0
+        ],
+        "bob": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1
+        ],
+        "split": 0.45
+      },
+      "fps": 7,
+      "mode": "loop"
     },
-    "runtackle": { "sync": { "runtackle": [2, 2, 3] } },
-
-    "airmachete": { "scaleMul": 0.93 },
-    "horizonchop": { "scaleMul": 0.91, "sync": { "horizonchop": [2, 3, 3] } },
-    "skycleave": { "scaleMul": 0.89 },
-    "gravedigger": { "sync": { "gravedigger": [3, 4, 4] } },
-    "bodysplash": { "scaleMul": 1.07, "sync": { "bodysplash": [2, 3, 3] } },
-    "dropkick": { "v": "prior", "dy": 14, "sync": { "dropkick": [2, 3, 3] } },
-    "sawplunge": { "scaleMul": 1.07, "sync": { "sawplunge": [3, 7, 7] } },
-    "airfrag": { "sync": { "airfrag": [3, 3, 3] } }
+    "crouch": {
+      "scaleMul": 0.955
+    },
+    "walk": {
+      "scaleMul": 1.06
+    },
+    "run": {
+      "scaleMul": 0.94,
+      "fps": 11
+    },
+    "prejump": {
+      "scaleMul": 1.1,
+      "exclude": []
+    },
+    "air": {
+      "scaleMul": 1.1
+    },
+    "land": {
+      "scaleMul": 1.15
+    },
+    "blockstun": {
+      "scaleMul": 1.08
+    },
+    "hitstun": {
+      "scaleMul": 1.1
+    },
+    "crumpled": {
+      "scaleMul": 1.05
+    },
+    "gassed": {
+      "scaleMul": 1.07
+    },
+    "electrified": {
+      "scaleMul": 1.11
+    },
+    "wallsplat": {
+      "dy": 13
+    },
+    "fallheavy": {
+      "scaleMul": 1.07
+    },
+    "getup": {
+      "scaleMul": 1.04
+    },
+    "kipup": {
+      "dx": 17
+    },
+    "backroll": {
+      "scaleMul": 1.07
+    },
+    "wakeuproll": {
+      "scaleMul": 1.11,
+      "dx": 7
+    },
+    "thrown": {
+      "scaleMul": 1.18,
+      "dy": 15
+    },
+    "suplexed": {
+      "dy": 13
+    },
+    "gpmounted": {
+      "dy": -7
+    },
+    "executed": {
+      "dy": 13
+    },
+    "throwgrab": {
+      "scaleMul": 1.09
+    },
+    "clinch": {
+      "scaleMul": 1.05
+    },
+    "clinchgrab": {
+      "scaleMul": 1.05
+    },
+    "throwanim": {
+      "scaleMul": 1.12
+    },
+    "suplexthrow": {
+      "scaleMul": 0.94
+    },
+    "gpmount": {
+      "scaleMul": 1.07
+    },
+    "superstart": {
+      "scaleMul": 1.11
+    },
+    "machete2": {
+      "scaleMul": 1.1,
+      "sync": {
+        "machete2": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "cleave": {
+      "scaleMul": 1.05
+    },
+    "ripperupper": {
+      "scaleMul": 1.1,
+      "sync": {
+        "ripperupper": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "gutslash": {
+      "scaleMul": 0.95,
+      "sync": {
+        "gutslash": [
+          3,
+          3,
+          4
+        ]
+      }
+    },
+    "boot": {
+      "sync": {
+        "boot": [
+          2,
+          2,
+          3
+        ]
+      }
+    },
+    "sawswing": {
+      "v": "prior",
+      "dy": 2,
+      "sync": {
+        "sawswing": [
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "grenadetoss": {
+      "order": [
+        0,
+        1,
+        3,
+        4,
+        4,
+        4,
+        5,
+        5
+      ],
+      "sync": {
+        "grenadetoss": [
+          2,
+          2,
+          4
+        ]
+      }
+    },
+    "molotovtoss": {
+      "scaleMul": 1.05,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        3,
+        3,
+        5,
+        5
+      ],
+      "sync": {
+        "molotovtoss": [
+          3,
+          3,
+          4
+        ]
+      }
+    },
+    "curbstomp": {
+      "scaleMul": 1.07,
+      "sync": {
+        "curbstomp": [
+          2,
+          2,
+          3
+        ]
+      }
+    },
+    "runcleave": {
+      "order": [
+        0,
+        {
+          "cell": 1,
+          "dx": 112
+        },
+        3,
+        4,
+        5,
+        6,
+        7,
+        7
+      ],
+      "sync": {
+        "runcleave": [
+          2,
+          2,
+          3
+        ]
+      }
+    },
+    "runtackle": {
+      "sync": {
+        "runtackle": [
+          2,
+          2,
+          3
+        ]
+      }
+    },
+    "airmachete": {
+      "scaleMul": 0.93
+    },
+    "horizonchop": {
+      "scaleMul": 0.91,
+      "sync": {
+        "horizonchop": [
+          2,
+          3,
+          3
+        ]
+      }
+    },
+    "skycleave": {
+      "scaleMul": 0.89
+    },
+    "gravedigger": {
+      "sync": {
+        "gravedigger": [
+          3,
+          4,
+          4
+        ]
+      }
+    },
+    "bodysplash": {
+      "scaleMul": 1.07,
+      "sync": {
+        "bodysplash": [
+          2,
+          3,
+          3
+        ]
+      }
+    },
+    "dropkick": {
+      "v": "prior",
+      "dy": 14,
+      "sync": {
+        "dropkick": [
+          2,
+          3,
+          3
+        ]
+      }
+    },
+    "sawplunge": {
+      "scaleMul": 1.07,
+      "sync": {
+        "sawplunge": [
+          3,
+          7,
+          7
+        ]
+      }
+    },
+    "airfrag": {
+      "sync": {
+        "airfrag": [
+          3,
+          3,
+          3
+        ]
+      }
+    }
   }
 }

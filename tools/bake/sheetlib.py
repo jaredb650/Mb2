@@ -13,19 +13,32 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 _sheet_cache = {}
 
 
+GEN_SHEETS = os.path.abspath(os.path.join(HERE, '..', 'gen', 'sheets'))
+
+
 def load_prior():
+    """The original game's sprite config, with generated animations (tools/gen → gen.json) merged
+    over it. A gen.json entry replaces the prior's sheet for that key."""
     with open(os.path.join(HERE, 'prior.json')) as f:
-        return json.load(f)['characters']
+        chars = json.load(f)['characters']
+    gp = os.path.join(HERE, 'gen.json')
+    if os.path.exists(gp):
+        with open(gp) as f:
+            for cid, sheets in json.load(f).items():
+                chars.setdefault(cid, {'global': {}, 'sheets': {}})['sheets'].update(sheets)
+    return chars
 
 
 def load_sheet(src_root, rel):
     """RGBA float-free uint8 array of a source sheet, green-screen keyed."""
-    key = os.path.join(src_root, rel)
+    # 'gen:<char>/<key>.png' = a sheet made by tools/gen, kept in THIS repo (already cut out)
+    key = os.path.join(GEN_SHEETS, rel[4:]) if rel.startswith('gen:') else os.path.join(src_root, rel)
     if key in _sheet_cache:
         return _sheet_cache[key]
     im = Image.open(key).convert('RGBA')
     a = np.asarray(im).copy()
-    a = chroma_key(a)
+    if not rel.startswith('gen:'):
+        a = chroma_key(a)
     _sheet_cache[key] = a
     if len(_sheet_cache) > 6:   # sheets are big; keep the cache small
         _sheet_cache.pop(next(iter(_sheet_cache)))
