@@ -51,6 +51,9 @@ least; a lifting heel leaves the toe where it was) and slides the cel so that fo
 Small moves are cancelled in full, large ones are left alone as real steps, with a fade between
 (`lockSoft` 6 / `lockHard` 14 px). Cycles and tumbles take `"footlock": "y"` (seat on the ground
 only); `"footlock": false` turns it off for a sheet. The corrections are printed per sheet.
+It also puts every cel's lowest body point on the floor line, however far off the model drew it
+(it sometimes erases the line and floats the figure — Spear Rush hung 35 px up). Sheets where she
+really leaves the ground (hops, falls, rolls) take `"ground": "near"`, which only snaps small gaps.
 
 **Trace sheets (video motion, image-model drawing).** Video clips move well but draw badly (a staff
 that turns into a glaive). A sheet with `"trace": "xamora:staffspin"` and `"traceFrames": [0, 1, …]`

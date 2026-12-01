@@ -69,18 +69,28 @@ const WeaponFx = (() => {
     const key = mv ? f.moveName : null;
     const fresh = v.lastF == null || f.f < v.lastF;      // the state clock went back: a new move, even if it has the same name
     v.frame = game.frame; v.sock = s; v.key = key; v.lastF = f.f;
-    if (!S || game.hitstop > 0 || game.superFreeze > 0) return s;
+    if (!S) return s;
 
     const E = el(mv && mv.element ? mv.element : S.element);
     const swinging = mv && f.f <= mv.startup + Math.min(mv.active, 40) + W().TRAIL_AFTER;
 
     // ── swing trail: fill the gap the far end jumped across
     if (s && prev && key && key === prevKey && !fresh && swinging) {
-      const d = Math.hypot(s.fx - prev.fx, s.fy - prev.fy);
-      if (d >= W().TRAIL_MIN && d <= W().TRAIL_MAX) {
-        ribbons.push({ a0x: prev.nx, a0y: prev.ny, a1x: prev.fx, a1y: prev.fy, b0x: s.nx, b0y: s.ny, b1x: s.fx, b1y: s.fy, born: game.frame, el: E, strong: !!(mv && mv.element) });
+      // Which end is "far" is decided per frame (the end further from the body), so it can swap
+      // between two cels. Follow the SAME physical end: take whichever pairing moved less.
+      let p = prev;
+      if (Math.hypot(s.fx - prev.nx, s.fy - prev.ny) + Math.hypot(s.nx - prev.fx, s.ny - prev.fy) <
+          Math.hypot(s.fx - prev.fx, s.fy - prev.fy) + Math.hypot(s.nx - prev.nx, s.ny - prev.ny)) p = { fx: prev.nx, fy: prev.ny, nx: prev.fx, ny: prev.fy };
+      const d = Math.hypot(s.fx - p.fx, s.fy - p.fy);
+      let turn = Math.atan2(s.fy - s.ny, s.fx - s.nx) - Math.atan2(p.fy - p.ny, p.fx - p.nx);
+      while (turn > Math.PI) turn -= 2 * Math.PI; while (turn < -Math.PI) turn += 2 * Math.PI;
+      // a SWING turns the weapon; a thrust only slides it along itself and gets no fan
+      if (d >= W().TRAIL_MIN && d <= W().TRAIL_MAX && Math.abs(turn) >= W().TRAIL_TURN) {
+        ribbons.push({ a0x: p.nx, a0y: p.ny, a1x: p.fx, a1y: p.fy, b0x: s.nx, b0y: s.ny, b1x: s.fx, b1y: s.fy, born: game.frame, el: E, strong: !!(mv && mv.element) });
       }
     }
+
+    if (game.hitstop > 0 || game.superFreeze > 0) return s;     // frozen: nothing new gathers, but the swing above still lands its trail
 
     // ── element aura: the weapon is charged while the move winds up and swings
     if (s && mv && mv.element && swinging) {
@@ -115,19 +125,37 @@ const WeaponFx = (() => {
     return s;
   }
 
-  // a chunky ring: blocks stepped round a circle (flat = squashed onto the floor)
-  function ring(ctx, x, y, r, color, alpha, flat, gapEvery, spin) {
-    const q = FX_PX * 2, n = Math.max(8, Math.round(2 * Math.PI * r / q));
+  // a ring in the game's own FX language (see drawShockwaves): a broken circle of chunky blocks
+  // that shrink as it fades — never a thin continuous line. flat = squashed onto the floor.
+  function ring(ctx, x, y, r, color, alpha, flat, size, turn, n) {
+    n = n || Math.max(8, Math.min(26, Math.round(r / 3.2)));
     for (let i = 0; i < n; i++) {
-      if (gapEvery && ((i + spin) % gapEvery) === 0) continue;
-      const a = i / n * Math.PI * 2;
-      fxBlock(ctx, x + Math.cos(a) * r, y + Math.sin(a) * r * (flat ? 0.28 : 1), q, color, alpha, null, q);
+      const a = (i / n) * Math.PI * 2 + (turn || 0);
+      fxBlock(ctx, x + Math.cos(a) * r, y + Math.sin(a) * r * (flat ? 0.28 : 1), size, color, alpha);
     }
   }
+  // a solid pixel disc on the q grid (rows of rects — no anti-aliased arcs anywhere in here)
+  function disc(ctx, cx, cy, r, color, q) {
+    q = q || FX_PX * 2;
+    const x0 = Math.round(cx / q) * q, y0 = Math.round(cy / q) * q;
+    ctx.fillStyle = color;
+    for (let y = -r; y <= r; y += q) {
+      const hw = Math.floor(Math.sqrt(Math.max(0, r * r - y * y)) / q) * q;
+      if (hw > 0) ctx.fillRect(x0 - hw, y0 + y, hw * 2, q);
+    }
+  }
+  // a four-point pixel star (the twinkle on anything holy)
+  function star(ctx, cx, cy, arm, color, q) {
+    q = q || FX_PX * 2;
+    const x0 = Math.round(cx / q) * q, y0 = Math.round(cy / q) * q;
+    ctx.fillStyle = color;
+    ctx.fillRect(x0 - arm, y0 - q / 2, arm * 2, q);
+    ctx.fillRect(x0 - q / 2, y0 - arm, q, arm * 2);
+  }
 
-  function drawRibbon(ctx, R, age) {
+  function drawRibbon(ctx, R, age, under) {
     const life = W().TRAIL_LIFE, k = age / life;
-    const alpha = fxStepA(1 - k) * (R.strong ? 0.8 : 0.5);
+    const alpha = fxStepA(1 - k) * (under ? 0.45 : (R.strong ? 0.8 : 0.5));
     const inner = Math.min(0.97, W().TRAIL_INNER + (1 - W().TRAIL_INNER) * k);       // thins toward the tip as it fades
     // rotate about the near end: interpolate the shaft's angle and length between the two cels
     const a0 = Math.atan2(R.a1y - R.a0y, R.a1x - R.a0x), a1 = Math.atan2(R.b1y - R.b0y, R.b1x - R.b0x);
@@ -145,7 +173,7 @@ const WeaponFx = (() => {
       const rs = Math.max(1, Math.ceil(len * (1 - inner) / q));
       for (let j = 0; j <= rs; j++) {
         const u = inner + (1 - inner) * (j / rs), d = len * u;
-        fxBlock(ctx, px + c * d, py + s * d, q, j >= rs - 1 ? R.el.core : (u > 0.8 ? R.el.mid : R.el.dark), alpha * (0.45 + 0.55 * t), null, q);
+        fxBlock(ctx, px + c * d, py + s * d, q, under ? R.el.dark : (j >= rs - 1 ? R.el.core : (u > 0.8 ? R.el.mid : R.el.dark)), alpha * (0.45 + 0.55 * t), null, q);
       }
     }
   }
@@ -181,18 +209,32 @@ const WeaponFx = (() => {
       if (game.frame % 3 === 0) bolt(ctx, s.fx, s.fy, s.fx + rnd(-26, 26), s.fy + rnd(-26, 26), ELEMENTS.shock, game.frame);
     }
     const c = v.cast;
-    if (c) {                                                 // the gathering glyph: two counter-turning broken rings
-      const r = c.r * (0.35 + 0.65 * c.t), spin = game.frame >> 1;
-      ring(ctx, c.x, c.y, r, c.el.mid, 0.9, c.flat, 4, spin);
-      ring(ctx, c.x, c.y, r * 0.6, c.el.core, 0.9, c.flat, 3, -spin + 1000);
-      fxBlock(ctx, c.x, c.y, FX_PX * (2 + Math.round(c.t * 3)), c.el.core, 0.9, null, FX_PX);
+    if (c) {                                                 // the gathering glyph: motes orbiting IN, a core that swells
+      const r = c.r * (1.15 - 0.75 * c.t), turn = game.frame * 0.22;
+      ring(ctx, c.x, c.y, r, c.el.mid, 0.9, c.flat, 4 + c.t * 3, turn, 8);
+      ring(ctx, c.x, c.y, r * 0.55, c.el.core, 0.9, c.flat, 3 + c.t * 2, -turn * 1.4, 4);
+      disc(ctx, c.x, c.y, FX_PX * (1 + Math.round(c.t * 3)), c.el.mid);
+      star(ctx, c.x, c.y, FX_PX * (2 + Math.round(c.t * 6)), c.el.core);
     }
     ctx.restore();
   }
 
   // shared pieces (not per fighter): ribbons and released casts
+  let lastFrame = -1;
   function drawWorld(ctx, game) {
+    // A big hit freezes the game; the swing that caused it must hang in the air with it, not
+    // fade out behind the freeze. So trails and rings do not age while the game is frozen.
+    if (lastFrame >= 0 && game.frame > lastFrame && (game.hitstop > 0 || game.koFreeze > 0 || game.superFreeze > 0)) {
+      const d = game.frame - lastFrame;
+      for (const r of ribbons) r.born += d;
+      for (const g of glyphs) g.born += d;
+    }
+    lastFrame = game.frame;
     ctx.save();
+    for (const r of ribbons) {                               // a dark under-layer first: additive light vanishes on a white impact flash
+      const age = game.frame - r.born;
+      if (age >= 0 && age <= W().TRAIL_LIFE) drawRibbon(ctx, r, age, true);
+    }
     ctx.globalCompositeOperation = 'lighter';
     for (let i = ribbons.length - 1; i >= 0; i--) {
       const age = game.frame - ribbons[i].born;
@@ -202,9 +244,10 @@ const WeaponFx = (() => {
     for (let i = glyphs.length - 1; i >= 0; i--) {
       const g = glyphs[i], age = game.frame - g.born, life = W().CAST_RING;
       if (age > life || age < 0) { glyphs.splice(i, 1); continue; }
-      const k = age / life;
-      ring(ctx, g.x, g.y, g.r * (1 + k * 1.6), g.el.core, fxStepA(1 - k), g.flat, 0, 0);
-      if (k < 0.6) ring(ctx, g.x, g.y, g.r * (0.6 + k * 1.2), g.el.mid, fxStepA(1 - k) * 0.8, g.flat, 0, 0);
+      const k = age / life, e = 1 - (1 - k) * (1 - k);          // bursts fast, then slows
+      ring(ctx, g.x, g.y, g.r * (0.5 + e * 1.6), g.el.mid, (1 - k) * 0.9, g.flat, 3 + (1 - k) * 4);
+      if (k < 0.7) ring(ctx, g.x, g.y, g.r * (0.3 + e * 1.1), g.el.core, (1 - k) * 0.9, g.flat, 3 + (1 - k) * 3, 0.4);
+      if (k < 0.35) star(ctx, g.x, g.y, FX_PX * Math.round(10 * (1 - k / 0.35)), g.el.core);
     }
     ctx.restore();
   }
@@ -220,7 +263,90 @@ const WeaponFx = (() => {
     glyphs.push({ x, y, r: heavy ? 22 : 14, born: (typeof game !== 'undefined' && game.frame) || 0, el: E, flat: false });
   }
 
-  function clear() { ribbons.length = 0; glyphs.length = 0; }
+  // ── SPELL PROJECTILES ──────────────────────────────────────────────────────────────
+  // Her spells, drawn as pixel art in their element (render.js used to draw every one as the same
+  // soft vector orb). A projectile also EMERGES from where she cast it: logic spawns it in its
+  // lane as before, and for its first SPELL_JOIN ticks the picture slides from the cast point
+  // into that lane. View only — the hitbox never moves.
+  const SPELL = { vacuum: 'arcane', wisp: 'light', lantern: 'light', tremor: 'earth', shockwave: 'fire', wrath: 'fire' };
+  const wob = (a, i) => ((Math.sin(a * 0.9 + i * 12.9898) * 43758.5453) % 1 + 1) % 1;      // cheap repeatable 0..1
 
-  return { draw, drawWorld, hit, clear };
+  function projectile(ctx, p) {
+    const E = ELEMENTS[SPELL[p.fx]];
+    if (!E) return false;
+    const q = FX_PX, d = Math.sign(p.vx) || (p.owner ? p.owner.facing : 1), age = p.age || 0;
+    let cx = p.x, cy = p.y + p.h / 2;
+    if (p._vis === undefined) {                             // first sight: where did she cast it from?
+      const o = p.owner, c = o && o.move && o.move.cast;
+      const from = (c && age <= 2 && p.fx !== 'wrath') ? castPoint(o, c, o.wfx && o.wfx.sock) : null;
+      p._vis = from ? { dx: from.x - cx, dy: from.y - cy } : null;
+    }
+    if (p._vis) { const k = Math.max(0, 1 - age / W().SPELL_JOIN), e = k * k; cx += p._vis.dx * e; cy += p._vis.dy * e; }
+    const fresh = p._fxAge !== age; p._fxAge = age;
+    const boil = (age >> 2) & 1;
+    const glow = (r) => { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.28; disc(ctx, cx, cy, r, E.dark, q * 2); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; };
+    const orb = (r) => {                                    // rim → body → hot core, the core sitting up-left like a lit sphere
+      disc(ctx, cx, cy, r + boil * q, E.dark, q); disc(ctx, cx, cy, r - 2 * q, E.mid, q); disc(ctx, cx - q, cy - q, Math.max(q, r - 5 * q), E.core, q);
+    };
+    ctx.save();
+    ctx.globalAlpha = 1;
+    if (p.fx === 'vacuum') {                                 // a hungry orb: motes spiral INTO it
+      glow(26); orb(16);
+      for (let i = 0; i < 6; i++) {
+        const a = age * 0.28 + i * Math.PI / 3, r = 34 - ((age * 1.6 + i * 5) % 24);
+        fxBlock(ctx, cx + Math.cos(a) * r, cy + Math.sin(a) * r, r > 22 ? 2 : 4, r > 22 ? E.dark : E.mid, 1, null, q);
+      }
+      if (fresh && age % 2 === 0) mote(cx - d * 12, cy + rnd(-10, 10), -d * rnd(1, 3), rnd(-0.6, 0.6), E, 8, 3);
+    } else if (p.fx === 'wisp') {                            // a falling star
+      glow(20); orb(11);
+      star(ctx, cx, cy, q * (7 + boil * 2), E.core, q);
+      if (fresh) mote(cx + rnd(-5, 5), cy + rnd(-5, 5), -(p.vx || 0) * 0.25 + rnd(-0.6, 0.6), -(p.vy || 0) * 0.25 + rnd(-0.6, 0.6), E, 9, 3);
+    } else if (p.fx === 'lantern') {                         // a planted light: hangs, breathes, and flares once it is armed
+      const armed = age >= (p.armDelay || 0);
+      cy += Math.round(Math.sin(age * 0.12) * 3);
+      glow(armed ? 28 : 20); orb(armed ? 13 : 10);
+      ctx.globalCompositeOperation = 'lighter';
+      ring(ctx, cx, cy, 24, E.mid, armed ? 0.9 : 0.5, false, 4, age * 0.08, 6);
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+      if (armed) star(ctx, cx, cy, q * (8 + boil * 3), E.core, q);
+      if (fresh && armed && age % 5 === 0) mote(cx + rnd(-14, 14), cy + 10, 0, -1, E, 14, 3);
+    } else if (p.fx === 'tremor') {                          // the floor heaving forward: a jagged ridge of rock
+      const base = p.y + p.h, H = [10, 20, 32, 44, 30, 16, 8], cw = 8;
+      for (let i = 0; i < H.length; i++) {
+        const x = Math.round((cx + (i - 3) * cw * d) / q) * q - cw / 2, h = Math.round((H[i] + wob(age >> 1, i) * 10) / q) * q;
+        ctx.fillStyle = E.dark; ctx.fillRect(x, base - h, cw, h);
+        ctx.fillStyle = E.mid; ctx.fillRect(x, base - h, cw, Math.min(h, 8));
+        ctx.fillStyle = E.core; ctx.fillRect(x + (d > 0 ? cw - q : 0), base - h, q, Math.min(h, 12));
+      }
+      if (fresh) { mote(cx + d * 20 + rnd(-6, 6), base - rnd(2, 20), d * rnd(1, 3), rnd(-4, -1), E, 12, 4); if (age % 3 === 0 && typeof spawnDust === 'function') spawnDust(cx - d * 18, base, 1); }
+    } else if (p.fx === 'shockwave') {                       // a rolling front of fire off the ground
+      const base = p.y + p.h, mid = base - p.h * 0.5, ca = d === 1 ? 0 : Math.PI;
+      ctx.globalCompositeOperation = 'lighter';
+      for (let k = 2; k >= 0; k--) {
+        const r = p.h * (0.8 - k * 0.17), n = 11 - k * 2;
+        for (let i = 0; i <= n; i++) {
+          const a = ca - Math.PI * 0.55 + Math.PI * 1.1 * (i / n);
+          fxBlock(ctx, cx - d * k * 14 + Math.cos(a) * r, mid + Math.sin(a) * r, 8 - k * 2, k === 0 ? E.core : k === 1 ? E.mid : E.dark, 1 - k * 0.2);
+        }
+      }
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+      for (let i = 0; i < 6; i++) {                          // flames licking along the floor behind it
+        const h = Math.round((6 + wob(age >> 1, i) * 18) / q) * q, x = Math.round((cx - d * (i * 9 - 6)) / q) * q;
+        ctx.fillStyle = i < 2 ? E.core : i < 4 ? E.mid : E.dark; ctx.fillRect(x - 4, base - h, 8, h);
+      }
+      if (fresh) mote(cx - d * rnd(0, 30), base - rnd(4, 30), -d * rnd(0, 1.5), rnd(-2.5, -0.5), E, 12, 3);
+    } else {                                                 // wrath: a meteor with a burning tail
+      const sp = Math.hypot(p.vx || 0, p.vy || 1) || 1, ux = (p.vx || 0) / sp, uy = (p.vy || 1) / sp;
+      for (let i = 4; i >= 1; i--) disc(ctx, cx - ux * i * 11, cy - uy * i * 11, 15 - i * 3, i > 2 ? E.dark : E.mid, q);
+      glow(26); orb(15);
+      if (fresh) mote(cx + rnd(-10, 10), cy + rnd(-10, 10), -ux * 2 + rnd(-1, 1), -uy * 2 + rnd(-1, 1), E, 10, 4);
+    }
+    ctx.restore();
+    return true;
+  }
+
+
+  function clear() { ribbons.length = 0; glyphs.length = 0; lastFrame = -1; }
+
+  return { draw, drawWorld, hit, clear, projectile };
 })();

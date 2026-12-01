@@ -471,13 +471,16 @@ const Anim = (() => {
   // ── cel animator bookkeeping ─────────────────────────────────
   // Runs once per logic frame per fighter, at the first draw AFTER the frame's update (so a hit
   // that lands this frame recoils, cuts and flashes this frame). View state only.
+  // footwork dust (fx.js spawnPuff): at her feet, kicked the way `dir` points
+  function puff(x, dir, n, big) { if (n && typeof spawnPuff === 'function') spawnPuff(x, CFG.FLOOR_Y, dir, n, big); }
+
   function armBridge(SET, A, f, v, on, game) {
     const def = (SET.bridges || []).find(b => b.on === on);
     if (!def || !A.anims[def.clip]) return false;
     v.bridge = { r: { a: A.anims[def.clip], key: def.clip }, t0: v.clock, ticks: def.ticks, over: new Set(def.over),
       turn: on === 'turn', full: !!def.full, start: def.start || 0, on };
     if (def.flash) { v.flashAt = game.frame; v.flashColor = def.flash; }
-    if (def.dust && typeof spawnDust === 'function') spawnDust(f.x + f.facing * 18, CFG.FLOOR_Y, def.dust);
+    if (def.dust) puff(f.x + f.facing * 22, f.facing, def.dust, true);
     return true;
   }
 
@@ -500,7 +503,7 @@ const Anim = (() => {
     if (prev !== st) {
       const was = v.clock - (v.sStateAt || 0);                   // how long the previous state lasted
       v.sState = st; v.sStateAt = v.clock;
-      const R = SET.recoil, D = SET.dust || {}, dust = (typeof spawnDust === 'function') ? spawnDust : null;
+      const R = SET.recoil, D = SET.dust || {};
       if (st === 'hitstun' || st === 'crumple') {
         v.ox = -f.facing * clamp((f.stunFrames || 12) * R.perStun, R.min, R.max);
         v.lowHit = f.lastHitY != null && (f.y - f.lastHitY) < CFG.ANIM.LOW_HIT_H;
@@ -509,10 +512,11 @@ const Anim = (() => {
         v.lowGuard = prev === 'crouch' || !!(f.pad && f.pad.held.down);
       } else if (st === 'land') {
         v.oy = CFG.ANIM.LAND_DIP;
-        if (dust && D.land) dust(f.x, CFG.FLOOR_Y, D.land);
-      } else if (st === 'air' && prev === 'prejump') { if (dust && D.prejump) dust(f.x, CFG.FLOOR_Y, D.prejump); }
-      else if (st === 'backdash') { if (dust && D.backdash) dust(f.x + f.facing * 20, CFG.FLOOR_Y, D.backdash); }
-      else if (st === 'run') { if (dust && D.run) dust(f.x - f.facing * 20, CFG.FLOOR_Y, D.run); }
+        puff(f.x - 16, -1, D.land >> 1, true); puff(f.x + 16, 1, D.land >> 1, true);       // a landing blows out both ways
+      } else if (st === 'air' && prev === 'prejump') puff(f.x, 0, D.prejump);
+      else if (st === 'backdash') puff(f.x + f.facing * 14, f.facing, D.backdash, true);        // kicked off: dust left where she stood
+      else if (st === 'run') puff(f.x - f.facing * 20, -f.facing, D.run, true);
+      if (prev === 'backdash' && st !== 'backdash' && f.y >= CFG.FLOOR_Y - 1) puff(f.x - f.facing * 10, -f.facing, D.backdash);   // …and where she lands
       if (prev === 'run' && was >= CFG.ANIM.SKID_MIN_RUN && live) {
         if (st === 'idle') armBridge(SET, A, f, v, 'run>idle', game);
         else if (st === 'walk') armBridge(SET, A, f, v, 'run>walk', game);
@@ -523,6 +527,15 @@ const Anim = (() => {
     // turning around on the spot plays a turn instead of mirroring in one frame
     if (v.sFacing != null && f.facing !== v.sFacing && live && (st === 'idle' || st === 'walk') && prev === st && !v.bridge) armBridge(SET, A, f, v, 'turn', game);
     v.sFacing = f.facing;
+
+    // dust that keeps coming while she scrapes along the floor: braking, rolling, sliding
+    const D2 = SET.dust || {}, vx = f.x - (f.prevX == null ? f.x : f.prevX);
+    if (!frozen && live && D2.scrape && v.clock % 3 === 0 && f.y >= CFG.FLOOR_Y - 1) {
+      const br = v.bridge && v.bridge.on.startsWith('run>') && (v.clock - v.bridge.t0) < v.bridge.ticks * 0.6;
+      const scraping = (D2.states && D2.states.includes(st) && Math.abs(vx) > 1.5) || (f.move && D2.moves && D2.moves.includes(f.moveName) && Math.abs(vx) > 2);
+      if (br) puff(f.x + f.facing * 26, f.facing, D2.scrape);
+      else if (scraping) puff(f.x - Math.sign(vx) * 18, -Math.sign(vx), D2.scrape);
+    }
 
     // which cel is up, and what it replaces
     _out.r = null; _out.direct = null; _out.flip = false;
@@ -549,6 +562,11 @@ const Anim = (() => {
         }
       }
       v.blend = ticks ? { fr: old.fr, page: old.page, face: old.face, rot: old.rot, ticks, mode, at: game.frame } : null;
+      // a footfall: the bake marks the frames of a cycle where a foot comes down, and where (steps)
+      const steps = _out.r.a.steps, D = SET.dust || {};
+      if (steps && !frozen && live && f.y >= CFG.FLOOR_Y - 1) {
+        for (const s of steps) if (s[0] === (idx | 0)) puff(f.x + face * s[1], -Math.sign(f.x - f.prevX) || -face, _out.r.key === 'run' ? D.runStep : D.step);
+      }
       v.cel = { fr, page: fr ? A.pages[fr[0]] : null, face, rot: _out.r.rot || 0, key: _out.r.key, clock: v.clock };
     }
   }

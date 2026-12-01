@@ -30,7 +30,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sheetlib import load_prior, load_sheet, sprite_steps, color_adjust  # noqa: E402
-from staff import find_staff  # noqa: E402
+from staff import find_staff, footfalls  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -741,6 +741,10 @@ def bake_char(src_root, cid, chars, moves, out_dir, qa_dir, overrides):
             pi, x, y = packer.add(wf.img)
             entry['windf'] = len(frame_table)
             frame_table.append([pi, x, y, int(wf.img.shape[1]), int(wf.img.shape[0]), int(wf.x), int(wf.y)])
+        if key in ((ov.get('sockets') or {}).get('steps') or []):   # where in the cycle a foot comes down, and where
+            st = footfalls([f for f in a['frames'] if f.img is not None])
+            if st:
+                entry['steps'] = st
         if a.get('sync'):
             sy = {}
             for name, v in a['sync'].items():

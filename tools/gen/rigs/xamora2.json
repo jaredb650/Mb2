@@ -71,7 +71,8 @@
     "landing: both feet back on the line, knees bending deep to absorb",
     "settling: rising out of the crouch toward her stance"
    ],
-   "footlock": "y"
+   "footlock": "y",
+   "ground": "near"
   },
   "turnaround": {
    "cols": 4,
@@ -148,7 +149,8 @@
     "apex: airborne, knees fully tucked, floating, hair level",
     "falling: airborne, legs starting to extend downward, hair and skirt lifted",
     "landing: feet back on the line, deep crouch absorbing the impact"
-   ]
+   ],
+   "ground": "near"
   },
   "brake": {
    "cols": 4,
@@ -354,7 +356,8 @@
     "the same lying pose, chest rising with a breath",
     "the same lying pose, chest falling"
    ],
-   "footlock": "y"
+   "footlock": "y",
+   "ground": "near"
   },
   "getup": {
    "cols": 4,
@@ -394,7 +397,8 @@
     "rising from the crouch",
     "nearly back in the stance of cell 1"
    ],
-   "footlock": "y"
+   "footlock": "y",
+   "ground": "near"
   },
   "roll": {
    "cols": 4,
@@ -414,7 +418,8 @@
     "low crouch, one knee down, head up",
     "rising toward her stance"
    ],
-   "footlock": "y"
+   "footlock": "y",
+   "ground": "near"
   },
   "wallsplat": {
    "cols": 4,
@@ -434,7 +439,8 @@
     "on her feet in a low stagger, bent forward",
     "straightening shakily"
    ],
-   "footlock": "y"
+   "footlock": "y",
+   "ground": "near"
   },
   "grab": {
    "cols": 4,

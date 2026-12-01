@@ -300,6 +300,28 @@ function spawnDust(x, y, n) {
   }
 }
 
+// A DUST PUFF kicked up by a foot: a tight cluster of chunky two-tone blobs that pop open, drift
+// the way they were kicked and thin out. Drawn over the fighters on purpose — it sits ON the
+// feet, planting the body in the stage (and hiding the last pixel of foot placement).
+// dir: -1 | 0 | 1 = which way it is kicked;  n: how many blobs (2 = a footstep, 8 = a landing)
+const PUFF_TONES = [['#c9c7d2', '#8b8996'], ['#b2b0bd', '#77758a'], ['#dedce6', '#9d9baa']];
+function spawnPuff(x, y, dir, n, big) {
+  for (let i = 0; i < n; i++) {
+    const tone = PUFF_TONES[(Math.random() * PUFF_TONES.length) | 0], life = 11 + Math.random() * 9;
+    Particles.push({
+      x: x + (Math.random() - 0.5) * (big ? 26 : 12) + dir * i * 2, y: y - 2 - Math.random() * 6,
+      vx: dir * (0.5 + Math.random() * 1.6) + (Math.random() - 0.5) * 0.8, vy: -(0.25 + Math.random() * 0.9),
+      life, maxLife: life, color: tone[0], shade: tone[1], size: (big ? 8 : 6) + Math.random() * (big ? 8 : 5), grav: -0.012, puff: true,
+    });
+  }
+}
+function fxPuff(ctx, p, t) {                        // t: 1 (born) → 0
+  const open = t > 0.7 ? 0.55 + (1 - t) / 0.3 * 0.45 : 1;         // pops open over its first third…
+  const s = p.size * open * (t < 0.4 ? 0.45 + t / 0.4 * 0.55 : 1);   // …and shrinks away at the end
+  const a = t > 0.35 ? 0.92 : 0.6;
+  fxBlock(ctx, p.x + FX_PX, p.y + FX_PX, s, p.shade, a);    // shaded underside
+  fxBlock(ctx, p.x, p.y - FX_PX, s, p.color, a);
+}
 function spawnFloatText(x, y, text, color) {
   FloatTexts.push({ x, y, text, color, life: 50 });
 }

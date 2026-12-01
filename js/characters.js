@@ -785,14 +785,14 @@ const XAMORA2_MOVES = {
 const X2_FX = {
   staffswat3:   { element: 'wind' },                                             // RING SMASH: the spin whips the air
   extendthrust: { element: 'light' },                                            // the tip that explodes
-  risingpole:   { element: 'fire', cast: { at: 'ground', reach: 70, r: 30 } },   // staff tip ablaze, shockwave off the floor
+  risingpole:   { element: 'fire', cast: { at: 'ground', reach: 46, r: 30 } },   // staff tip ablaze, shockwave off the floor
   crescentslam: { element: 'light' },
   skypillar:    { element: 'light', cast: { at: 'tip', r: 26 } },
   smite:        { element: 'shock', cast: { at: 'tip', r: 30 } },
-  vacuum:       { element: 'arcane', cast: { at: [96, -150], r: 26 } },          // the orb in her open hand
-  tremor:       { element: 'earth', cast: { at: 'ground', reach: 50, r: 40 } },
-  lantern:      { element: 'light', cast: { at: 'ground', reach: 90, r: 30 } },
-  fallingstar:  { element: 'light', cast: { at: 'tip', r: 24 } },
+  vacuum:       { element: 'arcane', cast: { at: [86, -168], r: 24 } },          // the orb in her open hand (read off the art)
+  tremor:       { element: 'earth', cast: { at: 'ground', reach: 46, r: 40 } },
+  lantern:      { element: 'light', cast: { at: [74, -54], r: 28 } },            // where the lantern hangs
+  fallingstar:  { element: 'light', cast: { at: [84, -74], r: 22 } },            // her down-pointed hand
   wingbeat:     { element: 'wind' },
   meteorstaff:  { element: 'fire' },
   divebomb:     { element: 'fire' },

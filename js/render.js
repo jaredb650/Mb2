@@ -210,6 +210,7 @@ function drawProjectile(ctx, p) {
     ctx.globalAlpha = 1;
     return;
   }
+  if (p.kind === 'magic' && p.fx && WeaponFx.projectile(ctx, p)) return;   // her spells: pixel art in their element (weaponfx.js)
   if (p.kind === 'magic' && p.hue === 'shockwave') {   // Rising Pole's SHOCK FRONT — energy arcs rolling forward off the ground
     const d2 = d || 1, cx = p.x, cy = p.y + p.h * 0.55, ca = d2 === 1 ? 0 : Math.PI;
     ctx.save(); ctx.lineCap = 'round';
@@ -398,6 +399,8 @@ function render(ctx, game, alpha) {
       if (p.gib) fxGib(ctx, p, a);    // dark ragged chunk cluster
       else if (p.streak) fxStreak(ctx, p, a, null);
       else fxBlock(ctx, p.x, p.y, p.size, p.color, a, null, p.px);   // droplet dot (2px grid)
+    } else if (p.puff) {
+      fxPuff(ctx, p, t);                // footwork dust: two-tone blobs
     } else {
       fxBlock(ctx, p.x, p.y, p.size, p.color, fxStepA(t), p.outline);   // dust / debris → stepped fade (rubble carries a dark outline)
     }

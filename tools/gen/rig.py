@@ -292,10 +292,12 @@ def head_scale(cel, head, k):
     return s, float(np.clip(1 - e / 70.0, 0, 1))     # rms colour error 0 → sure, 70+ → not a head at all
 
 
-def body_mask(cel, k):
-    """The cel without thin parts (the staff): what is left is body, for foot and pose measures."""
+def body_mask(cel, k, reach=4.5):
+    """The cel without thin parts (the staff): what is left is body, for foot and pose measures.
+    `reach` = how thick (world px, half-width) a part must be to survive; the foot lock uses a
+    slimmer one so ankles and pointed toes are not thrown out with the staff."""
     m = cel[..., 3] > 0
-    r = max(3, int(round(4.5 * k)))
+    r = max(3, int(round(reach * k)))
     e = m.copy()
     for _ in range(r):
         e2 = e.copy()
@@ -321,9 +323,10 @@ def foot_lock(cels, k, c):
     Returns the world-px (dx, dy) applied to each cel."""
     S = cels[0].shape[0]; strip = max(3, int(round(5 * k))); gap = max(2, int(round(3 * k)))
     soft = c.get('lockSoft', 6) * k; hard = c.get('lockHard', 14) * k; snap = c.get('lockSnap', 6) * k; still = 1.5 * k
+    near = c.get('ground', 'all') == 'near'
 
     def soles(cel):                                  # (lowest body row, [(left, right) of each foot])
-        b = body_mask(cel, k)
+        b = body_mask(cel, k, 3.0)
         ys = np.where(b.any(axis=1))[0]
         if not len(ys):
             return None, []
@@ -361,11 +364,14 @@ def foot_lock(cels, k, c):
     for i in range(1, len(cels)):
         bi, fi = soles(cels[i])
         wide = bi is not None and sum(r - l + 1 for l, r in fi) > 1.6 * span0     # lying down: those are not feet
-        if bi is None or abs(bi - b0) > snap or wide:
+        # Standing on the floor is not optional: unless the sheet is one where she really leaves it
+        # ("ground": "near" — hops, falls, rolls), every cel's lowest body point goes on the line, however
+        # far off the model drew it (it sometimes erases the line and floats the figure).
+        if bi is None or (near and abs(bi - b0) > snap):
             moves.append((0.0, 0.0)); prev = None; continue
         dy = b0 - bi
         dx = 0
-        if c.get('footlock', True) != 'y':           # 'y': a cycle or a tumble — its feet are meant to travel
+        if c.get('footlock', True) != 'y' and not wide:   # 'y': a cycle or a tumble — its feet are meant to travel
             dx = drift(f0, fi)
             if dx == 0 and prev is not None and prev is not f0:
                 dx = drift(prev, fi)
@@ -376,7 +382,7 @@ def foot_lock(cels, k, c):
             sh[yd0:yd0 + h, xd0:xd0 + w] = cels[i][ys0:ys0 + h, xs0:xs0 + w]
             cels[i] = sh
             fi = [(l + dx, r + dx) for l, r in fi]
-        prev = fi
+        prev = None if wide else fi
         moves.append((dx / k, dy / k))
     return moves
 

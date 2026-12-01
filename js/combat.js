@@ -72,7 +72,7 @@ function spawnWisp(owner, down) {
   Projectiles.push({
     x: owner.x + d * 40, y: owner.isAirborne() ? owner.y - CFG.BODY_H * 0.5 : CFG.FLOOR_Y - 150,
     vx: down ? 0 : d * CFG.WISP_SPEED, vy: down ? CFG.WISP_SPEED : 0, grav: 0,
-    w: 30, h: 30, owner, move: WISP_MOVE, kind: 'magic', hue: 'wisp', dead: false, age: 0,
+    w: 30, h: 30, owner, move: WISP_MOVE, fx: 'wisp', kind: 'magic', hue: 'wisp', dead: false, age: 0,
   });
   playSfx('beam_fire');
 }
@@ -80,7 +80,7 @@ function spawnTremor(owner) {
   const d = owner.facing;
   Projectiles.push({
     x: owner.x + d * 46, y: CFG.FLOOR_Y - 26, vx: d * CFG.TREMOR_SPEED, vy: 0, grav: 0,
-    w: 52, h: 50, owner, move: TREMOR_MOVE, kind: 'magic', hue: 'tremor', dead: false, age: 0,
+    w: 52, h: 50, owner, move: TREMOR_MOVE, fx: 'tremor', kind: 'magic', hue: 'tremor', dead: false, age: 0,
   });
   playSfx('ground_pop');
 }
@@ -90,7 +90,7 @@ function spawnShockwaveRound(owner) {
   const d = owner.facing;
   Projectiles.push({
     x: owner.x + d * 46, y: CFG.FLOOR_Y - 30, vx: d * CFG.TREMOR_SPEED, vy: 0, grav: 0,
-    w: 54, h: 58, owner, move: SHOCKWAVE_MOVE, kind: 'magic', hue: 'shockwave', dead: false, age: 0,
+    w: 54, h: 58, owner, move: SHOCKWAVE_MOVE, fx: 'shockwave', kind: 'magic', hue: 'shockwave', dead: false, age: 0,
   });
   playSfx('ground_pop');
 }
@@ -99,7 +99,7 @@ function spawnVacuum(owner) {
   Projectiles.push({
     x: owner.x + d * 46, y: owner.isAirborne() ? owner.y - CFG.BODY_H * 0.4 : CFG.FLOOR_Y - 96,
     vx: d * CFG.VACUUM_SPEED, vy: 0, grav: 0,
-    w: 40, h: 56, owner, move: VACUUM_MOVE, kind: 'magic', hue: 'wisp', dead: false, age: 0,
+    w: 40, h: 56, owner, move: VACUUM_MOVE, fx: 'vacuum', kind: 'magic', hue: 'wisp', dead: false, age: 0,
   });
   playSfx('beam_fire');
 }
@@ -107,7 +107,7 @@ function spawnLantern(owner) {
   const d = owner.facing;
   Projectiles.push({
     x: owner.x + d * 74, y: CFG.FLOOR_Y - 92, vx: 0, vy: 0, grav: 0,   // PLANTED: hangs where cast, doesn't travel
-    w: 42, h: 76, owner, move: LANTERN_MOVE, kind: 'magic', hue: 'tremor', dead: false, age: 0, armDelay: CFG.LANTERN_ARM,
+    w: 42, h: 76, owner, move: LANTERN_MOVE, fx: 'lantern', kind: 'magic', hue: 'tremor', dead: false, age: 0, armDelay: CFG.LANTERN_ARM,
   });
   playSfx('ground_pop');
 }
@@ -933,7 +933,7 @@ function spawnWrathVolley(owner) {
     Projectiles.push({
       x: Math.max(CFG.WALL_L + 20, Math.min(CFG.WALL_R - 20, mx)),
       y: -60 - Math.random() * 150, vx: 0, vy: CFG.WRATH_SPEED, grav: CFG.WRATH_GRAV,
-      w: 40, h: 54, owner, move: WRATH_MOVE, kind: 'magic', hue: 'tremor', dead: false, age: 0,
+      w: 40, h: 54, owner, move: WRATH_MOVE, fx: 'wrath', kind: 'magic', hue: 'tremor', dead: false, age: 0,
     });
   }
   playSfx('explosion');

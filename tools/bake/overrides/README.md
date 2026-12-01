@@ -12,8 +12,10 @@ from the original sheets + `prior.json` (the original game's hand-tuned sprite c
   "truepixel": { "colors": 48, "from": ["idle"] },   // TRUE PIXEL: snap every frame to one shared palette.
                                          // "from" = build it from these animations only, colour-locking the rest
                                          // to them. Also "hue" (weight of hue vs brightness, 1.6), "defringe" (true)
-  "sockets": { "staff": {} },            // find a long straight weapon in every frame and store its two ends
+  "sockets": { "staff": {}, "steps": ["walk", "run"] },
+                                         // staff: find a long straight weapon in every frame and store its two ends
                                          // with the frame (far end first) for js/weaponfx.js
+                                         // steps: mark the footfalls of these cycles (anim.steps) for footstep dust
   "sheets": {
     "<animKey>": {
       "scaleMul": 0.92,                  // resize the whole animation (fix a sheet drawn too big/small)

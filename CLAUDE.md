@@ -88,6 +88,12 @@ Run: `node server.js` → http://localhost:8000 (`PORT=8102 node server.js` to p
   (`steel light shock fire earth arcane wind`) charges the weapon, colours its swing trail and its
   hit; a move's `cast: { at: 'tip' | 'ground' | [x, y], r }` grows a glyph through start-up and
   bursts on the first active frame. All view only. XAMORA II's are in `X2_FX` (`characters.js`).
+  Trails and rings do not age while the game is frozen on a hit, so a big swing hangs in the freeze.
+  Spell projectiles tagged `fx` at spawn (`combat.js`) are drawn there as pixel art in their element
+  and slide from the cast point into their lane over `SPELL_JOIN` ticks — the hitbox never moves.
+- **Footwork dust** (`ANIMSET[char].dust`, `spawnPuff` in `fx.js`): puffs over the feet on each
+  footfall of the walk/run cycle (frames found by the bake: `"sockets": {"steps": ["walk", "run"]}`),
+  on take-off, landing, the back-hop, and every few ticks while braking, rolling or sliding.
 - An air move that stays active until landing holds its contact pose. Give a SWING the move flag
   `airSwing` so its follow-through plays (dives keep the held pose). A sheet that ends on the hit
   rewinds its wind-up during recovery. Both are tuned in `CFG.ANIM`.
@@ -118,7 +124,8 @@ internal functions — otherwise buffering, cancel routes and direction snapshot
   ground line over a centre tick — so scale and foot position come from the template instead of
   being guessed afterwards. It measures each cel (head size, planted-foot slide, pose jumps), prints
   ok/FAIL per sheet and writes onion-skin sheets to `tools/gen/qa/`. The cutter also PINS the
-  planted foot (`foot_lock`; `"footlock": "y"` on a sheet = vertical only, for cycles and tumbles).
+  planted foot (`foot_lock`; `"footlock": "y"` on a sheet = vertical only, for cycles and tumbles)
+  and puts every standing cel's feet on the floor (`"ground": "near"` on sheets where she really leaves it).
   A sheet with `"trace": "char:anim"` puts an existing animation's frames in the cells as pose
   guides (video motion, image-model drawing); `"draft": true` keeps a sheet from running unless named. `xamora2` (XAMORA II) is made
   this way. Prefer it over piecemeal `gen.py` sheets, which is what made `xamora` inconsistent.

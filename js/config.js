@@ -26,10 +26,11 @@ const CFG = {
   // Weapon + cast effects (js/weaponfx.js), view only. TRAIL_*: a swing trail is laid when the weapon's
   // far end travels between MIN and MAX px in one tick (less = not a swing, more = a cut to another
   // pose), keeps being laid AFTER this many ticks past the active window, lives LIFE ticks, and starts
-  // INNER of the way along the shaft. CAST_*: particles in the release burst, ticks the release ring
+  // INNER of the way along the shaft; it must also have TURNED at least TURN radians (a thrust does not fan). CAST_*: particles in the release burst, ticks the release ring
   // rings out. HIT_*: particles where an elemental move lands.
-  WFX: { TRAIL_MIN: 16, TRAIL_MAX: 420, TRAIL_AFTER: 0, TRAIL_LIFE: 7, TRAIL_INNER: 0.62,
-    CAST_BURST: 18, CAST_RING: 12, HIT_LIGHT: 10, HIT_HEAVY: 20 },
+  WFX: { TRAIL_MIN: 16, TRAIL_MAX: 420, TRAIL_TURN: 0.2, TRAIL_AFTER: 0, TRAIL_LIFE: 7, TRAIL_INNER: 0.62,
+    CAST_BURST: 18, CAST_RING: 12, HIT_LIGHT: 10, HIT_HEAVY: 20,
+    SPELL_JOIN: 12 },                            // ticks a spell's picture takes to slide from where it was cast into its lane
 
   // Animation cadence (js/anim.js): every animation shows a new pose at most every POSE_TICKS
   // logic frames, so dense video-rate sheets and sparse hand-picked ones step at the same rhythm.

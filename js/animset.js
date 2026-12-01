@@ -51,7 +51,11 @@ const ANIMSET = {
       { on: 'run>idle', clip: 'skid', ticks: 16, over: ['idle'], dust: 7 },
       { on: 'run>walk', clip: 'skid', ticks: 12, over: ['walk', 'idle'], dust: 5 },
     ],
-    dust: { land: 6, prejump: 3, backdash: 5, run: 4 },
+    // footwork dust (puffs over her feet): counts are blobs per puff. step/runStep = each footfall of the
+    // walk/run cycle (frames marked by the bake: sockets.steps); scrape = every 3 ticks while she
+    // brakes out of a run, or moves along the floor in one of `states` / `moves`.
+    dust: { land: 8, prejump: 3, backdash: 5, run: 5, step: 2, runStep: 3, scrape: 2,
+      states: ['backroll', 'wakeuproll'], moves: ['slidetackle', 'dashpunch', 'dashkick'] },
     sustain: { superstart: 3, crumple: 2 },     // a HELD pose keeps breathing: its last N cels drift back and forth
   },
 };

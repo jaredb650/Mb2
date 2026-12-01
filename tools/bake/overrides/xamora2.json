@@ -71,7 +71,7 @@
   "staffslam": {
    "sync": {
     "crescentslam": [
-     4,
+     5,
      5,
      5
     ]
@@ -229,7 +229,9 @@
    ],
    "bright": 1.0,
    "sat": 1.2,
-   "contrast": 0
+   "contrast": 0,
+   "v": "airfeet",
+   "h": "torso"
   }
  },
  "inherit": {
@@ -250,6 +252,10 @@
   ]
  },
  "sockets": {
-  "staff": {}
+  "staff": {},
+  "steps": [
+   "walk",
+   "run"
+  ]
  }
 }

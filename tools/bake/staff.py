@@ -87,3 +87,38 @@ def find_staff(img, thick=6, min_len=90, gap=46, seed=7):
     if np.hypot(*(a - c)) < np.hypot(*(b - c)):
         a, b = b, a
     return float(a[0]), float(a[1]), float(b[0]), float(b[1])
+
+
+def footfalls(frames):
+    """A walk or run cycle → [[frame index, x of the foot], …]: the frames where a foot comes down.
+    Read off the soles (the strip of body touching the ground): while a foot is planted it travels
+    BACK under her, frame by frame; when the leading edge of the footprint suddenly jumps FORWARD,
+    the other foot has just landed in front. The game puts a dust puff there (anim.js), which also
+    hides the last pixel of foot placement."""
+    n = len(frames)
+    if n < 4:
+        return []
+    lead = []
+    for f in frames:
+        m = f.img[..., 3] > 0
+        b = _dilate(_erode(m, 3), 3) & m
+        ys = np.where(b.any(axis=1))[0]
+        if not len(ys):
+            lead.append(None); continue
+        bot = int(ys.max()) + 1
+        xs = np.where(b[max(0, bot - 6):bot].any(axis=0))[0]
+        lead.append(int(round(f.x + xs.max())))
+    known = [v for v in lead if v is not None]
+    if len(known) < 4:
+        return []
+    lead = [v if v is not None else known[0] for v in lead]
+    thr = max(16, 0.2 * (max(lead) - min(lead)))
+    out, gap = [], max(2, n // 5)
+    for i in range(n):
+        if lead[i] - lead[i - 1] >= thr:
+            if out and (i - out[-1][0]) % n < gap:       # still the same foot coming down
+                out[-1][1] = max(out[-1][1], lead[i]); continue
+            out.append([i, max(lead[i], lead[(i + 1) % n])])
+    if len(out) > 1 and (out[0][0] - out[-1][0]) % n < gap:
+        out.pop(0)
+    return out
