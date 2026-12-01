@@ -44,18 +44,19 @@
   "staffspin": {
    "sync": {
     "staffswat3": [
-     4,
-     4,
-     5
+     10,
+     11,
+     13
     ]
-   }
+   },
+   "maxFrames": 28
   },
   "staffrise": {
    "sync": {
     "risingpole": [
      2,
-     3,
-     4
+     4,
+     5
     ]
    }
   },
@@ -71,27 +72,28 @@
   "staffslam": {
    "sync": {
     "crescentslam": [
-     5,
-     5,
-     5
+     7,
+     8,
+     10
     ]
-   }
+   },
+   "maxFrames": 28
   },
   "staffvert": {
    "sync": {
     "skypillar": [
-     3,
-     3,
-     4
+     6,
+     6,
+     7
     ]
    }
   },
   "overhand": {
    "sync": {
     "smite": [
-     4,
-     4,
-     5
+     6,
+     6,
+     7
     ]
    }
   },
@@ -175,14 +177,14 @@
   "sweep": {
    "sync": {
     "tremor": [
-     2,
-     3,
-     4
+     4,
+     5,
+     6
     ],
     "lantern": [
-     2,
-     3,
-     4
+     4,
+     5,
+     6
     ]
    }
   },
@@ -232,6 +234,12 @@
    "contrast": 0,
    "v": "airfeet",
    "h": "torso"
+  },
+  "run": {
+   "steps": [
+    0,
+    7
+   ]
   }
  },
  "inherit": {

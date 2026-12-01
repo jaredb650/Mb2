@@ -765,7 +765,7 @@ const XAMORA2_MOVES = {
   spearrush:    X2('spearrush',    { hitbox: { x: 40, y: -186, w: 200, h: 64 } }),
   dashpunch:    X2('dashpunch',    { hitbox: { x: 40, y: -184, w: 200, h: 32 } }),
   extendthrust: X2('extendthrust', { hitbox: { x: 40, y: -152, w: 312, h: 30 } }),
-  staffswat3:   X2('staffswat3',   { hitbox: { x: 20, y: -190, w: 180, h: 186 } }),
+  staffswat3:   X2('staffswat3',   { hitbox: { x: 20, y: -150, w: 215, h: 146 } }),   // the low sweep of the redrawn spin
   risingpole:   X2('risingpole',   { hitbox: { x: 10, y: -340, w: 140, h: 250 } }),
   staffsweep:   X2('staffsweep',   { hitbox: { x: 30, y: -58, w: 168, h: 30 } }),
   crescentslam: X2('crescentslam', { hitbox: { x: 22, y: -200, w: 162, h: 200 } }),

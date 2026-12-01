@@ -25,7 +25,7 @@ const ELEMENTS = {
   fire:   { core: '#fff2a8', mid: '#ff9a3c', dark: '#d8431c', grav: -0.10, rise: -1.2, spread: 0.9 },
   earth:  { core: '#f4e6b8', mid: '#c79a5a', dark: '#7a5a34', grav: 0.45,  rise: -1.5, spread: 1.3 },
   arcane: { core: '#eafff8', mid: '#5fe8c8', dark: '#1f9a9a', grav: 0,     rise: 0,    spread: 0.7 },
-  wind:   { core: '#ffffff', mid: '#d4f2ea', dark: '#8fc8c0', grav: 0,     rise: 0,    spread: 1.8 },
+  wind:   { core: '#e6fbf5', mid: '#bfe9df', dark: '#8fc8c0', grav: 0,     rise: 0,    spread: 1.8 },
 };
 
 const WeaponFx = (() => {

@@ -127,7 +127,8 @@ internal functions — otherwise buffering, cancel routes and direction snapshot
   planted foot (`foot_lock`; `"footlock": "y"` on a sheet = vertical only, for cycles and tumbles)
   and puts every standing cel's feet on the floor (`"ground": "near"` on sheets where she really leaves it).
   A sheet with `"trace": "char:anim"` puts an existing animation's frames in the cells as pose
-  guides (video motion, image-model drawing); `"draft": true` keeps a sheet from running unless named. `xamora2` (XAMORA II) is made
+  guides (video motion, image-model drawing); `"tween": {sheet, keys}` asks for in-betweens of an
+  animation she already has; `"draft": true` keeps a sheet from running unless named. `xamora2` (XAMORA II) is made
   this way. Prefer it over piecemeal `gen.py` sheets, which is what made `xamora` inconsistent.
 - A character may set `kit: '<id>'` to share another's rules, AI plan and move list (`xamora2` → `xamora`).
   Engine special cases test `char.kit`, not `char.id`.

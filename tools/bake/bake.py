@@ -742,7 +742,7 @@ def bake_char(src_root, cid, chars, moves, out_dir, qa_dir, overrides):
             entry['windf'] = len(frame_table)
             frame_table.append([pi, x, y, int(wf.img.shape[1]), int(wf.img.shape[0]), int(wf.x), int(wf.y)])
         if key in ((ov.get('sockets') or {}).get('steps') or []):   # where in the cycle a foot comes down, and where
-            st = footfalls([f for f in a['frames'] if f.img is not None])
+            st = footfalls([f for f in a['frames'] if f.img is not None], sov.get(key, {}).get('steps'))
             if st:
                 entry['steps'] = st
         if a.get('sync'):

@@ -128,14 +128,34 @@ def template(cid, job, c):
     W, H, cw, ch, cells = layout(c)
     im = Image.new('RGBA', (W, H), BGC + (255,)); d = ImageDraw.Draw(im)
     fig, foot = figure(cid, job, c)
-    guides = trace_guides(job, c) if c.get('trace') else []
+    guides = trace_guides(job, c) if c.get('trace') else tween_guides(cid, job, c) if c.get('tween') else []
     for i, (cx, cy, ax, by) in enumerate(cells):
         if not c.get('air'):
             d.rectangle([cx + 14, by, cx + cw - 14, by + 4], fill=MARK + (255,))
             d.rectangle([ax - 2, by + 4, ax + 2, by + 16], fill=MARK + (255,))
-        g, gf = guides[i - 1] if 0 < i <= len(guides) else (fig, foot)     # cell 1 is always the reference
-        im.alpha_composite(g, (int(round(ax - gf[0])), int(round(by - gf[1]))))
+        layers = guides[i - 1] if 0 < i <= len(guides) else [(fig, foot)]     # cell 1 is always the reference
+        ghost = len(layers) > 1
+        for g, gf in layers:
+            if ghost:                                # an in-between cell: both neighbours, faded, laid over each other
+                g = g.copy(); g.putalpha(g.getchannel('A').point(lambda v: v * 0.5))
+            im.alpha_composite(g, (int(round(ax - gf[0])), int(round(by - gf[1]))))
     return im.convert('RGB')
+
+
+def tween_guides(cid, job, c):
+    """TWEEN sheets: in-betweens for an animation this character already has. Cells 2… alternate
+    KEY, GHOST, KEY, GHOST… — each key is one of the animation's registered cels, each ghost is the
+    key before and the key after laid over each other at half strength. The model replaces every
+    ghost with one solid figure posed halfway. Only the in-betweens are taken from the result; the
+    keys in the game stay the original cels. `tween`: {"sheet": name, "keys": [cel indices]}."""
+    src = c['tween']['sheet']
+    figs = [figure(cid, job, dict(c, ref=f'@{src}:{int(i)}', air=False)) for i in c['tween']['keys']]
+    out = []
+    for i, f in enumerate(figs):
+        out.append([f])
+        if i + 1 < len(figs):                        # "ghost": false → the cell just repeats the key before it
+            out.append([f, figs[i + 1]] if c['tween'].get('ghost', True) else [f])
+    return out
 
 
 def trace_guides(job, c):
@@ -153,12 +173,38 @@ def trace_guides(job, c):
         pg, x, y, w, h, ax, ay = m['frames'][ids[int(fi) % len(ids)]][:7]
         im = pages[pg].crop((x, y, x + w, y + h)).resize((round(w * k), round(h * k)), Image.BICUBIC)
         a = np.asarray(im).copy(); a[..., 3] = np.where(a[..., 3] > 127, 255, 0)
-        out.append((Image.fromarray(a, 'RGBA'), (-ax * k, -ay * k)))
+        out.append([(Image.fromarray(a, 'RGBA'), (-ax * k, -ay * k))])
     return out
 
 
 def prompt_of(job, c):
     cols, rows = c.get('cols', 4), c.get('rows', 2); n = cols * rows
+    style = c.get('style', job.get('style', ''))
+    if c.get('tween') and not c['tween'].get('ghost', True):
+        tw = ', '.join(str(i) for i in range(3, n + 1, 2))
+        return (f'This image is a registration template for a 2D pixel-art fighting-game sprite sheet: a grid of {cols} columns by {rows} rows, '
+                f'{n} cells, read left to right then top to bottom. Cell 1 is the CHARACTER REFERENCE. The even cells are finished KEY FRAMES '
+                f'of one animation, in order ({c["prompt"].strip()}). Cells {tw} are PLACEHOLDERS: each is only a copy of the key frame before '
+                f'it. Redraw each placeholder as the IN-BETWEEN frame: the pose exactly halfway between the key frame before it and the key '
+                f'frame after it — halfway in the angle of every limb and of the torso, halfway in the angle and position of the staff, '
+                f'halfway in where the body and feet are. It must be visibly different from both neighbours and sit between them, so that '
+                f'the eight cells read as one smooth motion. One figure per cell, drawn in exactly the style, size, colours and detail of '
+                f'the key frames, with the same plain straight staff; no blur, no motion lines. Leave cell 1 and every key-frame cell exactly '
+                f'as they are. KEEP every magenta ground line and tick exactly where it is. A foot that is in the same place in both '
+                f'neighbours stays exactly there. Each figure stays fully inside its own cell. Flat solid green background. No shadows, '
+                f'no text, no numbers, no borders. {style}').strip()
+    if c.get('tween'):
+        ghosts = ', '.join(str(i) for i in range(3, n + 1, 2))
+        return (f'This image is a registration template for a 2D pixel-art fighting-game sprite sheet: a grid of {cols} columns by {rows} rows, '
+                f'{n} cells, read left to right then top to bottom. Cell 1 is the CHARACTER REFERENCE. The even cells are finished KEY FRAMES '
+                f'of one animation, in order ({c["prompt"].strip()}). Cells {ghosts} are GHOST cells: each shows the key frame before it and the '
+                f'key frame after it laid over each other and faded. Replace every ghost with ONE solid, fully drawn figure: the IN-BETWEEN '
+                f'frame, posed exactly halfway between its two neighbours — halfway in the angle of every limb and of the torso, halfway in '
+                f'the angle and position of the staff, halfway in where the body and feet are. One figure only: no double image, no '
+                f'transparency, no blur, no motion lines. Draw it in exactly the style, size, colours and detail of the key frames, with the '
+                f'same plain straight staff. Leave cell 1 and every key-frame cell exactly as they are. KEEP every magenta ground line and '
+                f'tick exactly where it is. A foot that is in the same place in both neighbours stays exactly there. Each figure stays fully '
+                f'inside its own cell. Flat solid green background. No shadows, no text, no numbers, no borders. {style}').strip()
     if c.get('trace'):
         return (f'This image is a registration template for a 2D pixel-art fighting-game sprite sheet: a grid of {cols} columns by {rows} rows, '
                 f'{n} cells, read left to right then top to bottom. Cell 1 is the CHARACTER REFERENCE: it stays exactly as it is. '
@@ -169,9 +215,11 @@ def prompt_of(job, c):
                 f'clean design of cell 1 — same face, hair, outfit, colours and proportions. Her staff is ALWAYS the plain straight staff '
                 f'of cell 1, the same length and thickness, with the same ornate head: never a blade, glaive, axe, spear point or a bent '
                 f'or glowing staff. Remove any motion blur, smears, slash effects, sparks and floating marks from the guides. '
+                f'Exactly ONE figure with ONE head and ONE staff in each cell: where a guide is doubled or smeared by motion blur, draw '
+                f'a single clean figure. If a guide has lost the staff, draw her holding it in both hands as in the cells beside it. '
                 f'Do not change the order of the cells and do not make the poses more alike or more different than the guides are. '
                 f'KEEP every magenta ground line and tick exactly where it is. Each figure stays fully inside its own cell. '
-                f'Flat solid green background. No shadows, no text, no numbers, no borders. {job.get("style", "")}').strip()
+                f'Flat solid green background. No shadows, no text, no numbers, no borders. {style}').strip()
     steps = ' '.join(f'Cell {i + 2}: {t}.' for i, t in enumerate(list(c['frames'])[:n - 1]))
     if c.get('air'):
         where = ('She is AIRBORNE in every cell: no ground, feet never touching anything. Keep each figure in the same place '
@@ -189,7 +237,7 @@ def prompt_of(job, c):
             f'The character must be EXACTLY the same size in every cell as she is now: same head size, same body proportions, same '
             f'limb lengths. Same pixel-art style, same outfit, same colours, same staff length. Side view facing right unless a cell says otherwise. '
             f'Each pose stays fully inside its own cell. Flat solid green background. No shadows, no text, no numbers, no borders, '
-            f'no motion lines or effects unless a cell asks for one. {job.get("style", "")}').strip()
+            f'no motion lines or effects unless a cell asks for one. {style}').strip()
 
 
 # ───────────────────────── cut ─────────────────────────

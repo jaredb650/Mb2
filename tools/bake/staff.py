@@ -89,7 +89,7 @@ def find_staff(img, thick=6, min_len=90, gap=46, seed=7):
     return float(a[0]), float(a[1]), float(b[0]), float(b[1])
 
 
-def footfalls(frames):
+def footfalls(frames, at=None):
     """A walk or run cycle → [[frame index, x of the foot], …]: the frames where a foot comes down.
     Read off the soles (the strip of body touching the ground): while a foot is planted it travels
     BACK under her, frame by frame; when the leading edge of the footprint suddenly jumps FORWARD,
@@ -112,6 +112,8 @@ def footfalls(frames):
     if len(known) < 4:
         return []
     lead = [v if v is not None else known[0] for v in lead]
+    if at is not None:                               # the frames are given (an override): only the foot position is read
+        return [[int(i), lead[int(i) % n]] for i in at]
     thr = max(16, 0.2 * (max(lead) - min(lead)))
     out, gap = [], max(2, n // 5)
     for i in range(n):

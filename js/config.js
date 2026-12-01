@@ -28,7 +28,7 @@ const CFG = {
   // pose), keeps being laid AFTER this many ticks past the active window, lives LIFE ticks, and starts
   // INNER of the way along the shaft; it must also have TURNED at least TURN radians (a thrust does not fan). CAST_*: particles in the release burst, ticks the release ring
   // rings out. HIT_*: particles where an elemental move lands.
-  WFX: { TRAIL_MIN: 16, TRAIL_MAX: 420, TRAIL_TURN: 0.2, TRAIL_AFTER: 0, TRAIL_LIFE: 7, TRAIL_INNER: 0.62,
+  WFX: { TRAIL_MIN: 16, TRAIL_MAX: 420, TRAIL_TURN: 0.2, TRAIL_AFTER: 0, TRAIL_LIFE: 7, TRAIL_INNER: 0.8,
     CAST_BURST: 18, CAST_RING: 12, HIT_LIGHT: 10, HIT_HEAVY: 20,
     SPELL_JOIN: 12 },                            // ticks a spell's picture takes to slide from where it was cast into its lane
 

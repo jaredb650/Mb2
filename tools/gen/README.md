@@ -61,7 +61,18 @@ puts those frames of an existing baked animation into cells 2… as POSE GUIDES 
 feet on the tick — and asks the model only to redraw each figure where it stands as the reference
 character. Seven guides per sheet; a 28-frame animation is four sheets (about 29¢). Mark prepared
 sheets `"draft": true` so `run` skips them until they are named with `--only`.
-`spin_trace1` in `rigs/xamora2.json` is a ready, unrun example: `rig.py template xamora2 spin_trace1 out.png`.
+XAMORA II's Ring Smash (21 frames) and Crescent Slam (17) are made this way from the original
+28-frame animations: the redraws came back clean on the first try in 6 of 7 sheets (one drew two
+heads where the guides were motion-blurred; the prompt now says one head, one staff).
+
+**Tween sheets (in-betweens for an animation she already has).** `"tween": {"sheet": "smite",
+"keys": [1, 2, 3, 4]}` lays the cells out KEY, GHOST, KEY, GHOST…: each ghost is the key before and
+the key after at half strength, and the model replaces it with one figure posed halfway. Only the
+in-betweens are used (`"smite_tw1:2"` in an animation's `pick`); the keys in the game stay the
+original cels. Expect about two usable in-betweens in three — the rest repeat a key or come back
+as a double image — so LOOK at every one and leave the bad ones out of the pick. Remember to move
+the move's forced `sync` frames when the pick grows. `"ghost": false` (a plain copy as the
+placeholder) was tried and is worse: the model re-poses the keys too.
 
 What we learned:
 - 4×2 cells at 2048×1024 (7 new cels + the reference) is the sweet spot; ask for "even steps".
