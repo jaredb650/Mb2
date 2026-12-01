@@ -225,7 +225,8 @@ function landAttack(att, vic, move, game, sourceX, contactPoint) {
   // parry stagger) only applies when `move` is the attacker's LIVE move — a cannon
   // round landing later must not corrupt whatever its owner is doing by then.
   const live = att.move === move;
-  vic.lastHitY = contactPoint ? contactPoint.y : null;   // view only: where on the body it landed (anim picks the reaction)
+  vic.lastHitY = contactPoint ? contactPoint.y : null;
+  if (move.element && contactPoint && typeof WeaponFx !== 'undefined') WeaponFx.hit(contactPoint.x, contactPoint.y, move.element, !!move.heavy);   // view only   // view only: where on the body it landed (anim picks the reaction)
 
   // ELECTROCUTED victims are HITTABLE but UNBREAKABLE: a hit registers damage + a white flash, but it
   // CANNOT pop them out of the seize (the electrified state-update re-locks them every frame). No block.

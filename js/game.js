@@ -76,6 +76,7 @@ function makeCPU(level) { return new CPU(Math.max(1, Math.min(5, level | 0))); }
 function clearArena(keepStains) {
   Projectiles.length = 0;
   Particles.length = 0;
+  if (typeof WeaponFx !== 'undefined') WeaponFx.clear();
   Slashes.length = 0;
   FloatTexts.length = 0;
   Shells.length = 0;

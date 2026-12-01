@@ -128,16 +128,50 @@ def template(cid, job, c):
     W, H, cw, ch, cells = layout(c)
     im = Image.new('RGBA', (W, H), BGC + (255,)); d = ImageDraw.Draw(im)
     fig, foot = figure(cid, job, c)
-    for cx, cy, ax, by in cells:
+    guides = trace_guides(job, c) if c.get('trace') else []
+    for i, (cx, cy, ax, by) in enumerate(cells):
         if not c.get('air'):
             d.rectangle([cx + 14, by, cx + cw - 14, by + 4], fill=MARK + (255,))
             d.rectangle([ax - 2, by + 4, ax + 2, by + 16], fill=MARK + (255,))
-        im.alpha_composite(fig, (int(round(ax - foot[0])), int(round(by - foot[1]))))
+        g, gf = guides[i - 1] if 0 < i <= len(guides) else (fig, foot)     # cell 1 is always the reference
+        im.alpha_composite(g, (int(round(ax - gf[0])), int(round(by - gf[1]))))
     return im.convert('RGB')
+
+
+def trace_guides(job, c):
+    """TRACE sheets: instead of the same reference figure in every cell, cells 2… hold the frames of
+    an EXISTING animation (usually one cut from a video: smooth motion, unreliable drawing) as pose
+    guides, already at the sheet's scale with their feet on the tick. The image model then only has
+    to redraw each figure where it stands — motion and placement come from the video, the drawing
+    from the reference. `trace`: "char:anim" (a baked animation), `traceFrames`: which of its frames."""
+    k = c.get('k', 1.5)
+    cid, _, key = c['trace'].partition(':')
+    m, pages = gen.load_atlas(cid)
+    ids = m['anims'][key]['f']
+    out = []
+    for fi in c.get('traceFrames', range(len(ids))):
+        pg, x, y, w, h, ax, ay = m['frames'][ids[int(fi) % len(ids)]][:7]
+        im = pages[pg].crop((x, y, x + w, y + h)).resize((round(w * k), round(h * k)), Image.BICUBIC)
+        a = np.asarray(im).copy(); a[..., 3] = np.where(a[..., 3] > 127, 255, 0)
+        out.append((Image.fromarray(a, 'RGBA'), (-ax * k, -ay * k)))
+    return out
 
 
 def prompt_of(job, c):
     cols, rows = c.get('cols', 4), c.get('rows', 2); n = cols * rows
+    if c.get('trace'):
+        return (f'This image is a registration template for a 2D pixel-art fighting-game sprite sheet: a grid of {cols} columns by {rows} rows, '
+                f'{n} cells, read left to right then top to bottom. Cell 1 is the CHARACTER REFERENCE: it stays exactly as it is. '
+                f'Every other cell holds a rough POSE GUIDE: the same character taken from consecutive frames of an older animation '
+                f'({c["prompt"].strip()}). The guides have the right pose, size and position but unreliable drawing. '
+                f'Redraw the figure in each guide cell IN PLACE as the character of cell 1: keep that guide\'s pose, the angle of every limb, '
+                f'the angle and position of the staff, the figure\'s size and exactly where its feet are; replace the drawing with the '
+                f'clean design of cell 1 — same face, hair, outfit, colours and proportions. Her staff is ALWAYS the plain straight staff '
+                f'of cell 1, the same length and thickness, with the same ornate head: never a blade, glaive, axe, spear point or a bent '
+                f'or glowing staff. Remove any motion blur, smears, slash effects, sparks and floating marks from the guides. '
+                f'Do not change the order of the cells and do not make the poses more alike or more different than the guides are. '
+                f'KEEP every magenta ground line and tick exactly where it is. Each figure stays fully inside its own cell. '
+                f'Flat solid green background. No shadows, no text, no numbers, no borders. {job.get("style", "")}').strip()
     steps = ' '.join(f'Cell {i + 2}: {t}.' for i, t in enumerate(list(c['frames'])[:n - 1]))
     if c.get('air'):
         where = ('She is AIRBORNE in every cell: no ground, feet never touching anything. Keep each figure in the same place '
@@ -274,6 +308,78 @@ def body_mask(cel, k):
     return e & m
 
 
+def foot_lock(cels, k, c):
+    """Pin the planted foot. The template seats every figure on the same line and tick, but the model
+    redraws each one a few pixels off, and in motion that reads as her feet skating. Each cel is
+    slid (never resized) so the foot that stayed put is where it was in the cel before.
+
+    Which foot stayed put: the soles are read off the strip of body touching the ground, split into
+    feet; each foot's heel and toe are compared with the same foot one cel earlier, and the edge
+    that moved least is that foot's movement (a lifting heel leaves the toe where it was). The foot
+    that moved least is the planted one. If the two feet moved in opposite directions she changed
+    her stance and nothing is corrected; a long move is a real step, not drift.
+    Returns the world-px (dx, dy) applied to each cel."""
+    S = cels[0].shape[0]; strip = max(3, int(round(5 * k))); gap = max(2, int(round(3 * k)))
+    soft = c.get('lockSoft', 6) * k; hard = c.get('lockHard', 14) * k; snap = c.get('lockSnap', 6) * k; still = 1.5 * k
+
+    def soles(cel):                                  # (lowest body row, [(left, right) of each foot])
+        b = body_mask(cel, k)
+        ys = np.where(b.any(axis=1))[0]
+        if not len(ys):
+            return None, []
+        bot = int(ys.max()) + 1
+        xs = np.where(b[max(0, bot - strip):bot].any(axis=0))[0]
+        feet, st = [], int(xs[0])
+        for u, v in zip(xs, xs[1:]):
+            if v - u > gap:
+                feet.append((st, int(u))); st = int(v)
+        feet.append((st, int(xs[-1])))
+        return bot, feet
+
+    def drift(ref, cur):                             # px to slide cur so its planted foot sits on ref's
+        per = []
+        for cl, cr in cur:                           # each foot against the nearest foot of the reference
+            d = min(((rl - cl) if abs(rl - cl) <= abs(rr - cr) else (rr - cr) for rl, rr in ref), key=abs, default=None)
+            if d is not None and abs(d) <= 2 * hard:
+                per.append(d)
+        if not per:
+            return 0
+        per = [0 if abs(d) <= still else d for d in per]
+        if any(d == 0 for d in per) or (min(per) < 0 < max(per)):
+            return 0                                 # one foot never moved, or the stance changed
+        d = min(per, key=abs)
+        # small = drift, cancel it all; large = she really stepped; in between, fade — a hard cut-off
+        # would correct one cel and not its neighbour, which is its own kind of jump
+        w = float(np.clip((hard - abs(d)) / (hard - soft), 0, 1))
+        return int(round(d * w))
+
+    b0, f0 = soles(cels[0])
+    if b0 is None:
+        return [(0.0, 0.0)] * len(cels)
+    span0 = f0[-1][1] - f0[0][0] + 1
+    moves = [(0.0, 0.0)]; prev = f0
+    for i in range(1, len(cels)):
+        bi, fi = soles(cels[i])
+        wide = bi is not None and sum(r - l + 1 for l, r in fi) > 1.6 * span0     # lying down: those are not feet
+        if bi is None or abs(bi - b0) > snap or wide:
+            moves.append((0.0, 0.0)); prev = None; continue
+        dy = b0 - bi
+        dx = 0
+        if c.get('footlock', True) != 'y':           # 'y': a cycle or a tumble — its feet are meant to travel
+            dx = drift(f0, fi)
+            if dx == 0 and prev is not None and prev is not f0:
+                dx = drift(prev, fi)
+        if dx or dy:
+            sh = np.zeros_like(cels[i])
+            ys0, yd0 = max(0, -dy), max(0, dy); xs0, xd0 = max(0, -dx), max(0, dx)
+            h, w = S - abs(dy), S - abs(dx)
+            sh[yd0:yd0 + h, xd0:xd0 + w] = cels[i][ys0:ys0 + h, xs0:xs0 + w]
+            cels[i] = sh
+            fi = [(l + dx, r + dx) for l, r in fi]
+        prev = fi
+        moves.append((dx / k, dy / k))
+    return moves
+
 _cut_cache = {}
 
 
@@ -377,8 +483,11 @@ def cut(cid, job, name, quiet=False):
         cels[i] = cel
     S = max(x.shape[0] for x in cels)
     cels = [gen.pad_cell(x, S) for x in cels]
+    lock = [(0.0, 0.0)] * len(cels)
+    if not c.get('air') and c.get('footlock', job.get('footlock', True)):
+        lock = foot_lock(cels, k, c)
     rep = {'k': k, 'scales': scales, 'median': med, 'fixed': fixed, 'marks': sum(1 for m in marks if m[2]), 'cells': len(cels),
-           'empty': [i for i, x in enumerate(cels) if not x[..., 3].any()]}
+           'empty': [i for i, x in enumerate(cels) if not x[..., 3].any()], 'lock': lock}
     _cut_cache[ck] = (cels, rep)
     return cels, rep
 
@@ -450,6 +559,9 @@ def report(cid, job, name):
           + (f'   ← {"; ".join(fails)}' if fails else ''))
     for l in lines:
         print(l)
+    moved = [(i, dx, dy) for i, (dx, dy) in enumerate(rep['lock']) if abs(dx) >= 1 or abs(dy) >= 1]
+    if moved:
+        print('      foot lock   ' + '  '.join(f'cel {i}: {dx:+.0f},{dy:+.0f}' for i, dx, dy in moved))
     qa_image(cid, name, cels, rep, os.path.join(QA, cid, name + '.png'))
     return not fails
 
@@ -514,7 +626,9 @@ def cmd_cut(a):
 def cmd_run(a):
     job = job_of(a.char); only = set(a.only.split(',')) if a.only else None
     os.makedirs(os.path.join(gen.CLIPS, a.char), exist_ok=True)
-    todo = [n for n in job['sheets'] if (not only or n in only) and (a.regen or not os.path.exists(raw_path(a.char, n)))]
+    # a `draft` sheet is a prepared job nobody has paid for yet: it only runs when named with --only
+    todo = [n for n in job['sheets'] if (not only or n in only) and (a.regen or not os.path.exists(raw_path(a.char, n)))
+            and (not job['sheets'][n].get('draft') or (only and n in only))]
     # a sheet drawn from another sheet's cel can only go once that one exists
     ready = [n for n in todo if not job['sheets'][n].get('ref', '').startswith('@')
              or os.path.exists(raw_path(a.char, job['sheets'][n]['ref'][1:].partition(':')[0]))]

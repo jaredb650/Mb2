@@ -30,6 +30,8 @@
 // variants: state → [{ clip, when, ... }] first match wins. `when` names a test in anim.js
 //           (WHEN): low | lowhit | gliding | won | settled.   mode: 'fit' | 'loop' | 'once'.
 // bridges:  { clip, ticks, on: 'run>idle' | 'turn' | 'parry', over: states it may play across }
+// trail:    states that leave afterimage ghosts while she is moving fast.
+// weapon:   opt in to weaponfx.js (needs weapon sockets in the atlas): swing trails, element auras.
 // ─────────────────────────────────────────────────────────────
 const ANIMSET = {
   xamora: {
@@ -64,4 +66,9 @@ ANIMSET.xamora2 = {
     { on: 'run>walk', clip: 'skid', ticks: 12, over: ['walk', 'idle'], dust: 5 },
   ],
   sustain: { superstart: 4, crumple: 3 },
+  trail: ['backdash'],                            // her back-hop leaves afterimages (js/render.js drawFighterTrail)
+  // The staff. Her atlas carries its two ends in every frame (bake sockets), so weaponfx.js can
+  // sweep a trail behind each swing and hang a move's `element` on it. `element` here = the
+  // colour of a plain, non-elemental swing.
+  weapon: { element: 'steel' },
 };

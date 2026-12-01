@@ -779,6 +779,25 @@ const XAMORA2_MOVES = {
   divebomb:     X2('divebomb',     { hitbox: { x: -22, y: -40, w: 56, h: 126 } }),
   skytalon:     X2('skytalon',     { anim: 'skytalon', hitbox: { x: 10, y: -175, w: 70, h: 120 } }),   // her air grab has its own reach animation
 };
+// ELEMENTS and CASTS (view only — js/weaponfx.js). `element` charges the staff through the move
+// and colours its trail and its hit; `cast` grows a glyph where the spell leaves ('tip' = the
+// staff's far end, 'ground' = the floor `reach` px ahead, [x, y] = a point relative to her feet).
+const X2_FX = {
+  staffswat3:   { element: 'wind' },                                             // RING SMASH: the spin whips the air
+  extendthrust: { element: 'light' },                                            // the tip that explodes
+  risingpole:   { element: 'fire', cast: { at: 'ground', reach: 70, r: 30 } },   // staff tip ablaze, shockwave off the floor
+  crescentslam: { element: 'light' },
+  skypillar:    { element: 'light', cast: { at: 'tip', r: 26 } },
+  smite:        { element: 'shock', cast: { at: 'tip', r: 30 } },
+  vacuum:       { element: 'arcane', cast: { at: [96, -150], r: 26 } },          // the orb in her open hand
+  tremor:       { element: 'earth', cast: { at: 'ground', reach: 50, r: 40 } },
+  lantern:      { element: 'light', cast: { at: 'ground', reach: 90, r: 30 } },
+  fallingstar:  { element: 'light', cast: { at: 'tip', r: 24 } },
+  wingbeat:     { element: 'wind' },
+  meteorstaff:  { element: 'fire' },
+  divebomb:     { element: 'fire' },
+};
+for (const k in X2_FX) XAMORA2_MOVES[k] = { ...(XAMORA2_MOVES[k] || XAMORA_MOVES[k]), ...X2_FX[k] };
 CHARACTERS.xamora2 = { ...CHARACTERS.xamora, id: 'xamora2', name: 'XAMORA II', moves: XAMORA2_MOVES };
 
 const CHAR_ROSTER = ['brawler', 'vesper', 'xamora', 'xamora2', 'giiiooo', 'blackwill'];

@@ -30,6 +30,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sheetlib import load_prior, load_sheet, sprite_steps, color_adjust  # noqa: E402
+from staff import find_staff  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -96,8 +97,10 @@ def label(mask):
         lab = m
 
 
-def clean(cell):
-    """Drop cell-edge bleed from the neighbouring frame and tiny stray specks."""
+def clean(cell, speck=5):
+    """Drop cell-edge bleed from the neighbouring frame and tiny stray specks. `speck` = the largest
+    detached blob (px) that counts as a speck; a sheet raises it to shed floating bits (a halo that
+    flickers because only some frames have it)."""
     mask = cell[..., 3] > 0
     if not mask.any():
         return cell
@@ -110,7 +113,7 @@ def clean(cell):
     edge = set(np.unique(lab[:, :2])) | set(np.unique(lab[:, -2:]))
     kill = []
     for i, n in zip(ids, counts):
-        if n < 5:
+        if n < speck:
             kill.append(i)                     # speck
         elif i in edge and n < 0.12 * big:
             kill.append(i)                     # sliver of the next cell's character
@@ -152,8 +155,9 @@ def extract_anim(src_root, char, key):
     base_oy = sh['offY'] if sh.get('offY') is not None else (g.get('offY') or 0)
     adjust = bool(tint) or (bright or 1) != 1 or (contrast or 0) != 0 or (sat is not None and sat != 1)
     steps = sprite_steps(sh)
-    if len(steps) > MAX_FRAMES and sh.get('mode') in ('loop', 'once', 'boomerang'):
-        idx = np.round(np.linspace(0, len(steps) - 1, MAX_FRAMES)).astype(int)
+    cap = int(sh.get('maxFrames') or MAX_FRAMES)
+    if len(steps) > cap and sh.get('mode') in ('loop', 'once', 'boomerang'):
+        idx = np.round(np.linspace(0, len(steps) - 1, cap)).astype(int)
         steps = [steps[i] for i in idx]
         decim = len(idx) / float(len(sprite_steps(sh)))
     else:
@@ -178,7 +182,7 @@ def extract_anim(src_root, char, key):
                 crop = crop[:, ::-1]
             W, H = max(1, int(round(cw * scale))), max(1, int(round(ch * scale)))
             up = 1 if scale <= 0.75 else (2 if scale <= 1.5 else 3)
-            cellimg = clean(resample(crop, W, H, up))
+            cellimg = clean(resample(crop, W, H, up), sh.get('despeck') or 5)
             cache[ck] = (trim(cellimg), W, H)
         (img, tx, ty), W, H = cache[ck]
         offx = base_ox + (st.get('dx') or 0)
@@ -424,6 +428,106 @@ def contact_sync(frames, mv):
 
 # ───────────────────────── packing ─────────────────────────
 
+# ───────────────────────── true pixel ─────────────────────────
+# Port of the original sprite tool's "True Pixel" tab. Generated art arrives with thousands of
+# near-identical colours (soft gradients, per-frame colour wobble) — not pixel art. Here every frame
+# of a character is snapped to ONE shared palette, so a colour is the same colour in every frame
+# (no shimmer, no skin tone drifting between animations) and shading becomes flat steps.
+# The tool's other half — downsampling each cell to its target size with hard alpha — is what
+# resample() already does for every frame. Enable per character: overrides {"truepixel": {"colors": 32}}.
+
+def median_cut(px, n):
+    """px: (N,3) uint8 → palette (≤n,3) uint8. Split the box with the widest channel at its median."""
+    boxes = [px]
+    while len(boxes) < n:
+        bi, br, bch = -1, -1, 0
+        for i, b in enumerate(boxes):
+            if len(b) < 2:
+                continue
+            rg = b.max(axis=0).astype(int) - b.min(axis=0).astype(int)
+            ch = int(rg.argmax())
+            if rg[ch] > br:
+                bi, br, bch = i, int(rg[ch]), ch
+        if bi < 0 or br == 0:
+            break
+        b = boxes[bi]; b = b[b[:, bch].argsort(kind='stable')]; m = len(b) >> 1
+        boxes[bi:bi + 1] = [b[:m], b[m:]]
+    return np.array([np.round(b.mean(axis=0)) for b in boxes if len(b)], np.uint8)
+
+
+def defringe(im, passes=2):
+    """Green-screen spill that survived the key sits on the outline (hair tips most of all). An
+    outline pixel that is plainly green takes the colour of the pixel just inside it; where the
+    inside is green too (real green trim) nothing visibly changes."""
+    for _ in range(passes):
+        m = im[..., 3] > 0
+        p = np.pad(m, 1)
+        inner = p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
+        r, g, b = (im[..., i].astype(np.int32) for i in range(3))
+        bad = m & ~inner & (g > r + 14) & (g > b + 14)
+        if not bad.any():
+            return
+        H, W = m.shape
+        ok = m & ~bad
+        ys, xs = np.where(bad)
+        done = np.zeros(len(ys), bool)
+        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            y2, x2 = np.clip(ys + dy, 0, H - 1), np.clip(xs + dx, 0, W - 1)
+            take = ~done & ok[y2, x2] & inner[y2, x2]
+            im[ys[take], xs[take], :3] = im[y2[take], x2[take], :3]
+            done |= take
+        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+            y2, x2 = np.clip(ys + dy, 0, H - 1), np.clip(xs + dx, 0, W - 1)
+            take = ~done & ok[y2, x2]
+            im[ys[take], xs[take], :3] = im[y2[take], x2[take], :3]
+            done |= take
+
+
+def true_pixel(anims, opt):
+    imgs = {}
+    for a in anims.values():
+        for f in list(a['frames']) + ([a['wind']] if a.get('wind') is not None else []):
+            if f.img is not None:
+                imgs[id(f.img)] = f.img
+    src = opt.get('from')                            # palette from these animations only (a palette LOCK for the rest)
+    pool = [f.img for k, a in anims.items() if (not src or k in src) for f in a['frames'] if f.img is not None]
+    px = np.concatenate([im[im[..., 3] > 0][:, :3] for im in pool])
+    if len(px) > 150000:
+        px = px[::len(px) // 150000 + 1]
+    pal = median_cut(px, max(2, int(opt.get('colors', 32))))
+    # Median cut alone averages each box, which greys out the saturated colours (blonde hair drifts
+    # to beige). A few k-means passes pull every palette entry onto a real cluster of the art — in a
+    # space that weighs HUE over brightness, so gold hair and tan skin (close in RGB) stay apart.
+    w = float(opt.get('hue', 1.6))
+
+    def space(c):
+        c = c.astype(np.float32)
+        return np.stack([0.299 * c[:, 0] + 0.587 * c[:, 1] + 0.114 * c[:, 2],
+                         (c[:, 0] - c[:, 1]) * w, ((c[:, 0] + c[:, 1]) * 0.5 - c[:, 2]) * w], axis=1)
+
+    def nearest(q, cen):
+        idx = np.empty(len(q), np.int32)
+        for i in range(0, len(q), 20000):
+            idx[i:i + 20000] = ((q[i:i + 20000, None, :] - cen[None]) ** 2).sum(axis=2).argmin(axis=1)
+        return idx
+
+    pf = px.astype(np.float32); ps = space(px); rgbc = pal.astype(np.float32)
+    for _ in range(int(opt.get('refine', 12))):
+        idx = nearest(ps, space(rgbc))
+        for j in range(len(rgbc)):
+            sel = pf[idx == j]
+            if len(sel):
+                rgbc[j] = sel.mean(axis=0)
+    pal = np.clip(np.round(rgbc), 0, 255).astype(np.uint8)
+    cen = space(pal)
+    for im in imgs.values():
+        if opt.get('defringe', True):
+            defringe(im)
+        m = im[..., 3] > 0
+        out = im[m]; out[:, :3] = pal[nearest(space(out[:, :3]), cen)]; im[m] = out
+    return pal
+
+
 class Packer:
     def __init__(self):
         self.pages = []          # list of [canvas, shelves]
@@ -507,6 +611,14 @@ def bake_char(src_root, cid, chars, moves, out_dir, qa_dir, overrides):
     char = chars[cid]
     ov = load_overrides(cid) or overrides.get(cid, {})
     sov = ov.get('sheets', {})
+    # "inherit": take whole animations (sheet + that character's own overrides for it) from another
+    # character — a clone that shares art for some keys. This character's overrides still apply on top.
+    inh = ov.get('inherit')
+    if inh:
+        src = chars[inh['from']]; ssov = (load_overrides(inh['from']) or {}).get('sheets', {})
+        for key in inh['keys']:
+            char['sheets'][key] = json.loads(json.dumps(src['sheets'][key]))
+            sov[key] = dict(ssov.get(key, {}), **sov.get(key, {}))
     # scale / frame-window overrides are folded into the prior before extraction
     for key, o in sov.items():
         if key in char['sheets']:
@@ -515,7 +627,7 @@ def bake_char(src_root, cid, chars, moves, out_dir, qa_dir, overrides):
                 g = char.get('global') or {}
                 base = sh['scale'] if sh.get('scale') is not None else (g['scale'] if g.get('scale') is not None else 1)
                 sh['scale'] = base * o['scaleMul']
-            for k in ('offX', 'offY', 'exclude', 'order', 'start', 'tint', 'bright', 'contrast', 'sat'):
+            for k in ('offX', 'offY', 'exclude', 'order', 'start', 'tint', 'bright', 'contrast', 'sat', 'despeck', 'maxFrames'):
                 if k in o:
                     sh[k] = o[k]
     keys = [k for k in char['sheets'] if k not in ov.get('drop', [])]
@@ -594,8 +706,13 @@ def bake_char(src_root, cid, chars, moves, out_dir, qa_dir, overrides):
             except Exception as e:   # a broken sheet must not sink the whole character
                 print(f'  !! {cid}/{key}: {e}')
 
+    if ov.get('truepixel'):
+        pal = true_pixel(anims, ov['truepixel'])
+        print(f'  true pixel: {len(pal)} colours')
+
     # pack
     packer = Packer(); frame_table = []; seen = {}
+    staff_opt = (ov.get('sockets') or {}).get('staff'); socketed = 0
     meta = {'char': cid, 'density': DENSITY, 'pages': [], 'frames': frame_table, 'anims': {}}
     for key, a in anims.items():
         ids = []; remap = {}
@@ -607,7 +724,13 @@ def bake_char(src_root, cid, chars, moves, out_dir, qa_dir, overrides):
             if hsh not in seen:
                 pi, x, y = packer.add(f.img)
                 seen[hsh] = len(frame_table)
-                frame_table.append([pi, x, y, int(f.img.shape[1]), int(f.img.shape[0]), int(f.x), int(f.y)])
+                row = [pi, x, y, int(f.img.shape[1]), int(f.img.shape[0]), int(f.x), int(f.y)]
+                if staff_opt is not None:                 # weapon socket: far end, near end (feet-relative, facing right)
+                    st = find_staff(f.img, **staff_opt)
+                    if st:
+                        row += [int(round(f.x + st[0])), int(round(f.y + st[1])), int(round(f.x + st[2])), int(round(f.y + st[3]))]
+                        socketed += 1
+                frame_table.append(row)
             ids.append(seen[hsh])
         sh = a['sh']
         entry = {'f': ids, 'fps': round((sh.get('fps') or 12) * a['decim'], 2), 'mode': sh.get('mode') or 'loop'}
@@ -641,6 +764,8 @@ def bake_char(src_root, cid, chars, moves, out_dir, qa_dir, overrides):
     with open(os.path.join(out_dir, f'{cid}.js'), 'w') as fjs:
         fjs.write('(window.ATLAS_DATA=window.ATLAS_DATA||{})[' + json.dumps(cid) + ']=' + json.dumps(meta, separators=(',', ':')) + ';\n')
     print(f'{cid}: {len(anims)} anims, {len(frame_table)} unique frames, {len(packer.pages)} pages, {total/1e6:.1f} MB')
+    if staff_opt is not None:
+        print(f'  staff socket found in {socketed}/{len(frame_table)} frames')
     if qa_dir:
         os.makedirs(qa_dir, exist_ok=True)
         order = list(anims.keys())

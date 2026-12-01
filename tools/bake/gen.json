@@ -735,11 +735,11 @@
   },
   "backdash": {
    "ch": 704,
-   "cols": 7,
+   "cols": 5,
    "cw": 704,
    "dy": 0,
    "fps": 14,
-   "frames": 7,
+   "frames": 5,
    "mode": "once",
    "offX": 0.0,
    "offY": 75.09,

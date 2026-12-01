@@ -45,6 +45,21 @@ as a prompt to LOOK (a lunge legitimately moves its front foot; give that sheet 
 allowance), not as the verdict. Then bake as usual, fit hitboxes with `tools/dev/hitgallery.mjs`,
 and review the motion in `tools/dev/review.html`.
 
+**Foot lock.** The model redraws each figure a few pixels off its mark, which reads as skating
+feet. The cutter reads the soles in every cel, works out which foot stayed put (the one that moved
+least; a lifting heel leaves the toe where it was) and slides the cel so that foot is where it was.
+Small moves are cancelled in full, large ones are left alone as real steps, with a fade between
+(`lockSoft` 6 / `lockHard` 14 px). Cycles and tumbles take `"footlock": "y"` (seat on the ground
+only); `"footlock": false` turns it off for a sheet. The corrections are printed per sheet.
+
+**Trace sheets (video motion, image-model drawing).** Video clips move well but draw badly (a staff
+that turns into a glaive). A sheet with `"trace": "xamora:staffspin"` and `"traceFrames": [0, 1, …]`
+puts those frames of an existing baked animation into cells 2… as POSE GUIDES — already at scale,
+feet on the tick — and asks the model only to redraw each figure where it stands as the reference
+character. Seven guides per sheet; a 28-frame animation is four sheets (about 29¢). Mark prepared
+sheets `"draft": true` so `run` skips them until they are named with `--only`.
+`spin_trace1` in `rigs/xamora2.json` is a ready, unrun example: `rig.py template xamora2 spin_trace1 out.png`.
+
 What we learned:
 - 4×2 cells at 2048×1024 (7 new cels + the reference) is the sweet spot; ask for "even steps".
 - Say which foot stays planted. Describe a walk/run as "in place over the tick" (the game moves her).

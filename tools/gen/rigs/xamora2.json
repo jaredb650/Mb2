@@ -32,7 +32,8 @@
     "contact: LEFT foot forward with the heel touching down, right foot back on its toes, legs spread widest",
     "down: weight sinking onto the left leg, left knee bent, right foot leaving the ground behind",
     "passing: standing tall on the left leg, right knee lifted and passing forward under her"
-   ]
+   ],
+   "footlock": "y"
   },
   "swat": {
    "cols": 4,
@@ -69,7 +70,8 @@
     "coming down: feet extended toward the line, just above it",
     "landing: both feet back on the line, knees bending deep to absorb",
     "settling: rising out of the crouch toward her stance"
-   ]
+   ],
+   "footlock": "y"
   },
   "turnaround": {
    "cols": 4,
@@ -85,7 +87,8 @@
     "nearly side-on facing LEFT",
     "side view facing LEFT: the exact mirror image of cell 1"
    ],
-   "upright": true
+   "upright": true,
+   "footlock": "y"
   },
   "run": {
    "cols": 4,
@@ -104,7 +107,8 @@
     "contact: LEFT foot striking the ground ahead of her, right leg kicked up behind",
     "left leg bent under her taking her weight, body lowest",
     "pushing off the left foot, right knee driving forward and up"
-   ]
+   ],
+   "footlock": "y"
   },
   "crouch": {
    "cols": 4,
@@ -163,7 +167,8 @@
     "rising toward her stance",
     "nearly upright, staff returning to her side",
     "back in the stance of cell 1"
-   ]
+   ],
+   "footlock": "y"
   },
   "guard": {
    "cols": 4,
@@ -348,7 +353,8 @@
     "lying flat on her back on the line, head toward the left, feet toward the right, staff beside her",
     "the same lying pose, chest rising with a breath",
     "the same lying pose, chest falling"
-   ]
+   ],
+   "footlock": "y"
   },
   "getup": {
    "cols": 4,
@@ -367,7 +373,8 @@
     "pushing up off the knee, half standing",
     "nearly upright, pulling the staff in",
     "back in the stance of cell 1"
-   ]
+   ],
+   "footlock": "y"
   },
   "kip": {
    "cols": 4,
@@ -386,7 +393,8 @@
     "landing on both feet in a deep crouch",
     "rising from the crouch",
     "nearly back in the stance of cell 1"
-   ]
+   ],
+   "footlock": "y"
   },
   "roll": {
    "cols": 4,
@@ -405,7 +413,8 @@
     "boots back on the line, coming out of the roll in a low crouch",
     "low crouch, one knee down, head up",
     "rising toward her stance"
-   ]
+   ],
+   "footlock": "y"
   },
   "wallsplat": {
    "cols": 4,
@@ -424,7 +433,8 @@
     "peeling off the wall, tipping forward",
     "on her feet in a low stagger, bent forward",
     "straightening shakily"
-   ]
+   ],
+   "footlock": "y"
   },
   "grab": {
    "cols": 4,
@@ -753,7 +763,8 @@
     "rising to a low crouch",
     "nearly back in the stance of cell 1"
    ],
-   "anchor": 0.36
+   "anchor": 0.36,
+   "footlock": "y"
   },
   "hover": {
    "cols": 4,
@@ -933,6 +944,28 @@
    "air": true,
    "ref": "@jump:5",
    "legacyLift": true
+  },
+  "spin_trace1": {
+   "cols": 4,
+   "rows": 2,
+   "k": 1.25,
+   "size": [
+    2048,
+    1024
+   ],
+   "draft": true,
+   "trace": "xamora:staffspin",
+   "traceFrames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "prompt": "a spinning staff strike: she whirls the staff overhead, then smashes it down and forward",
+   "frames": []
   }
  },
  "anims": {
@@ -982,13 +1015,11 @@
   "backdash": {
    "sheet": "hopback",
    "pick": [
-    1,
     2,
-    3,
-    4,
     5,
-    6,
-    7
+    5,
+    5,
+    6
    ],
    "fps": 14,
    "jumpy": true

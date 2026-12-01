@@ -23,6 +23,14 @@ const CFG = {
     scanlineGap: 3,      // ...screen px between scanlines
   },
 
+  // Weapon + cast effects (js/weaponfx.js), view only. TRAIL_*: a swing trail is laid when the weapon's
+  // far end travels between MIN and MAX px in one tick (less = not a swing, more = a cut to another
+  // pose), keeps being laid AFTER this many ticks past the active window, lives LIFE ticks, and starts
+  // INNER of the way along the shaft. CAST_*: particles in the release burst, ticks the release ring
+  // rings out. HIT_*: particles where an elemental move lands.
+  WFX: { TRAIL_MIN: 16, TRAIL_MAX: 420, TRAIL_AFTER: 0, TRAIL_LIFE: 7, TRAIL_INNER: 0.62,
+    CAST_BURST: 18, CAST_RING: 12, HIT_LIGHT: 10, HIT_HEAVY: 20 },
+
   // Animation cadence (js/anim.js): every animation shows a new pose at most every POSE_TICKS
   // logic frames, so dense video-rate sheets and sparse hand-picked ones step at the same rhythm.
   // AIR_SWING_*: an air swing (move flag `airSwing`) rests this many ticks on its contact pose, then
@@ -34,7 +42,8 @@ const CFG = {
   // cels blend (dissolved over the new one / trailing under it); SUSTAIN_TICKS = ticks per cel while a held pose breathes.
   ANIM: { POSE_TICKS: 3, LOOP_FPS_MAX: 12, AIR_SWING_HOLD: 8, AIR_SWING_STEP: 5, RECOVER_HOLD: 0.4, RECOVER_HOLD_MAX: 10,
     LOW_HIT_H: 112, LAND_DIP: 4, SKID_MIN_RUN: 10, DISSOLVE_ALPHA: 0.8, SMEAR_ALPHA: 0.5, SUSTAIN_TICKS: 7,
-    IMPACT_HOLD: 0.45, RECOVER_CEL_TICKS: 8 },   // a long recovery hangs on the impact pose for up to this share, unless each remaining cel already gets this many ticks
+    IMPACT_HOLD: 0.45, RECOVER_CEL_TICKS: 8,
+    STATE_TRAIL_SPEED: 4 },                      // a state listed in ANIMSET.trail leaves afterimages while moving at least this fast (px/tick)   // a long recovery hangs on the impact pose for up to this share, unless each remaining cel already gets this many ticks
 
   // Physics
   GRAVITY: 0.85,

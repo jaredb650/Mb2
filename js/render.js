@@ -119,8 +119,10 @@ function drawFighter(ctx, f, game, opt) {
 function drawFighterTrail(ctx, f, game) {
   const hist = f.trailHist;
   const total = Math.hypot(f.x - f.prevX, f.y - f.prevY);
-  const active = !!hist && hist.length >= 4 && (!!(f.move && f.move.dashTrail) || f.rampage > 0) && total >= (CFG.TRAIL_MIN_SPEED || 5);
-  if (active && !f._trailing) playSfx('swipe');           // rising edge → one swipe per dash burst
+  const set = typeof ANIMSET !== 'undefined' && ANIMSET[f.charType];
+  const stateTrail = !!(set && set.trail && set.trail.includes(f.state));     // cel animator: a state that leaves ghosts (a back-hop)
+  const active = !!hist && hist.length >= 4 && (!!(f.move && f.move.dashTrail) || f.rampage > 0 || stateTrail) && total >= (stateTrail ? CFG.ANIM.STATE_TRAIL_SPEED : (CFG.TRAIL_MIN_SPEED || 5));
+  if (active && !f._trailing && !stateTrail) playSfx('swipe');           // rising edge → one swipe per dash burst
   f._trailing = active;
   if (!active) return;
   const n = hist.length, ghosts = CFG.TRAIL_GHOSTS || 5;
@@ -369,6 +371,8 @@ function render(ctx, game, alpha) {
   const order = a.move && !b.move ? [b, a] : [a, b];
   for (const f of order) drawFighterTrail(ctx, f, game);   // afterimage ghosts UNDER both bodies
   for (const f of order) drawFighter(ctx, f, game);
+  for (const f of order) WeaponFx.draw(ctx, f, game);   // weapon aura + gathering cast glyph, on the body
+  WeaponFx.drawWorld(ctx, game);                         // swing trails + released casts
   drawShells(ctx);  // ejected shotgun shells
 
   // IMPACT FADE — the meteor-elbow nuke's cinematic beat: lights down, both bodies stay

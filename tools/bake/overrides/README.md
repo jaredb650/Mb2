@@ -7,9 +7,17 @@ from the original sheets + `prior.json` (the original game's hand-tuned sprite c
 ```jsonc
 {
   "drop": ["key"],                       // don't bake this animation at all
+  "inherit": { "from": "xamora", "keys": ["idle", "walk"] },   // take whole animations (and that character's
+                                         // overrides for them) from another character; this file still applies on top
+  "truepixel": { "colors": 48, "from": ["idle"] },   // TRUE PIXEL: snap every frame to one shared palette.
+                                         // "from" = build it from these animations only, colour-locking the rest
+                                         // to them. Also "hue" (weight of hue vs brightness, 1.6), "defringe" (true)
+  "sockets": { "staff": {} },            // find a long straight weapon in every frame and store its two ends
+                                         // with the frame (far end first) for js/weaponfx.js
   "sheets": {
     "<animKey>": {
       "scaleMul": 0.92,                  // resize the whole animation (fix a sheet drawn too big/small)
+      "despeck": 60, "maxFrames": 28,    // drop detached blobs up to this many px (a flickering halo); frame cap
       "dx": 0, "dy": 0,                  // nudge the whole animation (world px, +x = forward, +y = down)
       "frames": [0, 1, 2, 2, 3],         // explicit play list of step indices: drop / repeat / reorder
       "exclude": [3], "order": [...],    // replace the prior's own frame selection; order entries may be

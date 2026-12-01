@@ -194,6 +194,62 @@
      4
     ]
    }
+  },
+  "idle": {
+   "despeck": 60
+  },
+  "backdash": {
+   "order": [
+    {
+     "cell": 0
+    },
+    {
+     "cell": 1,
+     "dy": 24
+    },
+    {
+     "cell": 2,
+     "dy": 19
+    },
+    {
+     "cell": 3,
+     "dy": 28
+    },
+    {
+     "cell": 4
+    }
+   ]
+  },
+  "walk": {
+   "despeck": 60,
+   "tint": [
+    1.0,
+    0.975,
+    0.86
+   ],
+   "bright": 1.0,
+   "sat": 1.2,
+   "contrast": 0
   }
+ },
+ "inherit": {
+  "from": "xamora",
+  "keys": [
+   "idle",
+   "walk"
+  ]
+ },
+ "truepixel": {
+  "colors": 48,
+  "from": [
+   "idle",
+   "crouch",
+   "blockstun",
+   "hitstun",
+   "victory"
+  ]
+ },
+ "sockets": {
+  "staff": {}
  }
 }
